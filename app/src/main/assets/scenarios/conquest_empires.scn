@@ -7,7 +7,7 @@ map world
 mode CONQUEST
 nameKey scn_conquest_empires
 descKey scn_conquest_empires_desc
-order 20
+order 10
 turnLimit 0
 startYear 1900
 
