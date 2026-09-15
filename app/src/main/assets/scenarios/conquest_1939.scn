@@ -7,9 +7,10 @@ map world
 mode CONQUEST
 nameKey scn_conquest_1939
 descKey scn_conquest_1939_desc
-order 20
+order 10
 turnLimit 0
 startYear 1939
+startMonth 9
 
 [nations]
 RUS|nation_sun|#8C6E4C|41|AGGRESSIVE|3900|2,2,2,2,2,1|🇷🇺|ALLIES|8
