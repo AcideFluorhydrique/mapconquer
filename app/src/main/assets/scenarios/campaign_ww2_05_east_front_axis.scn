@@ -1,0 +1,94 @@
+# SPDX-FileCopyrightText: 2026 AcideFluorhydrique
+# SPDX-License-Identifier: GPL-3.0-or-later
+# 由 tools/genworld.py 產生，請勿手動編輯。
+format 1
+id campaign_ww2_05_east_front_axis
+map east_europe
+mode CAMPAIGN
+nameKey scn_campaign_ww2_05_east_front_axis
+descKey scn_campaign_ww2_05_east_front_axis_desc
+order 104
+chapter ww2_europe
+route AXIS
+turnLimit 34
+startYear 1943
+starTurns 28,31
+
+[nations]
+RUS|nation_sun|#8C6E4C|15|AGGRESSIVE|1800|2,2,1,0,0,2|🇷🇺|ALLIES|1
+DEU|nation_deu|#6E7A86|3|OPPORTUNIST|1600|3,3,2,1,0,2|🇩🇪|AXIS|1
+TUR|nation_tur|#A84C4C|23|TURTLE|500|1,1,1,0,0,1|🇹🇷||1
+SWE|nation_swe|#4C6E9E|9|TURTLE|400|1,1,1,0,0,1|🇸🇪||1
+ITA|nation_ita|#5C9E6E|0|TURTLE|700|1,1,1,0,0,1|🇮🇹||1
+HUN|nation_hun|#9E7A4C|5|TURTLE|300|1,1,1,0,0,1|🇭🇺||1
+ROU|nation_rou|#8C7A3C|6|TURTLE|320|1,1,1,0,0,1|🇷🇴||1
+SRB|nation_srb|#8C5C4C|7|TURTLE|260|1,1,1,0,0,1|🇷🇸||1
+BGR|nation_bgr|#6E8C5C|8|TURTLE|240|1,1,1,0,0,1|🇧🇬||1
+
+[relations]
+DEU RUS WAR
+
+[owners]
+RUS: 15-22
+DEU: 1-4,10-14
+TUR: 23
+SWE: 9
+ITA: 0
+HUN: 5
+ROU: 6
+SRB: 7
+BGR: 8
+
+[units]
+RUS|30,7|HEADQUARTERS|1|-
+RUS|21,0|INFANTRY|2|-
+RUS|39,6|INFANTRY|2|-
+RUS|46,7|INFANTRY|2|-
+RUS|40,19|INFANTRY|2|-
+RUS|33,21|INFANTRY|2|-
+RUS|47,33|INFANTRY|2|-
+RUS|40,31|ARMOUR|2|-
+RUS|31,7|ARMOUR|2|-
+RUS|31,6|ARMOUR|2|-
+RUS|30,6|ARMOUR|2|-
+RUS|29,7|ARTILLERY|2|-
+RUS|30,8|ARTILLERY|2|-
+RUS|31,8|ARTILLERY|2|-
+RUS|22,0|ROCKET|2|-
+RUS|20,0|ROCKET|2|-
+RUS|20,1|ANTI_TANK|2|-
+RUS|21,1|ANTI_TANK|2|-
+RUS|40,6|SUPPLY_TRUCK|1|-
+RUS|39,5|SUPPLY_TRUCK|1|-
+RUS|38,5|FIGHTER|2|-
+RUS|38,6|FIGHTER|2|-
+DEU|8,13|ARMOUR|3|-
+DEU|7,16|ARMOUR|3|-
+DEU|12,5|ARMOUR|3|-
+DEU|18,10|ARMOUR|3|-
+DEU|21,16|INFANTRY|3|-
+DEU|22,22|INFANTRY|3|-
+DEU|29,16|INFANTRY|3|-
+DEU|3,20|INFANTRY|3|-
+DEU|0,16|ANTI_TANK|3|-
+DEU|9,13|ANTI_TANK|3|-
+DEU|9,12|ARTILLERY|2|-
+DEU|8,12|ARTILLERY|2|-
+DEU|7,13|FIGHTER|2|-
+DEU|8,14|FIGHTER|2|-
+DEU|9,14|BOMBER|2|-
+TUR|19,32|INFANTRY|1|-
+TUR|19,33|INFANTRY|1|-
+SWE|4,1|INFANTRY|1|-
+SWE|5,0|INFANTRY|1|-
+BGR|11,29|INFANTRY|1|-
+HUN|6,21|INFANTRY|1|-
+ITA|0,32|INFANTRY|1|-
+ROU|16,26|INFANTRY|1|-
+SRB|8,25|INFANTRY|1|-
+
+[playable]
+DEU
+
+[objectives]
+HOLD_PROVINCES|11,13|28

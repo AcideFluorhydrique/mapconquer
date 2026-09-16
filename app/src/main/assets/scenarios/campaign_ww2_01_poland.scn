@@ -7,10 +7,12 @@ map europe
 mode CAMPAIGN
 nameKey scn_campaign_ww2_01_poland
 descKey scn_campaign_ww2_01_poland_desc
-order 1
+order 111
+chapter ww2_europe
+route ALLIES
 turnLimit 25
 startYear 1939
-starTurns 18,22
+starTurns 20,23
 
 [nations]
 POL|nation_pol|#B4535C|23|BALANCED|700|1,1,1,0,0,1|🇵🇱|ALLIES|1

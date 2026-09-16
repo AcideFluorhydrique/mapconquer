@@ -7,7 +7,9 @@ map north_africa
 mode CAMPAIGN
 nameKey scn_campaign_ww2_03_desert
 descKey scn_campaign_ww2_03_desert_desc
-order 3
+order 113
+chapter ww2_europe
+route ALLIES
 turnLimit 35
 startYear 1942
 starTurns 20,28

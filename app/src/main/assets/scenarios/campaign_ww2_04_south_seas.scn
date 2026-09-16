@@ -7,7 +7,9 @@ map sea_asia
 mode CAMPAIGN
 nameKey scn_campaign_ww2_04_south_seas
 descKey scn_campaign_ww2_04_south_seas_desc
-order 4
+order 201
+chapter ww2_pacific
+route AXIS
 turnLimit 40
 startYear 1942
 starTurns 22,30
