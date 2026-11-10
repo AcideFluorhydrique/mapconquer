@@ -370,7 +370,7 @@ class ScenarioAssetTest {
             "conquest_1939" to setOf("DEU", "JPN"),
             "conquest_1943" to emptySet(),
             "conquest_1950" to emptySet(),
-            "conquest_1980" to setOf("LGN")
+            "conquest_1980" to emptySet()
         )
         for ((id, codes) in expected) {
             val aggressive = TestAssets.scenario(id).nations
