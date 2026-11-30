@@ -1,0 +1,89 @@
+# SPDX-FileCopyrightText: 2026 AcideFluorhydrique
+# SPDX-License-Identifier: GPL-3.0-or-later
+# 由 tools/genworld.py 產生，請勿手動編輯。
+format 1
+id desert_1942
+cols 64
+rows 29
+
+[terrain]
+---------~~--dhhhh--~~~~~~~~~~~~~--dddd--~~~~~~--dddddddd^^ddddd
+--:c:----~~---dd:c--~~~~~~~~~~~~--dcd---~~~~~~~--dddddddd^^^^^dd
+ddd::-:d--~~----cd--~~~~~~~~~~~~~---dd--~~~~~~~~---dddddddc^^^dd
+dd::c:---~~~~------~~~~~~~~~~~~~~----d--~~~~~~~~-----dddd---^^dd
+dhhhdd---~~~~~~----~~~~~~~~~~~~~~~~-----~~~~~~~~~-----ddd-----dd
+dhhdd---~~~~~~~~~~~~~~~~~~~~~~~~~~~~------~~~~~~--d-------~-----
+dhhhddd--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~---------~~---------~~~---
+dhhhddd--~~~~~~~~~~~~~~~~~~~~~~~~~~~~--hc------~~---~~~~~~~~~---
+ddddddd--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~---hhhhh--~~~~~~~~~~~~~---
+dddddd--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~---------~~~~~~~~~~~~~--dd
+dddddd--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-------~~~~~~~~~~~~~~---
+ddddd--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~---
+ddddd---~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ddddc----~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ddddddd----~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+dddddddd--------~~~~~~~~~~~~~~~--------~~~~~~~~~~~~~~~~~~~~~~~~~
+dddddddddd---------~~~~~~~~~~~----------~~~~~~~~~~~~~~~~~~~~~~~~
+ddddddddddd:cdd----~~~~~~~~~~---hhhhhd---~~~~~~~~~~~~~~~~~~~~~~~
+dddddddddddddddddc--~~~~~~~~~--hhhhhhh-------~~~~~~~~~~~~~~~~~~~
+dddddddddddddddddd--~~~~~~~~--cddddddddc-------~~~~~~~~~~-----~~
+ddddddddddddddddddd---~~~~~~--dddddddddddddd-------~~~~--------~
+ddddddddddddddddddd------~~~--dddddddddddddddd------------:-r---
+ddddddddddddddddddddd------~~--ddddddddddddddddddc------cr::r---
+dddddddddddddddddddddcdd------ddddddddddddddddddddddd-dddrrr:cdd
+dddddddddddddddddddddddddd----dddddddddddddddddddddddcddd:rr::rd
+ddddddddddddddddddddddddddd--dddddddddddddddddsddddddddddrr::rrd
+dddddddddddddddddddddddddddddddddddddddddddddddsssssssddddrc::rd
+ddddddddddddddddddddddddddddddddddddddddddddddssssssssdddd:r::-d
+dddddddddddddddddddddddddddddddddddddddddddddddssssssssddddr::-d
+
+[provinces]
+13:-1 4:5 1:10 17:-1 4:11 10:-1 15:17
+2:-1 3:15 9:-1 3:5 1:10 16:-1 3:11 12:-1 15:17
+4:15 1:14 1:-1 2:14 8:-1 2:5 18:-1 2:11 13:-1 13:17
+6:14 31:-1 1:11 15:-1 4:17 3:-1 4:17
+6:14 48:-1 3:17 5:-1 2:17
+5:14 45:-1 1:17 13:-1
+7:14 57:-1
+7:14 32:-1 2:16 23:-1
+7:9 34:-1 5:16 18:-1
+6:9 56:-1 2:17
+6:9 58:-1
+5:9 59:-1
+5:9 59:-1
+5:9 59:-1
+7:9 57:-1
+8:9 56:-1
+8:9 2:6 54:-1
+7:9 8:6 17:-1 3:13 3:12 26:-1
+8:9 7:6 3:7 13:-1 4:13 3:12 26:-1
+7:9 8:6 3:7 12:-1 5:13 5:12 24:-1
+7:9 8:6 4:7 11:-1 5:13 9:12 20:-1
+6:9 9:6 4:7 11:-1 5:13 9:12 2:4 12:-1 1:1 1:-1 1:2 3:-1
+6:9 9:6 4:7 2:8 10:-1 4:13 9:12 6:4 6:-1 4:1 1:2 3:-1
+5:9 9:6 3:7 7:8 6:-1 5:13 8:12 8:4 2:3 1:-1 4:1 1:0 5:2
+5:9 9:6 3:7 9:8 4:-1 5:13 9:12 7:4 4:3 3:1 3:0 3:2
+4:9 9:6 3:7 11:8 2:-1 6:13 8:12 7:4 5:3 1:1 5:0 3:2
+4:9 9:6 3:7 13:8 6:13 9:12 6:4 6:3 7:0 1:2
+3:9 9:6 3:7 13:8 7:13 8:12 6:4 6:3 7:0 1:-1 1:2
+3:9 9:6 3:7 14:8 6:13 8:12 6:4 7:3 6:0 1:-1 1:2
+
+[meta]
+0|prov_cairo|4|59,26
+1|prov_alexandria|3|56,22
+2|prov_port_said|2|61,23
+3|prov_el_alamein|1|53,24
+4|prov_mersa_matruh|1|49,22
+5|prov_valletta|2|16,2
+6|prov_tripoli|2|12,17
+7|prov_misrata|1|17,18
+8|prov_sirte|1|21,23
+9|prov_gabes|1|4,13
+10|prov_syracuse|2|17,1
+11|prov_kalamata|1|35,1
+12|prov_tobruk|1|39,19
+13|prov_benghazi|2|30,19
+14|prov_tunis|2|4,3
+15|prov_bizerte|1|3,1
+16|prov_chania|1|40,7
+17|prov_antalya|1|58,2

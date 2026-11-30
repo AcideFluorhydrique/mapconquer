@@ -288,7 +288,73 @@ class ScenarioAssetTest {
         for (key in listOf("prov_warsaw", "prov_krakow", "prov_danzig", "prov_konigsberg")) {
             assertTrue("$key 要在地圖上", map.provinces.any { it.nameKey == key })
         }
+
+        // 其餘戰役也各用自己的戰區，翻面的那一條路線共用同一張圖、同一批國家。
+        val rest = listOf(
+            TheatreCheck(
+                "campaign_ww2_03_desert", "campaign_ww2_03_desert_axis", "desert_1942",
+                setOf("GBR", "DEU", "ITA", "TUR"),
+                listOf("prov_tripoli", "prov_tunis", "prov_el_alamein")
+            ),
+            TheatreCheck(
+                "campaign_ww2_05_east_front", "campaign_ww2_05_east_front_axis", "east_front_1943",
+                setOf("RUS", "DEU", "FIN", "ROU", "HUN"),
+                listOf("prov_kyiv", "prov_kharkiv", "prov_kursk")
+            ),
+            TheatreCheck(
+                "campaign_ww2_04_south_seas", "campaign_ww2_04_south_seas_allies", "south_seas_1942",
+                setOf("JPN", "USA", "GBR", "NLD", "THA"),
+                listOf("prov_singapore", "prov_manila", "prov_saigon")
+            ),
+            TheatreCheck(
+                "campaign_ww2_06_philippines", "campaign_ww2_06_philippines_axis", "philippines_1944",
+                setOf("USA", "JPN"),
+                listOf("prov_manila", "prov_cebu", "prov_hollandia")
+            ),
+            TheatreCheck(
+                "campaign_cw_01_suez", "campaign_cw_01_suez_west", "suez_1956",
+                setOf("EGY", "FRA", "ISR", "ITA", "GRC", "GBR", "TUR", "LBN"),
+                listOf("prov_cairo", "prov_alexandria", "prov_algiers")
+            ),
+            TheatreCheck(
+                "campaign_cw_02_indochina", "campaign_cw_02_indochina_west", "indochina_1968",
+                setOf("VNM", "USA", "THA", "KHM", "LAO"),
+                listOf("prov_hanoi", "prov_ho_chi_minh", "prov_vientiane")
+            ),
+            TheatreCheck(
+                "campaign_cw_03_central_front", "campaign_cw_03_central_front_pact", "europe_1985",
+                setOf(
+                    "DEU", "FRA", "GBR", "NLD", "BEL", "DNK", "RUS", "POL", "CZE", "HUN",
+                    "DDR", "CHE", "AUT", "SWE", "ITA", "NOR"
+                ),
+                listOf("prov_hamburg", "prov_munich", "prov_cologne", "prov_gdansk")
+            ),
+        )
+        for (check in rest) {
+            val scenario = TestAssets.scenario(check.id)
+            assertEquals(check.mapId, scenario.mapId)
+            assertEquals(check.nations, scenario.nations.map { it.code }.toSet())
+            val flip = TestAssets.scenario(check.flipId)
+            assertEquals(scenario.mapId, flip.mapId)
+            assertEquals(check.nations, flip.nations.map { it.code }.toSet())
+            val theatre = TestAssets.cachedMap(check.mapId)
+            assertEquals(
+                "${check.id}: 每個省都有主人",
+                theatre.provinces.size, scenario.ownership.values.sumOf { it.size }
+            )
+            for (key in check.keys) {
+                assertTrue("$key 要在 ${check.mapId} 上", theatre.provinces.any { it.nameKey == key })
+            }
+        }
     }
+
+    private data class TheatreCheck(
+        val id: String,
+        val flipId: String,
+        val mapId: String,
+        val nations: Set<String>,
+        val keys: List<String>,
+    )
 
     /**
      * 1980 年的征服：殘存各國聯手對抗一個佔了大半個世界、玩家不能選的勢力。

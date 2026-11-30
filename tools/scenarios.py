@@ -18,7 +18,7 @@
 1939 波蘭是寡不敵眾的縱深防禦，1940 法國是裝甲突破，1942 南洋是航艦與
 兩棲，1956 蘇伊士是空降加防空，1968 印度支那是拿防空吃制空。
 
-中立國照史實擺進去（瑞士、瑞典、西班牙、土耳其、愛爾蘭、奧地利）：
+中立國照史實擺進去（瑞士、瑞典、西班牙、土耳其、奧地利，以及各戰區邊上的旁觀國）：
 它們有城市、有守軍、不宣戰，但擋在路上 —— 繞過去還是打過去是玩家的選擇。
 """
 
@@ -144,26 +144,33 @@ CAMPAIGN = [
     },
     {
         # 教「補給」：沙漠上沒有掩蔽，也沒有中途補給，距離才是敵人。
+        #
+        # 用自己的戰區地圖（theatres.DESERT_1942）：突尼斯到尼羅河，加上馬爾他、
+        # 西西里、克里特與伯羅奔尼撒。班加西和蘇爾特之間故意不放城，補給要自己帶。
+        # 城比舊的北非地圖多，編制沒有加大，原有的部隊只是散到這些城上。
         "id": "campaign_ww2_03_desert",
         "chapter": "ww2_europe",
         "route": "ALLIES",
         "order": 113,
-        "map": "north_africa",
+        "map": "desert_1942",
         "year": 1942,
         "player": "GBR",
         "turn_limit": 35,
         "stars": (20, 28),
         "forces": {
-            "GBR": ["prov_cairo", "prov_alexandria", "prov_aswan", "prov_khartoum",
-                    "prov_gibraltar"],
-            "ITA": ["prov_tripoli"],
-            "DEU": ["prov_tunis"],
-            "TUR": ["prov_ankara", "prov_izmir"],
-            "ESP": ["prov_seville", "prov_casablanca"],
+            "GBR": ["prov_el_alamein", "prov_mersa_matruh", "prov_alexandria",
+                    "prov_valletta", "prov_cairo", "prov_port_said"],
+            "ITA": ["prov_tripoli", "prov_misrata", "prov_sirte", "prov_gabes",
+                    "prov_syracuse", "prov_kalamata"],
+            "DEU": ["prov_tobruk", "prov_benghazi", "prov_tunis", "prov_bizerte",
+                    "prov_chania"],
+            "TUR": ["prov_antalya"],
         },
         "blocs": {"AXIS": ["ITA", "DEU"], "ALLIES": ["GBR"]},
-        "funds": {"GBR": 1300, "ITA": 800, "DEU": 1000, "TUR": 500, "ESP": 500},
-        "ai": {"DEU": "AGGRESSIVE", "ITA": "BALANCED", "TUR": "TURTLE", "ESP": "TURTLE"},
+        "merge": {},
+        "overrides": {},
+        "funds": {"GBR": 1300, "ITA": 800, "DEU": 1000, "TUR": 500},
+        "ai": {"DEU": "AGGRESSIVE", "ITA": "BALANCED", "TUR": "TURTLE"},
         "roster": {
             "GBR": [("INFANTRY", 2, 4), ("ARMOUR", 2, 3), ("SUPPLY_TRUCK", 1, 3),
                     ("ARTILLERY", 2, 2), ("RECON", 2, 2), ("DESTROYER", 2, 1)],
@@ -171,30 +178,35 @@ CAMPAIGN = [
             "DEU": [("ARMOUR", 3, 3), ("ANTI_TANK", 2, 2), ("RECON", 2, 1),
                     ("SUPPLY_TRUCK", 1, 1)],
             "TUR": [("INFANTRY", 1, 2)],
-            "ESP": [("INFANTRY", 1, 2)],
         },
         "objectives": [("CAPTURE_PROVINCES", ["prov_tripoli", "prov_tunis"])],
     },
     {
         # 教「海空」：這裡沒有一個目標走得到，制空與航艦決定登陸能不能成立。
+        #
+        # 用自己的戰區地圖（theatres.SOUTH_SEAS_1942）。日本的六支陸軍對上六座
+        # 出發港：臺灣、河內、西貢、海口、廣州。泰國中立，不在軸心裡。
         "id": "campaign_ww2_04_south_seas",
         "chapter": "ww2_pacific",
         "route": "AXIS",
         "order": 201,
-        "map": "sea_asia",
+        "map": "south_seas_1942",
         "year": 1942,
         "player": "JPN",
         "turn_limit": 40,
         "stars": (22, 30),
         "forces": {
-            "JPN": ["prov_taipei", "prov_kaohsiung", "prov_hanoi"],
-            "USA": ["prov_manila", "prov_cebu"],
-            "GBR": ["prov_singapore", "prov_kuala_lumpur", "prov_yangon",
-                    "prov_mandalay", "prov_hong_kong"],
+            "JPN": ["prov_taipei", "prov_kaohsiung", "prov_hanoi", "prov_saigon",
+                    "prov_haikou", "prov_guangzhou"],
+            "USA": ["prov_manila", "prov_cebu", "prov_davao"],
+            "GBR": ["prov_singapore", "prov_kuala_lumpur", "prov_penang",
+                    "prov_hong_kong", "prov_yangon", "prov_mandalay"],
             "NLD": ["prov_jakarta", "prov_surabaya", "prov_medan"],
             "THA": ["prov_bangkok", "prov_chiang_mai"],
         },
         "blocs": {"AXIS": ["JPN"], "ALLIES": ["USA", "GBR", "NLD"]},
+        "merge": {},
+        "overrides": {},
         "funds": {"JPN": 1700, "USA": 1100, "GBR": 1100, "NLD": 600, "THA": 500},
         "ai": {"USA": "BALANCED", "GBR": "TURTLE", "NLD": "TURTLE", "THA": "TURTLE"},
         "tech": {"JPN": [2, 1, 3, 3, 0, 2]},
@@ -212,26 +224,34 @@ CAMPAIGN = [
     },
     {
         # 教「反攻」：兵力終於夠了，但對手的品質更高 —— 用數量換包圍。
+        #
+        # 用自己的戰區地圖（theatres.EAST_FRONT_1943），快照是 1943 年 7 月 5 日。
+        # 基輔與哈爾科夫開局在德國手上。芬蘭、羅馬尼亞、匈牙利各補一支守城步兵，
+        # 跟城數一樣多，不增加打擊兵力；它們固守，勝利條件仍然只看那兩座城。
         "id": "campaign_ww2_05_east_front",
         "chapter": "ww2_europe",
         "route": "ALLIES",
         "order": 114,
-        "map": "east_europe",
+        "map": "east_front_1943",
         "year": 1943,
         "player": "RUS",
         "turn_limit": 40,
         "stars": (24, 32),
         "forces": {
-            "RUS": ["prov_moscow", "prov_petersburg", "prov_nizhny", "prov_kazan",
-                    "prov_volgograd", "prov_rostov"],
-            "DEU": ["prov_warsaw", "prov_krakow", "prov_riga", "prov_minsk",
-                    "prov_kyiv", "prov_odesa", "prov_kharkiv"],
-            "TUR": ["prov_istanbul"],
-            "SWE": ["prov_stockholm"],
+            "RUS": ["prov_kursk", "prov_voronezh", "prov_rostov", "prov_tula",
+                    "prov_moscow", "prov_petersburg", "prov_volgograd", "prov_nizhny"],
+            "DEU": ["prov_kharkiv", "prov_orel", "prov_smolensk", "prov_kyiv",
+                    "prov_dnipro", "prov_minsk", "prov_riga", "prov_odesa",
+                    "prov_warsaw", "prov_krakow"],
+            "FIN": ["prov_helsinki", "prov_turku"],
+            "ROU": ["prov_bucharest", "prov_constanta"],
+            "HUN": ["prov_budapest"],
         },
-        "blocs": {"AXIS": ["DEU"], "ALLIES": ["RUS"]},
-        "funds": {"RUS": 1800, "DEU": 1600, "TUR": 500, "SWE": 400},
-        "ai": {"DEU": "OPPORTUNIST", "TUR": "TURTLE", "SWE": "TURTLE"},
+        "blocs": {"AXIS": ["DEU", "FIN", "ROU", "HUN"], "ALLIES": ["RUS"]},
+        "merge": {},
+        "overrides": {},
+        "funds": {"RUS": 1800, "DEU": 1600, "FIN": 400, "ROU": 400, "HUN": 300},
+        "ai": {"DEU": "OPPORTUNIST", "FIN": "TURTLE", "ROU": "TURTLE", "HUN": "TURTLE"},
         "tech": {"RUS": [2, 2, 1, 0, 0, 2], "DEU": [3, 3, 2, 1, 0, 2]},
         "roster": {
             "RUS": [("INFANTRY", 2, 6), ("ARMOUR", 2, 4), ("ARTILLERY", 2, 3),
@@ -239,8 +259,9 @@ CAMPAIGN = [
                     ("HEADQUARTERS", 1, 1)],
             "DEU": [("ARMOUR", 3, 4), ("INFANTRY", 3, 4), ("ANTI_TANK", 3, 2),
                     ("ARTILLERY", 2, 2)],
-            "TUR": [("INFANTRY", 1, 2)],
-            "SWE": [("INFANTRY", 1, 2)],
+            "FIN": [("INFANTRY", 1, 2)],
+            "ROU": [("INFANTRY", 1, 2)],
+            "HUN": [("INFANTRY", 1, 1)],
         },
         "objectives": [("CAPTURE_PROVINCES", ["prov_kyiv", "prov_kharkiv"])],
     },
@@ -250,59 +271,66 @@ CAMPAIGN = [
     # ------------------------------------------------------------------
     {
         # 教「防空」：對手從天上來，地面守得再好也沒用。
+        #
+        # 用自己的戰區地圖（theatres.SUEZ_1956）。法國從阿爾及利亞出海，以色列
+        # 從西奈打過來。西西里、克里特、馬爾他、塞浦路斯、安塔利亞與貝魯特在圖上，
+        # 但這一仗沒有它們，只留一支守軍。
         "id": "campaign_cw_01_suez",
         "chapter": "cold_war",
         "route": "EAST",
         "order": 301,
-        "map": "north_africa",
+        "map": "suez_1956",
         "year": 1956,
         "player": "EGY",
         "turn_limit": 30,
         "stars": (25, 28),
         "forces": {
-            "EGY": ["prov_cairo", "prov_alexandria", "prov_aswan"],
-            # 1956 年摩洛哥與突尼西亞已經獨立，法國在北非只剩阿爾及利亞。
-            "FRA": ["prov_algiers", "prov_tamanrasset"],
-            "ISR": ["prov_jerusalem"],
-            "SAU": ["prov_jeddah"],
+            "EGY": ["prov_el_arish", "prov_ismailia", "prov_suez", "prov_port_said",
+                    "prov_alexandria", "prov_cairo"],
+            # 1956 年摩洛哥與突尼西亞已經獨立。三支海軍陸戰隊對上三座阿爾及利亞的港。
+            "FRA": ["prov_algiers", "prov_oran", "prov_annaba"],
+            "ISR": ["prov_beersheba", "prov_tel_aviv", "prov_haifa", "prov_jerusalem"],
         },
         "blocs": {"WEST": ["FRA", "ISR"], "EAST": ["EGY"]},
-        # 沒點名的省份照 1956 年的樣子補：原本沿用 1939 的合併，衣索比亞會變成義大利的。
-        "merge": places.COLD_WAR_1956_MERGE,
-        "overrides": places.COLD_WAR_1950_PROVINCE_OWNERS,
+        "merge": {},
+        "overrides": {},
         "renames": places.COLD_WAR_RENAMES,
-        "funds": {"EGY": 1100, "FRA": 1400, "ISR": 900, "SAU": 500},
-        "ai": {"FRA": "AGGRESSIVE", "ISR": "AGGRESSIVE", "SAU": "TURTLE"},
+        "funds": {"EGY": 1100, "FRA": 1400, "ISR": 900},
+        "ai": {"FRA": "AGGRESSIVE", "ISR": "AGGRESSIVE"},
         "tech": {"FRA": [2, 2, 3, 2, 0, 2], "EGY": [1, 1, 1, 3, 0, 1]},
         "roster": {
             "EGY": [("INFANTRY", 2, 5), ("ANTI_AIR", 2, 3), ("ARMOUR", 2, 2),
                     ("ARTILLERY", 2, 2), ("ANTI_TANK", 2, 2)],
             "FRA": [("MARINE", 3, 3), ("TRANSPORT_SHIP", 2, 2), ("CRUISER", 2, 1)],
             "ISR": [("ARMOUR", 3, 3), ("INFANTRY", 2, 3), ("RECON", 2, 2)],
-            "SAU": [("INFANTRY", 1, 2)],
         },
         "objectives": [("HOLD_PROVINCES", ["prov_cairo", "prov_alexandria"], 25)],
     },
     {
         # 教「不對稱」：對手每一項數據都比你好，但他的補給線比你長。
+        #
+        # 用自己的戰區地圖（theatres.INDOCHINA_1968）。海岸與湄公河有能走車的
+        # 平原，長山是山地。寮國卡在中間，不參戰，只有守軍。
         "id": "campaign_cw_02_indochina",
         "chapter": "cold_war",
         "route": "EAST",
         "order": 302,
-        "map": "sea_asia",
+        "map": "indochina_1968",
         "year": 1968,
         "player": "VNM",
         "turn_limit": 45,
         "stars": (26, 36),
         "forces": {
-            "VNM": ["prov_hanoi"],
-            "USA": ["prov_ho_chi_minh"],
+            "VNM": ["prov_vinh", "prov_thanh_hoa", "prov_nam_dinh", "prov_haiphong",
+                    "prov_hanoi", "prov_viet_tri"],
+            "USA": ["prov_ho_chi_minh", "prov_bien_hoa", "prov_vung_tau", "prov_can_tho",
+                    "prov_nha_trang", "prov_da_nang", "prov_hue"],
             "THA": ["prov_bangkok", "prov_chiang_mai"],
             "KHM": ["prov_phnom_penh"],
         },
         "blocs": {"WEST": ["USA", "THA"], "EAST": ["VNM"]},
-        "merge": places.COLD_WAR_1980_MERGE,
-        "overrides": places.COLD_WAR_1980_PROVINCE_OWNERS,
+        "merge": {},
+        "overrides": {},
         "renames": places.COLD_WAR_RENAMES,
         "funds": {"VNM": 1200, "USA": 2000, "THA": 600, "KHM": 400},
         "ai": {"USA": "AGGRESSIVE", "THA": "TURTLE", "KHM": "TURTLE"},
@@ -320,44 +348,48 @@ CAMPAIGN = [
     },
     {
         # 教「聯軍」：手上有六個國家，但只有一個能建軍 —— 學會用盟友換時間。
+        #
+        # 用自己的戰區地圖（theatres.EUROPE_1985）。城比舊的歐洲地圖多，編制
+        # 沒有加大：多出來的城只是把原有的部隊放到前線。米蘭與奧斯陸在圖邊上，
+        # 不屬於北約。柏林在東德。
         "id": "campaign_cw_03_central_front",
         "chapter": "cold_war",
         "route": "WEST",
         "order": 313,
-        "map": "europe",
+        "map": "europe_1985",
         "year": 1985,
         "player": "DEU",
         "turn_limit": 35,
         "stars": (30, 33),
         "forces": {
-            # 柏林在東德。原本整省算西德的，那是在沒有東德可用的時候將就的。
-            "DEU": ["prov_hamburg", "prov_munich", "prov_cologne"],
-            "FRA": ["prov_paris", "prov_lyon", "prov_bordeaux"],
-            "GBR": ["prov_london", "prov_manchester", "prov_edinburgh", "prov_belfast",
-                    "prov_gibraltar"],
-            "NLD": ["prov_amsterdam"],
-            "BEL": ["prov_brussels"],
+            "DEU": ["prov_hamburg", "prov_munich", "prov_cologne", "prov_frankfurt",
+                    "prov_essen", "prov_hanover", "prov_bremen", "prov_stuttgart",
+                    "prov_nuremberg"],
+            "FRA": ["prov_strasbourg", "prov_paris", "prov_lyon"],
+            "GBR": ["prov_london", "prov_dover"],
+            "NLD": ["prov_amsterdam", "prov_rotterdam"],
+            "BEL": ["prov_liege", "prov_brussels"],
             "DNK": ["prov_copenhagen", "prov_aarhus"],
-            "RUS": ["prov_moscow", "prov_petersburg", "prov_rostov"],
-            "POL": ["prov_warsaw", "prov_krakow"],
-            "CZE": ["prov_prague"],
-            "HUN": ["prov_budapest"],
-            "DDR": ["prov_berlin"],
-            "CHE": ["prov_zurich"],
+            "RUS": ["prov_minsk", "prov_smolensk", "prov_moscow", "prov_petersburg"],
+            "POL": ["prov_poznan", "prov_wroclaw", "prov_lodz", "prov_warsaw",
+                    "prov_krakow", "prov_gdansk"],
+            "CZE": ["prov_prague", "prov_brno", "prov_bratislava"],
+            "HUN": ["prov_budapest", "prov_debrecen"],
+            "DDR": ["prov_magdeburg", "prov_leipzig", "prov_dresden", "prov_berlin"],
+            "CHE": ["prov_zurich", "prov_bern", "prov_geneva"],
             "AUT": ["prov_vienna"],
             "SWE": ["prov_stockholm", "prov_gothenburg"],
-            "IRL": ["prov_dublin"],
         },
         "blocs": {"NATO": NATO_85, "PACT": PACT_85},
-        "merge": places.COLD_WAR_1980_MERGE,
-        "overrides": places.COLD_WAR_1980_PROVINCE_OWNERS,
+        "merge": {},
+        "overrides": {},
         "renames": places.COLD_WAR_RENAMES,
         "funds": {"DEU": 1600, "FRA": 1200, "GBR": 1200, "NLD": 500, "BEL": 500,
                   "DNK": 500, "DDR": 600, "RUS": 2200, "POL": 800, "CZE": 600, "HUN": 500,
-                  "CHE": 500, "AUT": 400, "SWE": 500, "IRL": 300},
+                  "CHE": 500, "AUT": 400, "SWE": 500},
         "ai": {"RUS": "AGGRESSIVE", "POL": "AGGRESSIVE", "CZE": "BALANCED",
                "HUN": "BALANCED", "DDR": "BALANCED", "FRA": "BALANCED", "GBR": "BALANCED",
-               "CHE": "TURTLE", "AUT": "TURTLE", "SWE": "TURTLE", "IRL": "TURTLE"},
+               "CHE": "TURTLE", "AUT": "TURTLE", "SWE": "TURTLE"},
         "tech": {"RUS": [3, 3, 3, 2, 0, 3], "DEU": [3, 2, 3, 3, 0, 3]},
         "roster": {
             "DEU": [("ANTI_TANK", 3, 4), ("ARMOUR", 3, 3), ("INFANTRY", 3, 3),
@@ -376,7 +408,6 @@ CAMPAIGN = [
             "CHE": [("MOUNTAIN_INFANTRY", 3, 2), ("ANTI_AIR", 2, 1)],
             "AUT": [("INFANTRY", 2, 1)],
             "SWE": [("INFANTRY", 2, 2)],
-            "IRL": [("INFANTRY", 1, 1)],
         },
         "objectives": [("HOLD_PROVINCES", ["prov_hamburg", "prov_munich", "prov_cologne"], 30)],
     },
@@ -388,35 +419,35 @@ CAMPAIGN = [
 # ----------------------------------------------------------------------
 PHILIPPINES = {
     # 教「跳島」：不必把每一座島都拿下，拿下切斷敵人航線的那幾座，其餘的會自己餓死。
-    # 美軍 1944 年的跳板是新幾內亞與摩鹿加群島，地圖上最近的兩個省是摩士比港與望加錫。
+    #
+    # 用自己的戰區地圖（theatres.PHILIPPINES_1944）。美軍 1944 年 10 月的跳板是
+    # 荷蘭迪亞、摩羅泰與莫士比港，三支海軍陸戰隊各佔一座。望加錫是日軍的。
     "id": "campaign_ww2_06_philippines",
     "chapter": "ww2_pacific",
     "route": "ALLIES",
     "order": 212,
-    "map": "sea_asia",
+    "map": "philippines_1944",
     "year": 1944,
     "player": "USA",
     "turn_limit": 40,
     "stars": (24, 32),
     "forces": {
-        "USA": ["prov_port_moresby", "prov_makassar"],
-        "JPN": ["prov_manila", "prov_cebu", "prov_jakarta", "prov_surabaya", "prov_medan",
-                "prov_banjarmasin", "prov_kota_kinabalu", "prov_kuala_lumpur",
-                "prov_singapore", "prov_yangon", "prov_mandalay", "prov_hanoi",
-                "prov_ho_chi_minh", "prov_phnom_penh", "prov_taipei", "prov_kaohsiung",
-                "prov_hong_kong", "prov_guangzhou"],
-        "THA": ["prov_bangkok", "prov_chiang_mai"],
+        "USA": ["prov_hollandia", "prov_morotai", "prov_port_moresby"],
+        "JPN": ["prov_manila", "prov_cebu", "prov_tacloban", "prov_davao",
+                "prov_zamboanga", "prov_puerto_princesa", "prov_kota_kinabalu",
+                "prov_makassar", "prov_balikpapan", "prov_ambon"],
     },
-    "blocs": {"AXIS": ["JPN", "THA"], "ALLIES": ["USA"]},
-    "funds": {"USA": 2000, "JPN": 1400, "THA": 400},
-    "ai": {"JPN": "BALANCED", "THA": "TURTLE"},
+    "blocs": {"AXIS": ["JPN"], "ALLIES": ["USA"]},
+    "merge": {},
+    "overrides": {},
+    "funds": {"USA": 2000, "JPN": 1400},
+    "ai": {"JPN": "BALANCED"},
     "tech": {"USA": [3, 3, 3, 3, 0, 3], "JPN": [2, 2, 2, 3, 0, 2]},
     "roster": {
         "USA": [("CARRIER", 3, 2), ("TRANSPORT_SHIP", 2, 3), ("MARINE", 3, 3), ("BATTLESHIP", 3, 1),
                 ("DESTROYER", 2, 3), ("SUBMARINE", 2, 2)],
         "JPN": [("INFANTRY", 2, 6), ("ANTI_AIR", 2, 3), ("ARTILLERY", 2, 2),
                 ("DESTROYER", 2, 2), ("CRUISER", 2, 1), ("SUBMARINE", 2, 1)],
-        "THA": [("INFANTRY", 1, 2)],
     },
     "objectives": [("CAPTURE_PROVINCES", ["prov_manila", "prov_cebu"])],
 }

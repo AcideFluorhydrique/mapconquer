@@ -301,8 +301,13 @@ def build_theatre(theatre):
         seeds.append(best)
         provinces.append((key, tier, nation, best))
 
+    # 香港、直布羅陀、貝爾法斯特在真實比例下仍然小過一格。四周有別的城市
+    # 時它們只佔種子那一格；沒有鄰城的離島不受這條影響，整座島還是歸最近的城。
+    single = frozenset(
+        pid for pid, (key, *_) in enumerate(theatre["cities"]) if key in places.SINGLE_TILE
+    )
     built = BuiltMap(theatre["id"], grid, terrain, is_land, provinces)
-    built.province_of = assign_provinces(grid, is_land, seeds)
+    built.province_of = assign_provinces(grid, is_land, seeds, single)
     return built
 
 

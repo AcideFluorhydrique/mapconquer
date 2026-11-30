@@ -352,11 +352,13 @@ enemies(P) = 與玩家 P 分屬敵對陣營的國家 ∪ 目前與 P 交戰中�
 ### 本專案
 
 - 戰區地圖定義在 `tools/theatres.py`，由 `tools/genworld.py` 的 `build_theatre` 產生。
-  目前有 1939 波蘭（`poland_1939`）與 1940 法國（`france_1940`），各供兩條路線共用。
+  九場戰役各有一張，兩條路線共用：`poland_1939`、`france_1940`、`desert_1942`、
+  `east_front_1943`、`south_seas_1942`、`philippines_1944`、`suez_1956`、
+  `indochina_1968`、`europe_1985`。
 - 地圖本身是本專案自己做的，跟原版的地圖無關：真實比例，海岸線與河流取自公有領域的
   Natural Earth，城市清單與歸屬照史實（開戰當天），地勢與植被是手繪的近似多邊形。
 - 只放打那一仗的國家與它四周的旁觀國。同陣營的國家互為同盟（`Session.activateBlocWars`）。
-- 其餘戰役關卡仍然使用舊的大區域地圖，之後逐一改。
+- 舊的區域地圖（`europe`、`north_africa`、`sea_asia`、`east_europe`）仍然會產生，戰役不再用它們。
 
 ---
 

@@ -849,6 +849,9 @@ EXTRA_NATIONS = {
     "LTU":       ("Lithuania", "立陶宛", "立陶宛", "#8FA85C", "TURTLE", 300),
     "SVK":       ("Slovakia", "斯洛伐克", "斯洛伐克", "#5C6FA8", "TURTLE", 300),
     "LUX":       ("Luxembourg", "盧森堡", "卢森堡", "#5CA8A0", "TURTLE", 250),
+    # 世界地圖上沒有它們的城，只在戰區裡當旁觀國。
+    "LAO":       ("Laos", "寮國", "老挝", "#5C8C6E", "TURTLE", 220),
+    "LBN":       ("Lebanon", "黎巴嫩", "黎巴嫩", "#A85C4C", "TURTLE", 240),
 }
 
 
@@ -860,6 +863,8 @@ FLAGS = {
     "LTU": "🇱🇹",
     "SVK": "🇸🇰",
     "LUX": "🇱🇺",
+    "LAO": "🇱🇦",
+    "LBN": "🇱🇧",
     "AFG": "🇦🇫",
     "ROC": "🇹🇼",
     "AGO": "🇦🇴",
