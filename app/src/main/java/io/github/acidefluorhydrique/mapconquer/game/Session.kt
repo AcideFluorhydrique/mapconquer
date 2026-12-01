@@ -553,7 +553,10 @@ class Session(
 
             val supplied = suppliedTiles[unit.tile] || carriedByFriendlyBase(unit)
             if (supplied) {
-                unit.resupply(RESUPPLY_RATE + logistics / 4)
+                var recovered = RESUPPLY_RATE + logistics / 4
+                // 後勤是這支部隊自己的指揮官，不是全國科技：只有他帶的那支回復更快。
+                if (unit.commander?.has(CommanderSkill.LOGISTICS) == true) recovered += COMMANDER_RESUPPLY
+                unit.resupply(recovered)
                 val repair = repairRate(unit)
                 unit.healPercent(repair)
             } else {
@@ -1067,6 +1070,14 @@ class Session(
         const val SEA_SUPPLY_COST = 6
 
         const val RESUPPLY_RATE = 34
+
+        /**
+         * 後勤指揮官每回合多回復的補給。
+         *
+         * 技能說明寫的就是這個數（tools/genstrings.py 的 skill_logistics）。
+         * 加在 [RESUPPLY_RATE] 上，不乘全國的後勤科技。
+         */
+        const val COMMANDER_RESUPPLY = 16
         const val ATTRITION_RATE = 22
 
         /**

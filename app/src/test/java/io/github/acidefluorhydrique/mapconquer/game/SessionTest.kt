@@ -5,6 +5,7 @@ package io.github.acidefluorhydrique.mapconquer.game
 
 import io.github.acidefluorhydrique.mapconquer.TestAssets
 import io.github.acidefluorhydrique.mapconquer.units.ArmyUnit
+import io.github.acidefluorhydrique.mapconquer.units.CommanderSkill
 import io.github.acidefluorhydrique.mapconquer.units.Domain
 import io.github.acidefluorhydrique.mapconquer.units.UnitKind
 import io.github.acidefluorhydrique.mapconquer.world.MapLoader
@@ -1183,6 +1184,29 @@ class SessionTest {
         // 伸進 B 國的那一圈只能靠補給車自己。
         val s = session(listOf(ScenarioUnit("AAA", 3, 2, "SUPPLY_TRUCK", 1, "")))
         assertTrue(s.isSupplied(s.map.index(5, 2)))
+    }
+
+    @Test
+    fun `a logistics commander recovers extra supply each turn`() {
+        val plain = session(listOf(ScenarioUnit("AAA", 1, 1, "INFANTRY", 1, "")))
+        val led = session(listOf(ScenarioUnit("AAA", 1, 1, "INFANTRY", 1, "cmd_lindqvist")))
+        val soldier = plain.units.first()
+        val ledSoldier = led.units.first()
+        assertTrue("測試要站在自己的補給上", plain.isSupplied(soldier.tile))
+        assertTrue(led.isSupplied(ledSoldier.tile))
+        assertTrue(ledSoldier.commander?.has(CommanderSkill.LOGISTICS) == true)
+
+        soldier.supply = 0
+        ledSoldier.supply = 0
+        repeat(plain.nations.size) { plain.advanceToNextNation() }
+        repeat(led.nations.size) { led.advanceToNextNation() }
+
+        assertEquals("沒有指揮官就只回復基礎量", Session.RESUPPLY_RATE, soldier.supply)
+        assertEquals(
+            "後勤指揮官多回復技能上寫的那一截",
+            Session.RESUPPLY_RATE + Session.COMMANDER_RESUPPLY,
+            ledSoldier.supply
+        )
     }
 
     @Test

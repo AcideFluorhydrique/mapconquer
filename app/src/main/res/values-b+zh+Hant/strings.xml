@@ -247,7 +247,7 @@
     <string name="skill_blitz">疾行</string>
     <string name="skill_blitz_desc">移動力 +1</string>
     <string name="skill_logistics">後勤</string>
-    <string name="skill_logistics_desc">補給回復更快</string>
+    <string name="skill_logistics_desc">每回合多回復 16 點補給</string>
     <string name="skill_armour_expert">裝甲專家</string>
     <string name="skill_armour_expert_desc" formatted="false">裝甲部隊攻擊 +20%</string>
     <string name="skill_air_expert">空戰專家</string>

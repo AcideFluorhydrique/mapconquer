@@ -247,7 +247,7 @@
     <string name="skill_blitz">Blitz</string>
     <string name="skill_blitz_desc">+1 movement</string>
     <string name="skill_logistics">Logistics</string>
-    <string name="skill_logistics_desc">Faster resupply</string>
+    <string name="skill_logistics_desc">+16 supply recovered each turn</string>
     <string name="skill_armour_expert">Armour Expert</string>
     <string name="skill_armour_expert_desc" formatted="false">+20% attack with armour</string>
     <string name="skill_air_expert">Air Expert</string>

@@ -552,7 +552,9 @@ SKILLS = {
     "skill_offensive": ("Offensive", "攻勢", "攻势", "+12% attack", "攻擊力 +12%", "攻击力 +12%"),
     "skill_defensive": ("Defensive", "防禦", "防御", "+15% defence", "防禦力 +15%", "防御力 +15%"),
     "skill_blitz": ("Blitz", "疾行", "疾行", "+1 movement", "移動力 +1", "移动力 +1"),
-    "skill_logistics": ("Logistics", "後勤", "后勤", "Faster resupply", "補給回復更快", "补给回复更快"),
+    # 16 是 Session.COMMANDER_RESUPPLY。改數字時兩邊一起改。
+    "skill_logistics": ("Logistics", "後勤", "后勤",
+                        "+16 supply recovered each turn", "每回合多回復 16 點補給", "每回合多回复 16 点补给"),
     "skill_armour_expert": ("Armour Expert", "裝甲專家", "装甲专家", "+20% attack with armour", "裝甲部隊攻擊 +20%", "装甲部队攻击 +20%"),
     "skill_air_expert": ("Air Expert", "空戰專家", "空战专家", "+20% to air strikes within three hexes", "三格內的空襲威力 +20%", "三格内的空袭威力 +20%"),
     "skill_naval_expert": ("Naval Expert", "海戰專家", "海战专家", "+20% attack with ships", "海軍部隊攻擊 +20%", "海军部队攻击 +20%"),
