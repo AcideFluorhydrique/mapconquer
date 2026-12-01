@@ -64,16 +64,20 @@ CI（`.github/workflows/build.yml`）每次 push 都會：
 CE:85:A4:91:84:50:57:7B:3B:59:42:3E:A7:62:CC:86:76:E2:25:2C:6F:28:02:6A:C0:BB:B9:13:FC:4F:06:A0
 ```
 
+`versionName` 是 `x.y.z`。`versionCode` 由它編成六位數 `xxyyzz`，也就是 `x * 10000 + y * 100 + z`。三段各自是 0–99：`0.1.0` 是 `000100`，`0.1.1` 是 `000101`，`1.0.0` 是 `010000`，`12.3.19` 是 `120319`。商店與 F-Droid 只保存整數，前面的零不會留著，所以 `0.1.0` 在 `app/build.gradle.kts` 裡寫 `versionCode = 100`，更新說明是 `changelogs/100.txt`。往後的版本這個整數只會變大。
+
 發行新版本：
 
-1. 在 `app/build.gradle.kts` 調高 `versionCode` 與 `versionName`；
+1. 在 `app/build.gradle.kts` 改 `versionName`，並用上面的算法寫上對應的 `versionCode`；
 2. 在 `fastlane/metadata/android/*/changelogs/<versionCode>.txt` 寫好這一版的更新說明；
 3. commit，然後把那個 commit 標上 `v<versionName>` 並推上去：
 
    ```bash
-   git tag v0.1.0
+   git tag -a v0.1.0 -F tag-message.txt
    git push origin v0.1.0
    ```
+
+`-a` 做的是附註 tag，訊息寫在檔案裡。`git show` 與 GitHub 的 tag 頁會顯示這段文字。Release 頁的說明仍是上面的更新說明，那份給 F-Droid，保持簡短。
 
 CI 會檢查 tag 跟 `versionName` 一致、更新說明存在，跑完上面所有檢查，
 然後建立一個 GitHub Release，附上簽好章的 `mapconquer-<versionName>.apk`，

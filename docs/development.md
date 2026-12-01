@@ -70,17 +70,21 @@ Signing certificate SHA-256:
 CE:85:A4:91:84:50:57:7B:3B:59:42:3E:A7:62:CC:86:76:E2:25:2C:6F:28:02:6A:C0:BB:B9:13:FC:4F:06:A0
 ```
 
+`versionName` is `x.y.z`. `versionCode` is the six-digit encoding `xxyyzz`, that is `x * 10000 + y * 100 + z`. Each component is 0–99: `0.1.0` is `000100`, `0.1.1` is `000101`, `1.0.0` is `010000`, `12.3.19` is `120319`. Stores and F-Droid keep the integer, so the leading zeros disappear and `0.1.0` is written `versionCode = 100` in `app/build.gradle.kts`, with its changelog at `changelogs/100.txt`. Later versions only move this integer up.
+
 To publish a release:
 
-1. raise `versionCode` and `versionName` in `app/build.gradle.kts`;
-2. write the changelog for the new `versionCode` in
+1. set `versionName` in `app/build.gradle.kts` and set `versionCode` with the rule above;
+2. write the changelog for that `versionCode` in
    `fastlane/metadata/android/*/changelogs/<versionCode>.txt`;
 3. commit, then tag the commit `v<versionName>` and push the tag:
 
    ```bash
-   git tag v0.1.0
+   git tag -a v0.1.0 -F tag-message.txt
    git push origin v0.1.0
    ```
+
+`-a` creates an annotated tag, with the message read from a file. `git show` and the GitHub tag page show that text. The Release page still uses the changelog above, which is what F-Droid reads and stays short.
 
 CI checks that the tag matches `versionName` and that the changelog exists, runs
 every check above, and creates a GitHub Release with the signed
