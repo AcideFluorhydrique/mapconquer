@@ -1637,6 +1637,35 @@ class SessionTest {
     }
 
     @Test
+    fun `armour that razes a city's defence may drive straight in`() {
+        val s = session(listOf(ScenarioUnit("AAA", 5, 1, "ARMOUR", 1, "")))
+        val armour = s.units.first()
+        val enemyCapital = s.map.provinces[1].capitalTile
+        assertNull("城裡不該有守軍", s.primaryUnitAt(enemyCapital))
+        val moves = armour.movesLeft
+
+        // 打不垮的城防：跟一般開火一樣定身。城防拉高，確保一擊打不光。
+        val walls = 10_000
+        s.cityHp[1] = walls
+        assertNotNull(Orders.attack(s, armour, enemyCapital))
+        assertTrue(s.cityHp[1] in 1 until walls)
+        assertTrue("城防沒打光就定身", armour.hasAttacked)
+        assertEquals(0, armour.movesLeft)
+
+        // 一擊打光：算一次殲敵。
+        armour.hasAttacked = false
+        armour.movesLeft = moves
+        s.cityHp[1] = 1
+        assertNotNull(Orders.attack(s, armour, enemyCapital))
+        assertEquals(0, s.cityHp[1])
+        assertFalse("拆光城防算殲敵", armour.hasAttacked)
+        assertEquals("殲敵不花移動點", moves, armour.movesLeft)
+        val reachable = ArrayList<Int>()
+        Orders.computeReachable(s, armour, reachable)
+        assertTrue("城門開了，可以直接開進去", reachable.contains(enemyCapital))
+    }
+
+    @Test
     fun `a unit that fired does not dig in at the end of the turn`() {
         val s = session(
             listOf(

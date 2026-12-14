@@ -278,6 +278,8 @@ object Orders {
     /**
      * 轟擊一座沒有守軍的城市。城防歸零之後城市不會自己易主 ——
      * 佔領仍然要有人走進去，這一步只是把門打開。
+     *
+     * 把城防打到零算一次殲敵：突擊兵種照樣不定身、還能再打或開進去（見 [attack]）。
      */
     private fun strikeCity(session: Session, attacker: ArmyUnit, targetTile: Int): CombatResult? {
         val pid = cityTargetAt(session, attacker, targetTile)
@@ -291,9 +293,10 @@ object Orders {
         )
         if (damage <= 0) return null
         val dealt = session.damageCity(pid, damage)
-        attacker.movesLeft = 0
+        val chains = dealt > 0 && session.cityHp[pid] == 0 && attacker.kind.isAssault
+        if (!chains) attacker.movesLeft = 0
         attacker.entrenchment = 0
-        attacker.hasAttacked = true
+        attacker.hasAttacked = !chains
         attacker.firedThisTurn = true
         attacker.supply = (attacker.supply - ATTACK_SUPPLY_COST).coerceAtLeast(0)
         session.pushEvent(
@@ -441,7 +444,10 @@ object Orders {
         val result = Combat.resolve(ctx, session.rng)
 
         // 城市替駐軍擋下的那一層，扣在城防上。
-        session.damageCity(session.cityProvinceAt(defender.tile), result.damageToDefenderCity)
+        val defenderCity = session.cityProvinceAt(defender.tile)
+        val wallsBefore = if (defenderCity >= 0) session.cityHp[defenderCity] else 0
+        session.damageCity(defenderCity, result.damageToDefenderCity)
+        val razed = wallsBefore > 0 && session.cityHp[defenderCity] == 0
         session.damageCity(session.cityProvinceAt(attacker.tile), result.damageToAttackerCity)
 
         attacker.entrenchment = 0
@@ -459,10 +465,14 @@ object Orders {
          * 殲敵也不花移動點：可以先原地連殺、再往前推、再連殺，跟 World Conqueror
          * 的裝甲一樣。移動仍然只有本回合剩下的那些點，不會因為殺敵而回滿。
          *
+         * 「殲敵」照 World Conqueror 的算法：打死守軍、或把城防打到零，都算一次。
+         * 所以裝甲是攻城的主力 —— 一輛坦克可以先拆掉城防、接著打城裡的守軍、
+         * 殺掉之後直接開進去。
+         *
          * 除此之外一律「開火即定身」：沒殺掉、或不是突擊兵種，本回合就不能再走。
          * 這讓「移動到哪裡開火」變成一個真正的抉擇。
          */
-        val chains = result.defenderDestroyed && attacker.isAlive && attacker.kind.isAssault
+        val chains = (result.defenderDestroyed || razed) && attacker.isAlive && attacker.kind.isAssault
         attacker.hasAttacked = !chains
         if (!chains) attacker.movesLeft = 0
 
