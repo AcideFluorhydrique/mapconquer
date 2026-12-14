@@ -242,7 +242,19 @@ jobs:
             echo
             echo "SHA-256 of \`mapconquer-$NAME.apk\`: \`$(sha256sum "$apk" | cut -d' ' -f1)\`"
           } > notes.md
-          gh release create "$GITHUB_REF_NAME" "$apk" \
-            --title "MapConquer $NAME" \
-            --notes-file notes.md \
-            --verify-tag
+          # 網頁上已經有這個 tag 的 release 時，create 會以
+          # 「a release with the same tag name already exists」失敗。
+          # 那種情況把 APK 附到現有的 release 上。說明是空的才補上更新說明，
+          # 已經寫過的不覆蓋。同名 APK 用這次簽好的換掉，重跑才不會卡在檔案已存在。
+          if body=$(gh release view "$GITHUB_REF_NAME" --json body --jq '.body // ""' 2>/dev/null); then
+            echo "Release $GITHUB_REF_NAME 已經存在，把 APK 附上去。"
+            gh release upload "$GITHUB_REF_NAME" "$apk" --clobber
+            if [ -z "$(printf '%s' "$body" | tr -d '[:space:]')" ]; then
+              gh release edit "$GITHUB_REF_NAME" --notes-file notes.md
+            fi
+          else
+            gh release create "$GITHUB_REF_NAME" "$apk" \
+              --title "MapConquer $NAME" \
+              --notes-file notes.md \
+              --verify-tag
+          fi

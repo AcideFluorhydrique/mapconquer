@@ -88,7 +88,10 @@ To publish a release:
 
 CI checks that the tag matches `versionName` and that the changelog exists, runs
 every check above, and creates a GitHub Release with the signed
-`mapconquer-<versionName>.apk` attached and the changelog as its notes.
+`mapconquer-<versionName>.apk` attached and the changelog as its notes. If a
+release for that tag already exists, the APK is uploaded onto it instead. Blank
+notes are filled in from the changelog; notes already written are left as they
+are. An APK of the same name is replaced by the one this job just built.
 
 ## Tests
 
