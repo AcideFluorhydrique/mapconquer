@@ -74,6 +74,15 @@ class ArmyUnit(
 
     var hasAttacked: Boolean = false
 
+    /**
+     * 本回合開過火沒有。突擊連殺之後 [hasAttacked] 是 false、移動點也還在，
+     * 光看那兩個欄位會以為它整回合沒動，回合結束時還幫它築壕。
+     *
+     * 不寫進存檔：它只活在一個回合裡，回合中途存讀檔頂多讓一支剛連殺過的部隊
+     * 多築一級壕，不值得為此改存檔格式。
+     */
+    var firedThisTurn: Boolean = false
+
     /** 原地不動累積的築壕值 0..3，每級 +8% 防禦。移動即歸零。 */
     var entrenchment: Int = 0
 

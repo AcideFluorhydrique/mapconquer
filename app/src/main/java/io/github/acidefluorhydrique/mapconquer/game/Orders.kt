@@ -255,7 +255,8 @@ object Orders {
 
     fun canUndo(session: Session, record: MoveRecord): Boolean {
         val unit = session.unitById(record.unitId) ?: return false
-        if (!unit.isAlive || unit.hasAttacked || unit.isLoaded) return false
+        // 開過火就不能撤回移動：突擊連殺之後 hasAttacked 仍是 false，得另外看。
+        if (!unit.isAlive || unit.hasAttacked || unit.firedThisTurn || unit.isLoaded) return false
         if (unit.tile == record.from) return false
         return session.isTileFreeFor(unit, record.from)
     }
@@ -293,6 +294,7 @@ object Orders {
         attacker.movesLeft = 0
         attacker.entrenchment = 0
         attacker.hasAttacked = true
+        attacker.firedThisTurn = true
         attacker.supply = (attacker.supply - ATTACK_SUPPLY_COST).coerceAtLeast(0)
         session.pushEvent(
             "event_city_shelled",
@@ -442,9 +444,8 @@ object Orders {
         session.damageCity(session.cityProvinceAt(defender.tile), result.damageToDefenderCity)
         session.damageCity(session.cityProvinceAt(attacker.tile), result.damageToAttackerCity)
 
-        // 開火即定身：本回合不能再走。這讓「移動到哪裡開火」變成一個真正的抉擇。
-        attacker.movesLeft = 0
         attacker.entrenchment = 0
+        attacker.firedThisTurn = true
         // 消耗補給：連續進攻會把戰線推到補給極限，這是攻勢有節奏的原因。
         attacker.supply = (attacker.supply - ATTACK_SUPPLY_COST).coerceAtLeast(0)
 
@@ -453,10 +454,17 @@ object Orders {
          *
          * 這一條讓裝甲從「數值高一點的兵」變成「能一口氣打穿一條戰線的兵」，
          * 也是它值那個價錢的唯一理由。連鎖會自然停止 —— 打不死下一個就結束了 ——
-         * 所以不需要另外設上限。移動點仍然歸零，它只能原地掃射鄰接目標。
+         * 所以不需要另外設上限。
+         *
+         * 殲敵也不花移動點：可以先原地連殺、再往前推、再連殺，跟 World Conqueror
+         * 的裝甲一樣。移動仍然只有本回合剩下的那些點，不會因為殺敵而回滿。
+         *
+         * 除此之外一律「開火即定身」：沒殺掉、或不是突擊兵種，本回合就不能再走。
+         * 這讓「移動到哪裡開火」變成一個真正的抉擇。
          */
         val chains = result.defenderDestroyed && attacker.isAlive && attacker.kind.isAssault
         attacker.hasAttacked = !chains
+        if (!chains) attacker.movesLeft = 0
 
         // 謠言：帶這個技能的指揮官出手之後，有機會再把目標往混亂推一級。
         if (defender.isAlive &&

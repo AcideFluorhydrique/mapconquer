@@ -319,7 +319,8 @@ class AiPlayer(private val session: Session, private val nationId: Int) {
             return
         }
         // 先看站著不動能不能打到人 —— 砲兵尤其常常已經在射程內了。
-        if (tryAttackFrom(unit)) return
+        // 突擊兵種殺光了身邊的目標，本回合就還能走，接著往下做。
+        if (attackWhilePossible(unit) && (unit.hasAttacked || !unit.isAlive)) return
 
         val goal = chooseGoal(unit)
         goalCache[unit.id] = goal
@@ -345,7 +346,21 @@ class AiPlayer(private val session: Session, private val nationId: Int) {
             moveTowards(unit, goal)
         }
         // 走完之後再試一次：移動常常會把目標帶進射程。
-        tryAttackFrom(unit)
+        attackWhilePossible(unit)
+    }
+
+    /**
+     * 一直開火到不能再開為止。一般部隊打一次就定身；突擊兵種每殺掉一個
+     * 就還能再打（見 Orders.attack），連鎖在打不死目標或沒有目標時自然結束。
+     * 回傳有沒有開過火。
+     */
+    private fun attackWhilePossible(unit: ArmyUnit): Boolean {
+        var fired = false
+        while (unit.isAlive && tryAttackFrom(unit)) {
+            fired = true
+            if (unit.hasAttacked) break
+        }
+        return fired
     }
 
     /** 從現在的位置挑一個最划算的目標開火。 */

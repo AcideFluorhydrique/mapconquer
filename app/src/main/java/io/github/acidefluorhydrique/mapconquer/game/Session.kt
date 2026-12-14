@@ -398,7 +398,9 @@ class Session(
         for (unit in units) {
             if (unit.nationId != nation.id || !unit.isAlive) continue
             // 整回合沒動過就繼續築壕；動過的話 Orders 已經把它歸零了。
-            if (unit.movesLeft > 0 && !unit.hasAttacked && unit.entrenchment < MAX_ENTRENCHMENT) {
+            if (unit.movesLeft > 0 && !unit.hasAttacked && !unit.firedThisTurn &&
+                unit.entrenchment < MAX_ENTRENCHMENT
+            ) {
                 unit.entrenchment++
             }
         }
@@ -550,6 +552,7 @@ class Session(
             if (unit.nationId != nation.id || !unit.isAlive) continue
             unit.movesLeft = movementFor(unit)
             unit.hasAttacked = false
+            unit.firedThisTurn = false
 
             val supplied = suppliedTiles[unit.tile] || carriedByFriendlyBase(unit)
             if (supplied) {
@@ -1051,6 +1054,7 @@ class Session(
         for (unit in units) {
             unit.movesLeft = movementFor(unit)
             unit.hasAttacked = false
+            unit.firedThisTurn = false
         }
     }
 

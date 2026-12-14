@@ -1611,6 +1611,48 @@ class SessionTest {
     }
 
     @Test
+    fun `armour that kills keeps its movement, and loses it when the kill fails`() {
+        val s = session(
+            listOf(
+                ScenarioUnit("AAA", 2, 2, "ARMOUR", 1, ""),
+                ScenarioUnit("BBB", 3, 2, "INFANTRY", 1, ""),
+                ScenarioUnit("BBB", 2, 1, "INFANTRY", 1, "")
+            )
+        )
+        val armour = s.units.first { it.nationId == 0 }
+        val (weak, strong) = s.units.filter { it.nationId == 1 }
+        weak.hp = 1
+        val moves = armour.movesLeft
+        assertTrue(moves > 0)
+
+        assertTrue(Orders.attack(s, armour, weak.tile)!!.defenderDestroyed)
+        assertEquals("殲敵不花移動點", moves, armour.movesLeft)
+        val reachable = ArrayList<Int>()
+        Orders.computeReachable(s, armour, reachable)
+        assertTrue("殺完之後還能移動", reachable.isNotEmpty())
+
+        val result = Orders.attack(s, armour, strong.tile)
+        assertFalse("滿血的目標活了下來", result!!.defenderDestroyed)
+        assertEquals("沒殺掉就定身", 0, armour.movesLeft)
+    }
+
+    @Test
+    fun `a unit that fired does not dig in at the end of the turn`() {
+        val s = session(
+            listOf(
+                ScenarioUnit("AAA", 2, 2, "ARMOUR", 1, ""),
+                ScenarioUnit("BBB", 3, 2, "INFANTRY", 1, "")
+            )
+        )
+        val armour = s.units.first { it.nationId == 0 }
+        s.units.first { it.nationId == 1 }.hp = 1
+        assertTrue(Orders.attack(s, armour, s.map.index(3, 2))!!.defenderDestroyed)
+        assertTrue(armour.firedThisTurn)
+        assertFalse(armour.hasAttacked)
+        assertEquals(0, armour.entrenchment)
+    }
+
+    @Test
     fun `infantry gets no follow-up attack`() {
         val s = session(
             listOf(
