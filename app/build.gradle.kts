@@ -16,8 +16,8 @@ android {
         targetSdk = 34
         // versionName x.y.z 編成 versionCode = x*10000 + y*100 + z。三段各自 0–99。
         // 商店只存整數，所以 0.1.0 是 100，更新說明是 changelogs/100.txt。
-        versionCode = 100
-        versionName = "0.1.0"
+        versionCode = 101
+        versionName = "0.1.1"
     }
 
     buildTypes {

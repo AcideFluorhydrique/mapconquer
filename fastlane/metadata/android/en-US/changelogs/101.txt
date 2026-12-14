@@ -1,0 +1,4 @@
+- Armour and recon keep their movement after a kill: clear the line, advance, and attack again in the same turn
+- Bringing a city's defence to zero counts as a kill, so armour can breach the walls and drive in
+- The AI now follows up its armour's kills
+- A Logistics commander now recovers 16 extra supply each turn for the unit they lead
