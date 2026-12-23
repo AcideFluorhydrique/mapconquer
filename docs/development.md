@@ -112,12 +112,23 @@ fixtures:
   claimed twice, no ship spawned on land, no campaign objective you already own.
 - `CombatTest` — damage bounds, the rock-paper-scissors relationships, terrain and
   entrenchment, artillery's asymmetry.
+- `SaveGameTest` — a save read back is the same game, on the shipped scenarios
+  after a few turns of play, and it plays on identically (nations with the
+  aggressive profile excepted: their goal memory is deliberately not saved).
+- `StringResourcesTest` — every name the maps, scenarios and rules look up is
+  translated in all three languages, with matching placeholders.
 - `SessionTest` — the turn engine on small hand-written maps: capture, sieges,
   formations, air missions, surrender, the conquest victory and turn limit, and
   that a new game starts on the player's turn.
 - `ConquestSmokeTest` — loads the real world map with 100+ nations and plays
   several complete turns with the AI driving every side, asserting a set of state
   invariants after every turn.
+
+The rendering layer does need Android, so CI also plays the game on an emulator
+(`.github/workflows/device.yml`, API 26 and 34): `tools/devicesmoke.sh` starts a
+mission, saves by going to the background, is killed, continues, ends a turn, and
+then taps around at random, from a fixed seed. Screenshots are kept as an artifact.
+Both workflows run on `main`, on pull requests and on `test/**` branches.
 
 ## Generated content
 

@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 AcideFluorhydrique
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# 在一台已經開機的裝置或模擬器上實際玩一下 debug 版：
+#
+#     ./gradlew assembleDebug && tools/devicesmoke.sh [截圖資料夾]
+#
+# 注意：它會清掉裝置上這個 app 的資料（包括存檔）。
+#
+# JVM 測試碰不到畫面層（GameView 與所有 renderer）。這支腳本走一遍玩家的路：開第一場
+# 戰役、切到背景、程序被系統殺掉、回來按「繼續」，最後用固定種子亂點一輪。
+# 任何一步閃退、存檔沒寫出來、讀檔後存檔不見了，都算失敗。
+set -euo pipefail
+
+app=io.github.acidefluorhydrique.mapconquer
+apk=app/build/outputs/apk/debug/app-debug.apk
+shots=${1:-build/device}
+mkdir -p "$shots"
+
+fail() { echo "devicesmoke: $*" >&2; exit 1; }
+
+finish() {
+    status=$?
+    adb logcat -d > "$shots/logcat.txt" || true
+    if [ "$status" -ne 0 ]; then
+        adb exec-out screencap -p > "$shots/failure.png" || true
+        adb logcat -b crash -d || true
+    fi
+    adb shell wm size reset || true
+    adb shell wm density reset || true
+}
+trap finish EXIT
+
+shot() { adb exec-out screencap -p > "$shots/$1.png"; }
+tap() { adb shell input tap "$1" "$2"; sleep 2; }
+save() { adb shell run-as "$app" cat files/session.save 2>/dev/null || true; }
+
+# 只算這個 app 的閃退；剛開機的模擬器上，別的系統程序也會自己倒。
+crashed() { adb logcat -b crash -d | grep -q "Process: $app"; }
+
+alive() {
+    adb shell pidof "$app" > /dev/null || fail "$1：程序不在了"
+    ! crashed || fail "$1：閃退"
+}
+
+launch() {
+    adb shell am start -W -n "$app/.MainActivity" > /dev/null
+    sleep 4
+}
+
+# 畫面大小固定，下面的座標才有意義：介面依畫面高度縮放（core/Ui.kt），
+# 橫向 1920x1080 時一個基準單位是 2.7 像素。版面改了就要跟著改這裡的座標。
+adb shell wm size 1080x1920
+adb shell wm density 400
+adb install -r "$apk"
+adb shell pm clear "$app" > /dev/null
+# 剛開機時 logcat 偶爾清不掉，多試幾次。
+for _ in 1 2 3 4 5; do if adb logcat -b all -c; then break; fi; sleep 2; done
+
+launch
+alive 主選單
+shot 1-menu
+
+tap 960 472    # 主選單第一顆：戰役（還沒有存檔）
+shot 2-campaign
+tap 960 273    # 第一場戰役
+shot 3-setup
+tap 960 1018   # 開始
+sleep 3
+alive 開局
+shot 4-game
+
+# 切到背景要存檔，然後模擬系統把背景程序收掉。
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+save | grep -q '^turn 1' || fail "切到背景之後沒有存檔"
+before=$(save)
+adb shell am kill "$app"
+sleep 2
+! adb shell pidof "$app" > /dev/null || adb shell am force-stop "$app"
+
+launch
+shot 5-menu-with-save
+tap 960 356    # 繼續
+sleep 3
+alive 讀檔
+shot 6-restored
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+[ "$(save)" = "$before" ] || fail "讀檔再存檔，內容不一樣了"
+
+# 結束回合，等 AI 走完。輪回玩家時會自動存檔，存檔裡的回合數就是證據。
+launch
+tap 1798 54
+for _ in $(seq 1 60); do
+    if save | grep -q '^turn 2'; then break; fi
+    sleep 2
+done
+save | grep -q '^turn 2' || fail "結束回合之後 AI 沒有走完"
+alive 第二回合
+shot 7-turn-2
+
+# 亂點一輪。種子固定，出事時重跑得出同一串操作。不用 monkey：它會拉下通知列、點到別的
+# app，倒的常常是系統而不是遊戲。這裡只點畫面裡面，避開會觸發系統手勢的邊緣。
+awk -v seed=20261223 -v n=250 'BEGIN {
+    srand(seed)
+    for (i = 0; i < n; i++) {
+        x = 60 + int(rand() * 1800); y = 30 + int(rand() * 1000)
+        if (rand() < 0.15) printf "input swipe %d %d %d %d 150\n", x, 200 + y / 2, 60 + int(rand() * 1800), 200 + int(rand() * 700)
+        else printf "input tap %d %d\n", x, y
+    }
+}' > "$shots/taps.txt"
+adb shell < "$shots/taps.txt"
+sleep 2
+shot 8-random
+alive 亂點
+! adb logcat -d | grep -q "ANR in $app" || fail "亂點時沒有回應"
+
+echo "devicesmoke: 開局、存檔、讀檔、結束回合與 250 次亂點都沒有問題。"
