@@ -6,6 +6,7 @@ package io.github.acidefluorhydrique.mapconquer
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.PixelFormat
 import android.graphics.RectF
 import android.view.MotionEvent
 import android.view.SurfaceHolder
@@ -128,6 +129,8 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
 
     init {
         holder.addCallback(this)
+        // SurfaceView 預設是 16 位元色（RGB565），深色漸層會出現一條一條的色帶。
+        holder.setFormat(PixelFormat.RGBX_8888)
         isFocusable = true
         Strings.init(context)
         soundEnabled = Prefs.getBool(context, Prefs.KEY_SOUND, true)

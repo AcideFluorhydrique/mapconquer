@@ -235,18 +235,18 @@ class MenuRenderer {
                 if (unlocked) Colors.of(Widgets.INK_DIM) else Colors.of("#556677")
             )
 
-            if (showStars) {
+            if (!unlocked) {
+                // 沒解鎖的關卡不可能有星，同一個位置改寫「未解鎖」，兩者一起畫會疊在一起。
+                Widgets.right(
+                    canvas, Strings.get(R.string.campaign_locked), inner.right - Ui.dp(14f),
+                    inner.centerY() + Ui.dp(4f), Ui.dp(11f), Colors.of("#7A8794")
+                )
+            } else if (showStars) {
                 Widgets.stars(canvas, inner.right - Ui.dp(48f), inner.centerY() + Ui.dp(5f), starsOf(scenario), Ui.dp(13f))
             } else {
                 Widgets.right(
                     canvas, scenario.startYear.toString(), inner.right - Ui.dp(14f),
                     inner.centerY() + Ui.dp(5f), Ui.dp(15f), Colors.of("#F2D08A"), bold = true
-                )
-            }
-            if (!unlocked) {
-                Widgets.right(
-                    canvas, Strings.get(R.string.campaign_locked), inner.right - Ui.dp(14f),
-                    inner.bottom - Ui.dp(8f), Ui.dp(9.5f), Colors.of("#7A8794")
                 )
             }
             buttons.add(ID_SCENARIO, inner, payload = i, isEnabled = unlocked)
