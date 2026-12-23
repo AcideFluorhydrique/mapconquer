@@ -7,7 +7,11 @@ import android.content.Context
 import io.github.acidefluorhydrique.mapconquer.units.ArmyUnit
 import io.github.acidefluorhydrique.mapconquer.units.UnitKind
 import io.github.acidefluorhydrique.mapconquer.world.MapLoader
+import io.github.acidefluorhydrique.mapconquer.world.WorldMap
 import java.io.File
+import java.io.FileOutputStream
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 /**
  * 存檔。
@@ -55,6 +59,30 @@ object SaveGame {
     // ------------------------------------------------------------------
 
     fun save(context: Context, session: Session): Boolean = runCatching {
+        writeAtomically(file(context), encode(session))
+        true
+    }.getOrDefault(false)
+
+    /**
+     * 先寫到旁邊的暫存檔，寫完整了才換上去。
+     *
+     * 直接覆寫的話，寫到一半被系統殺掉（切到背景時正是最容易被殺的時候）會留下半份存檔：
+     * 後半段的部隊沒了，讀檔卻照樣成功。換檔是原子的，所以任何時候讀到的不是新的就是舊的。
+     */
+    internal fun writeAtomically(target: File, text: String) {
+        val partial = File(target.path + ".tmp")
+        FileOutputStream(partial).use {
+            it.write(text.toByteArray())
+            it.fd.sync()
+        }
+        Files.move(
+            partial.toPath(), target.toPath(),
+            StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING
+        )
+    }
+
+    /** 把一局寫成存檔的文字。不碰 Android，JVM 測試才能驗存檔前後完全一致。 */
+    internal fun encode(session: Session): String {
         val sb = StringBuilder(8 * 1024)
         sb.append("v ").append(VERSION).append('\n')
         sb.append("scenario ").append(session.scenario.id).append('\n')
@@ -96,7 +124,10 @@ object SaveGame {
                 .append(if (nation.eliminated) 1 else 0).append(' ')
                 .append(nation.unitsKilled).append(' ')
                 .append(nation.unitsLost).append(' ')
-                .append(nation.provincesTaken).append('\n')
+                .append(nation.provincesTaken).append(' ')
+                // 收入快照只在回合開始時算。不存的話，讀檔後 HUD 顯示的是開局第一回合的收入。
+                .append(nation.lastIncome).append(' ')
+                .append(nation.lastUpkeep).append('\n')
         }
 
         for (unit in session.units) {
@@ -119,9 +150,15 @@ object SaveGame {
                 .append(unit.size).append('\n')
         }
 
-        file(context).writeText(sb.toString())
-        true
-    }.getOrDefault(false)
+        // 上船的先後決定下船時輪到誰，光靠 transportId 還原不出來。
+        for (ship in session.units) {
+            if (ship.cargo.size < 2) continue
+            sb.append("cargo ").append(ship.id).append(' ')
+                .append(ship.cargo.joinToString(",")).append('\n')
+        }
+
+        return sb.toString()
+    }
 
     // ------------------------------------------------------------------
     // 讀取
@@ -156,11 +193,20 @@ object SaveGame {
         if (scenarioId.isEmpty()) null else Summary(scenarioId, playerCode, difficulty, turn)
     }.getOrNull()
 
-    fun load(context: Context): Restore = runCatching { restore(context) }
-        .getOrNull() ?: Restore.Broken
+    fun load(context: Context): Restore = runCatching {
+        decode(
+            file(context).readLines(),
+            scenarioOf = { ScenarioLoader.load(context, it) },
+            mapOf = { MapLoader.load(context, it) }
+        )
+    }.getOrNull() ?: Restore.Broken
 
-    private fun restore(context: Context): Restore {
-        val lines = file(context).readLines()
+    /** 由存檔的每一行還原一局。劇本與地圖從哪裡讀由呼叫端決定（app 讀 assets，測試讀檔案）。 */
+    internal fun decode(
+        lines: List<String>,
+        scenarioOf: (String) -> Scenario,
+        mapOf: (String) -> WorldMap
+    ): Restore {
         if (lines.isEmpty()) return Restore.Broken
 
         var version = 0
@@ -178,6 +224,7 @@ object SaveGame {
         var sorties = ""
         val nationLines = ArrayList<String>()
         val unitLines = ArrayList<String>()
+        val cargoLines = ArrayList<String>()
 
         for (line in lines) {
             val sep = line.indexOf(' ')
@@ -201,17 +248,24 @@ object SaveGame {
                 "sorties" -> sorties = value
                 "nation" -> nationLines.add(value)
                 "unit" -> unitLines.add(value)
+                "cargo" -> cargoLines.add(value)
             }
         }
         if (scenarioId.isEmpty()) return Restore.Broken
         if (version != VERSION) return Restore.Outdated
 
-        val scenario = ScenarioLoader.load(context, scenarioId)
-        val map = MapLoader.load(context, scenario.mapId)
+        val scenario = scenarioOf(scenarioId)
+        val map = mapOf(scenario.mapId)
         // 沒有指紋的存檔來自加上指紋之前的版本，而那一版之後地圖已經重新產生過，
         // 所以一律視為舊的。
         if (mapPrint != map.fingerprint) return Restore.Outdated
         val session = Session(map, scenario, difficulty, playerCode, rngState)
+
+        // 省份與部隊記的是國家的索引。劇本改了參戰國名單的話，同一個索引就變成另一個國家，
+        // 地圖指紋看不出這件事，所以名單也要對得上。
+        if (nationLines.map { it.substringBefore(' ') } != session.nations.map { it.code }) {
+            return Restore.Outdated
+        }
 
         session.turn = turn
         session.activeNationId = active.coerceIn(0, session.nations.size - 1)
@@ -248,6 +302,11 @@ object SaveGame {
             nation.unitsKilled = p[4].toIntOrNull() ?: 0
             nation.unitsLost = p[5].toIntOrNull() ?: 0
             nation.provincesTaken = p[6].toIntOrNull() ?: 0
+            // 0.1.1 以前的存檔沒有這兩欄。
+            if (p.size >= 9) {
+                nation.lastIncome = p[7].toIntOrNull() ?: 0
+                nation.lastUpkeep = p[8].toIntOrNull() ?: 0
+            }
         }
 
         session.clearAllUnits()
@@ -275,6 +334,11 @@ object SaveGame {
             session.restoreUnit(unit)
         }
         session.rebuildCargoLinks()
+        for (line in cargoLines) {
+            val ship = line.substringBefore(' ').toIntOrNull()?.let { session.unitById(it) } ?: continue
+            val order = line.substringAfter(' ').split(',').mapNotNull { it.trim().toIntOrNull() }
+            ship.cargo.sortBy { order.indexOf(it) }
+        }
         // 讀檔時先跑過一次開局的 beginNationTurn，那會清掉起飛紀錄，所以放在最後才蓋回去。
         session.sortieBases.clear()
         sorties.split(',').mapNotNullTo(session.sortieBases) { it.trim().toIntOrNull() }

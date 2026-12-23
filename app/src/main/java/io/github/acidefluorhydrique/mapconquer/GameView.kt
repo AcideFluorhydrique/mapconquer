@@ -184,9 +184,13 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
 
     fun onActivityResume() = startLoop()
 
+    /**
+     * 先停下繪製執行緒再存檔。AI 的回合是在那條執行緒上跑的，邊跑邊存會存到走了一半的
+     * 狀態，或因為部隊清單正在變動而整份存檔失敗。
+     */
     fun onActivityPause() {
-        autoSave()
         stopLoop()
+        synchronized(holder) { autoSave() }
     }
 
     fun onActivityDestroy() = stopLoop()
