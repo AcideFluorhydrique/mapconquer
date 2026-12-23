@@ -59,6 +59,8 @@ jobs:
           "$tools/sdkmanager" --install emulator platform-tools "$IMAGE" > /dev/null
           mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$tools/avdmanager" create avd --force --name smoke --package "$IMAGE"
+          # 預設的螢幕只有 320x640，而舊版 Android 不准 wm size 放大到兩倍以上。
+          printf 'hw.lcd.width=1080\nhw.lcd.height=1920\nhw.lcd.density=400\n' >> "$ANDROID_AVD_HOME/smoke.avd/config.ini"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           nohup "$ANDROID_HOME/emulator/emulator" -avd smoke -no-window -no-audio -no-boot-anim \
             -no-snapshot -gpu swiftshader_indirect -memory 3072 > "$RUNNER_TEMP/emulator.log" 2>&1 &
