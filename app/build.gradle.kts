@@ -35,12 +35,14 @@ android {
         jvmTarget = "17"
     }
 
-    // lint 的報告本來只被打包成 artifact，等於錯誤藏在一個要下載解壓才看得到的
-    // zip 裡。textOutput 指向 stdout 之後，違規內容直接印在 CI log 上，
-    // 讀 log 就知道是哪一條規則，不必為了看一行訊息再跑一次建置。
+    // 文字報告寫在 build/reports/lint-results-debug.txt，CI 會把它印在 log 上，
+    // 讀 log 就知道是哪一條規則，不必下載 artifact。（這裡原本寫 textOutput = file("stdout")，
+    // 但這一版 AGP 把它當成檔名，報告進了 app/stdout 這個檔案，log 上什麼也沒有。）
     lint {
         textReport = true
-        textOutput = file("stdout")
+        // 字串都用名稱查（core/Strings.byName），lint 看不到，把將近七百條都報成沒用到，
+        // 真正的問題淹在裡面。鍵有沒有對上由 StringResourcesTest 檢查。
+        disable += "UnusedResources"
         htmlReport = true
         xmlReport = true
     }
