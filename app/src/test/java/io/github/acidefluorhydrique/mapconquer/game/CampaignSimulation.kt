@@ -38,7 +38,7 @@ class CampaignSimulation {
         for (id in ids) TestAssets.cachedMap(TestAssets.scenario(id).mapId)
 
         val pool = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors())
-        val rows = ids.flatMap { id -> (1..seeds).map { seed -> pool.submit(Callable { run(id, seed) }) } }
+        val rows = ids.flatMap { id -> (1..seeds).map { seed -> pool.submit(Callable { playMission(id, seed) }) } }
             .map { it.get() }
         pool.shutdown()
         val report = (
@@ -51,7 +51,7 @@ class CampaignSimulation {
         println(report)
     }
 
-    private fun run(id: String, seed: Int): String {
+    private fun playMission(id: String, seed: Int): String {
         val scenario = TestAssets.scenario(id)
         val session = Session(
             TestAssets.cachedMap(scenario.mapId), scenario, Difficulty.OFFICER,
