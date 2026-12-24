@@ -9,7 +9,7 @@
 # 注意：它會清掉裝置上這個 app 的資料（包括存檔）。
 #
 # JVM 測試碰不到畫面層（GameView 與所有 renderer）。這支腳本走一遍玩家的路：開第一場
-# 戰役、切到背景、程序被系統殺掉、回來按「繼續」，最後用固定種子亂點一輪。
+# 戰役、切到背景、程序被系統殺掉、回來按「繼續」，再看一則劇情，最後用固定種子亂點一輪。
 # 任何一步閃退、存檔沒寫出來、讀檔後存檔不見了，都算失敗。
 set -euo pipefail
 
@@ -101,6 +101,26 @@ save | grep -q '^turn 2' || fail "結束回合之後 AI 沒有走完"
 alive 第二回合
 shot 7-turn-2
 
+# 劇情對話框：把存檔改成高難度的第 7 回合再讀進來，蘇聯就該從背後打進波蘭。
+# 用改存檔的而不是真的打到第 7 回合，是因為 AI 每次打成什麼樣子不一定。
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+adb shell am force-stop "$app"
+adb shell run-as "$app" sed -i -e "'s/^turn .*/turn 7/'" -e "'s/^difficulty .*/difficulty COMMANDER/'" files/session.save
+save | grep -q '^turn 7' || fail "存檔沒有改成功"
+launch
+tap 960 356    # 繼續
+sleep 3
+alive 劇情
+shot 8-story
+for _ in 1 2 3 4; do tap 960 540; done   # 一則一則看完
+shot 9-after-story
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+save | grep -q '^story .*poland_soviet' || fail "第 7 回合蘇聯沒有參戰"
+! save | grep -q '^unread' || fail "點過的劇情還留在待看清單"
+launch
+
 # 亂點一輪。種子固定，出事時重跑得出同一串操作。不用 monkey：它會拉下通知列、點到別的
 # app，倒的常常是系統而不是遊戲。這裡只點畫面裡面，避開會觸發系統手勢的邊緣。
 awk -v seed=20261223 -v n=250 'BEGIN {
@@ -113,8 +133,8 @@ awk -v seed=20261223 -v n=250 'BEGIN {
 }' > "$shots/taps.txt"
 adb shell < "$shots/taps.txt"
 sleep 2
-shot 8-random
+shot 10-random
 alive 亂點
 ! adb logcat -d | grep -q "ANR in $app" || fail "亂點時沒有回應"
 
-echo "devicesmoke: 開局、存檔、讀檔、結束回合與 250 次亂點都沒有問題。"
+echo "devicesmoke: 開局、存檔、讀檔、結束回合、劇情與 250 次亂點都沒有問題。"

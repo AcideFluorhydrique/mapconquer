@@ -7,7 +7,7 @@ map philippines_1944
 mode CAMPAIGN
 nameKey scn_campaign_ww2_06_philippines
 descKey scn_campaign_ww2_06_philippines_desc
-order 212
+order 214
 chapter ww2_pacific
 route ALLIES
 turnLimit 40
@@ -61,3 +61,7 @@ USA
 
 [objectives]
 CAPTURE_PROVINCES|3-4|0
+
+[events]
+phil_returned|RECRUIT|USA|HELD:USA:5|MORALE:USA:1:4;FUNDS:USA:300
+phil_yamato|COMMANDER|JPN|FROM:9|SPAWN:JPN:BATTLESHIP:4:1:1:1417;SPAWN:JPN:CRUISER:3:1:2:1417

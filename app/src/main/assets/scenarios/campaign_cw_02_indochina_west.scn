@@ -7,7 +7,7 @@ map indochina_1968
 mode CAMPAIGN
 nameKey scn_campaign_cw_02_indochina_west
 descKey scn_campaign_cw_02_indochina_west_desc
-order 312
+order 315
 chapter cold_war
 route WEST
 turnLimit 36
@@ -73,3 +73,7 @@ USA
 
 [objectives]
 HOLD_PROVINCES|6|30
+
+[events]
+indo_tet|RECRUIT|VNM|FROM:10|SPAWN:VNM:INFANTRY:2:1:3:2578;MORALE:USA:-1:3
+indo_trail|COMMANDER|VNM|FROM:4|FUNDS:VNM:500;SPAWN:VNM:INFANTRY:2:1:2:1040

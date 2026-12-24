@@ -3,7 +3,8 @@
 """
 戰役關卡的定義。
 
-戰役分成三章：二戰歐洲、二戰太平洋、冷戰，每一章兩條陣營路線。
+戰役分成四章：二戰歐洲、二戰太平洋、冷戰各有兩條陣營路線，灰燼戰爭只有聯合國軍一條。
+第四章與其他劇情關卡在 campaign_story.py，每一關的劇情事件也在那裡。
 同一場仗常常兩邊都能打 —— 兵力與地圖沿用，玩家、目標與星等換掉。
 
 用真實國家而不是抽象番號，是因為識別
@@ -25,7 +26,9 @@
 
 import copy
 
+import campaign_story
 import places
+import theatres
 
 # 虛構陣營。目前是空的：每一關都用真實國家，識別交給國旗。
 # 這張表留著是因為 genworld 的解析路徑走它 —— 將來若要做純教學關，
@@ -151,7 +154,7 @@ CAMPAIGN = [
         "id": "campaign_ww2_03_desert",
         "chapter": "ww2_europe",
         "route": "ALLIES",
-        "order": 113,
+        "order": 115,
         "map": "desert_1942",
         "year": 1942,
         "player": "GBR",
@@ -189,7 +192,7 @@ CAMPAIGN = [
         "id": "campaign_ww2_04_south_seas",
         "chapter": "ww2_pacific",
         "route": "AXIS",
-        "order": 201,
+        "order": 203,
         "map": "south_seas_1942",
         "year": 1942,
         "player": "JPN",
@@ -231,7 +234,7 @@ CAMPAIGN = [
         "id": "campaign_ww2_05_east_front",
         "chapter": "ww2_europe",
         "route": "ALLIES",
-        "order": 114,
+        "order": 116,
         "map": "east_front_1943",
         "year": 1943,
         "player": "RUS",
@@ -278,7 +281,7 @@ CAMPAIGN = [
         "id": "campaign_cw_01_suez",
         "chapter": "cold_war",
         "route": "EAST",
-        "order": 301,
+        "order": 303,
         "map": "suez_1956",
         "year": 1956,
         "player": "EGY",
@@ -314,7 +317,7 @@ CAMPAIGN = [
         "id": "campaign_cw_02_indochina",
         "chapter": "cold_war",
         "route": "EAST",
-        "order": 302,
+        "order": 305,
         "map": "indochina_1968",
         "year": 1968,
         "player": "VNM",
@@ -355,7 +358,7 @@ CAMPAIGN = [
         "id": "campaign_cw_03_central_front",
         "chapter": "cold_war",
         "route": "WEST",
-        "order": 313,
+        "order": 316,
         "map": "europe_1985",
         "year": 1985,
         "player": "DEU",
@@ -425,7 +428,7 @@ PHILIPPINES = {
     "id": "campaign_ww2_06_philippines",
     "chapter": "ww2_pacific",
     "route": "ALLIES",
-    "order": 212,
+    "order": 214,
     "map": "philippines_1944",
     "year": 1944,
     "player": "USA",
@@ -492,28 +495,39 @@ CAMPAIGN += [
             route="AXIS", order=103, player="DEU", turn_limit=38, stars=(24, 32),
             objectives=[("CAPTURE_PROVINCES", ["prov_alexandria", "prov_cairo"])],
             ai={"GBR": "BALANCED"}),
-    flipped("campaign_ww2_05_east_front", id="campaign_ww2_05_east_front_axis",
-            route="AXIS", order=104, player="DEU", turn_limit=34, stars=(28, 31),
-            objectives=[("HOLD_PROVINCES", ["prov_kyiv", "prov_kharkiv"], 28)],
-            ai={"RUS": "AGGRESSIVE"}),
     flipped("campaign_ww2_04_south_seas", id="campaign_ww2_04_south_seas_allies",
-            route="ALLIES", order=211, player="GBR", turn_limit=28, stars=(22, 25),
+            route="ALLIES", order=212, player="GBR", turn_limit=28, stars=(22, 25),
             objectives=[("HOLD_PROVINCES", ["prov_singapore"], 22)],
             ai={"JPN": "AGGRESSIVE"}),
-    flipped("campaign_ww2_06_philippines", id="campaign_ww2_06_philippines_axis",
-            route="AXIS", order=202, player="JPN", turn_limit=32, stars=(26, 29),
-            objectives=[("HOLD_PROVINCES", ["prov_manila", "prov_cebu"], 26)],
-            ai={"USA": "AGGRESSIVE"}),
     flipped("campaign_cw_01_suez", id="campaign_cw_01_suez_west",
-            route="WEST", order=311, player="FRA", turn_limit=30, stars=(18, 24),
+            route="WEST", order=313, player="FRA", turn_limit=30, stars=(18, 24),
             objectives=[("CAPTURE_PROVINCES", ["prov_alexandria", "prov_cairo"])],
             ai={"EGY": "TURTLE"}),
     flipped("campaign_cw_02_indochina", id="campaign_cw_02_indochina_west",
-            route="WEST", order=312, player="USA", turn_limit=36, stars=(30, 33),
+            route="WEST", order=315, player="USA", turn_limit=36, stars=(30, 33),
             objectives=[("HOLD_PROVINCES", ["prov_ho_chi_minh"], 30)],
             ai={"VNM": "AGGRESSIVE"}),
     flipped("campaign_cw_03_central_front", id="campaign_cw_03_central_front_pact",
-            route="EAST", order=303, player="RUS", turn_limit=35, stars=(22, 30),
+            route="EAST", order=306, player="RUS", turn_limit=35, stars=(22, 30),
             objectives=[("CAPTURE_PROVINCES", ["prov_hamburg", "prov_munich"])],
             ai={"DEU": "BALANCED"}),
 ]
+
+
+# ----------------------------------------------------------------------
+# 軸心路線的南洋接在 1941 年的菲律賓後面：菲律賓已經是日軍的，剩下的是新加坡與荷屬東印度。
+# 同盟路線（新加坡要塞）維持原來的兵力。
+# ----------------------------------------------------------------------
+_SEAS = BY_ID["campaign_ww2_04_south_seas"]
+_SEAS["forces"]["JPN"] = _SEAS["forces"]["JPN"] + _SEAS["forces"].pop("USA")
+_SEAS["blocs"] = {"AXIS": ["JPN"], "ALLIES": ["GBR", "NLD"]}
+_SEAS["roster"].pop("USA")
+_SEAS["objectives"] = [("CAPTURE_PROVINCES", ["prov_singapore", "prov_jakarta"])]
+
+
+# ----------------------------------------------------------------------
+# 劇情：替上面的關卡補上事件，再接上 campaign_story.py 的新關卡。
+# ----------------------------------------------------------------------
+for _mission in CAMPAIGN:
+    _mission.update(campaign_story.EXISTING.get(_mission["id"], {}))
+CAMPAIGN += [campaign_story.expand(spec, theatres.THEATRE_BY_ID[spec["map"]]) for spec in campaign_story.NEW]

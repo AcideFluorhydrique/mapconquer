@@ -119,7 +119,9 @@ class Scenario(
     /** 戰役章節，例如 ww2_europe。征服劇本是空的。 */
     val chapter: String = "",
     /** 章節裡的路線，用陣營代碼表示（AXIS、ALLIES、EAST、WEST）。 */
-    val route: String = ""
+    val route: String = "",
+    /** 劇情事件，依檔案裡的順序。 */
+    val story: List<StoryEvent> = emptyList()
 ) {
     fun nationByCode(code: String): ScenarioNation? = nations.firstOrNull { it.code == code }
 

@@ -115,6 +115,11 @@ fixtures:
 - `SaveGameTest` — a save read back is the same game, on the shipped scenarios
   after a few turns of play, and it plays on identically (nations with the
   aggressive profile excepted: their goal memory is deliberately not saved).
+- `StoryTest` — every story event names nations and provinces that exist and its
+  reinforcements really fit on the map; the Soviet entry, Sedan, Italy changing
+  sides and the final betrayals happen on cue, and never again after a reload.
+- `CampaignSimulation` (skipped by default) — the AI plays every mission, to find
+  the ones that are trivial or cannot be won.
 - `StringResourcesTest` — every name the maps, scenarios and rules look up is
   translated in all three languages, with matching placeholders.
 - `SessionTest` — the turn engine on small hand-written maps: capture, sieges,
@@ -126,8 +131,8 @@ fixtures:
 
 The rendering layer does need Android, so CI also plays the game on an emulator
 (`.github/workflows/device.yml`, API 26 and 34): `tools/devicesmoke.sh` starts a
-mission, saves by going to the background, is killed, continues, ends a turn, and
-then taps around at random, from a fixed seed. Screenshots are kept as an artifact.
+mission, saves by going to the background, is killed, continues, ends a turn, reads
+a story event, and then taps around at random, from a fixed seed. Screenshots are kept as an artifact.
 Both workflows run on `main`, on pull requests and on `test/**` branches.
 
 ## Generated content
@@ -147,7 +152,8 @@ python3 tools/genstrings.py   # → app/src/main/res/values*/strings.xml
   such as Arabia and Africa).
 - `tools/theatres.py` — the theatre maps: for each one its bounds, its own list of
   cities (owned as they were on the day the campaign opened), which rivers to
-  draw, and hand-drawn polygons for relief and vegetation.
+  draw, and hand-drawn polygons for relief and vegetation. The 22 maps of the
+  story missions are in `tools/theatres_story.py`.
 - `tools/naturalearth.py` and `tools/data/` — the theatre maps take their
   coastlines and rivers from [Natural Earth](https://www.naturalearthdata.com),
   which is in the public domain. Only the small cropped extracts each theatre
@@ -160,6 +166,12 @@ python3 tools/genstrings.py   # → app/src/main/res/values*/strings.xml
   languages, plus how nations merge, split and ally in each year. Both the map
   files and the translations come from this table, so they can never drift apart.
 - `tools/scenarios.py` — the campaign battles.
+- `tools/campaign_story.py` and `tools/story_text.py` — the story missions, the
+  story events of every mission, and their text in all three languages. An event is
+  a minimum difficulty, a speaker, conditions and effects; it happens once, when all
+  its conditions hold. The notation is described at the top of `campaign_story.py`
+  and the rules in `game/Story.kt`. A misspelt nation, city or unit makes
+  `genworld.py` fail.
 - `tools/topology.py` — the geography written down as rules: borders that must
   exist, seas that must stay seas, and countries whose mainland must be one piece.
   `genworld.py` fails when the world map breaks any of them.

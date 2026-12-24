@@ -7,7 +7,7 @@ map east_front_1943
 mode CAMPAIGN
 nameKey scn_campaign_ww2_05_east_front
 descKey scn_campaign_ww2_05_east_front_desc
-order 114
+order 116
 chapter ww2_europe
 route ALLIES
 turnLimit 40
@@ -78,3 +78,7 @@ RUS
 
 [objectives]
 CAPTURE_PROVINCES|0,3|0
+
+[events]
+east_citadel|OFFICER|DEU|FROM:3|SPAWN:DEU:ARMOUR:3:1:2:2782;SPAWN:DEU:ARMOUR:3:1:1:3790
+east_romania|RECRUIT|ROU|HELD:RUS:4|JOIN:ROU:ALLIES:BALANCED;MORALE:DEU:-1:4

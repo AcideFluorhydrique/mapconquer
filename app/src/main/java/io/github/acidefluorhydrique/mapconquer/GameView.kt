@@ -79,6 +79,9 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
     private var ai: AiPlayer? = null
     private var panel = Panel.NONE
 
+    /** 這一局的勝負記進進度了沒有。 */
+    private var resultRecorded = false
+
     // ---- 選單資料 ----
     private var allScenarios: List<Scenario> = emptyList()
     private var campaignScenarios: List<Scenario> = emptyList()
@@ -212,10 +215,19 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
             over.sortie?.let { if (it.arrived && !it.resolved) landSortie(active, it) }
         }
 
+        // 劇情等玩家手上的面板關掉、飛機降落之後再演；演的時候電腦停下來等。
+        if (panel == Panel.NONE && active.pendingStory.isNotEmpty() && overlay?.sortieInFlight != true) {
+            panel = Panel.STORY
+            cancelMission()
+            Audio.play(Sfx.TURN)
+        }
         if (active.status != SessionStatus.PLAYING) {
-            if (panel != Panel.RESULT) onGameFinished(active)
+            // 成績先記下來：玩家可能沒看完最後一幕就離開。
+            if (!resultRecorded) recordResult(active)
+            if (panel != Panel.RESULT && active.pendingStory.isEmpty()) showResult(active)
             return
         }
+        if (panel == Panel.STORY) return
         if (active.isPlayerTurn) {
             ai = null
             return
@@ -248,11 +260,23 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
         autoSave()
     }
 
-    private fun onGameFinished(active: Session) {
+    private fun showResult(active: Session) {
         panel = Panel.RESULT
         Audio.play(if (active.status == SessionStatus.VICTORY) Sfx.VICTORY else Sfx.DEFEAT)
+    }
+
+    /** 看完一則劇情。連著好幾則的話留在同一個畫面往下看。 */
+    private fun nextStory() {
+        val active = session ?: return
+        active.pendingStory.removeFirstOrNull()
+        if (active.pendingStory.isEmpty()) panel = Panel.NONE
+        overlay?.let { refreshHighlights(active, it) }
+    }
+
+    private fun recordResult(active: Session) {
+        resultRecorded = true
         if (active.status == SessionStatus.VICTORY && active.scenario.mode == GameMode.CAMPAIGN) {
-            val stars = active.scenario.starsFor(active.turn)
+            val stars = active.starsNow()
             Progress.recordCampaignResult(context, active.scenario.id, stars)
         }
         SaveGame.delete(context)
@@ -509,6 +533,7 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
             HudRenderer.ID_TOGGLE_GRID -> overlay?.let { it.showGrid = !it.showGrid }
             HudRenderer.ID_TOGGLE_SUPPLY -> overlay?.let { it.showSupply = !it.showSupply }
 
+            PanelRenderer.ID_STORY_NEXT -> nextStory()
             PanelRenderer.ID_CLOSE, PanelRenderer.ID_RESUME -> panel = Panel.NONE
             PanelRenderer.ID_BUILD_KIND -> buildUnit(payload)
             PanelRenderer.ID_BUILD_SIZE -> panelRenderer?.productionSize = payload
@@ -546,6 +571,10 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
     fun onBackPressed(): Boolean {
         synchronized(holder) {
             return when {
+                screen == Screen.GAME && panel == Panel.STORY -> {
+                    nextStory()
+                    true
+                }
                 screen == Screen.GAME && panel != Panel.NONE -> {
                     panel = Panel.NONE
                     true
@@ -1049,8 +1078,11 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
         panelRenderer = PanelRenderer(active)
         ai = null
         undoRecord = null
+        resultRecorded = false
         panel = Panel.NONE
         screen = Screen.GAME
+        // 開場的劇情。讀檔進來的話，看過的不會再演。
+        active.refreshOutcome()
 
         val cam = Camera(active.map)
         cam.insetTop = Ui.topBarHeight

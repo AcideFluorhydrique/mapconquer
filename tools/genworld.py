@@ -14,10 +14,13 @@ import heapq
 import math
 import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import campaign_story
 import hexraster
+import naturalearth
 import places
 import scenarios as scn
 import theatres
@@ -90,6 +93,7 @@ class BuiltMap:
         self.rescued = 0                     # 靠錨點才站上陸地的城市數
         self.index_by_key = {p[0]: i for i, p in enumerate(provinces)}
         self.province_of = None              # 逐格的省份 id
+        self.polar = False                   # 座標是極點為中心的平面，不是經緯度
 
 
 def nearest_land_tile(grid, is_land, lon, lat, allowed=None):
@@ -308,6 +312,7 @@ def build_theatre(theatre):
     )
     built = BuiltMap(theatre["id"], grid, terrain, is_land, provinces)
     built.province_of = assign_provinces(grid, is_land, seeds, single)
+    built.polar = theatre.get("polar", False)
     return built
 
 
@@ -785,6 +790,78 @@ def campaign_profile(code, mission):
     return colour, funds, profile
 
 
+def event_line(built, mission, event, owners):
+    """
+    一則劇情事件的劇本行：把城市的鍵換成省份編號、兵種縮寫換成全名、地點換成格子編號。
+
+    寫錯的鍵、兵種與國家都讓產生器失敗。遊戲端看到的只有數字，錯了很難看出來。
+    """
+    name, difficulty, speaker, conditions, effects = event
+    if len(conditions) == 0:
+        raise SystemExit("%s / %s：事件沒有條件" % (mission["id"], name))
+
+    def fail(what):
+        raise SystemExit("%s / %s：%s" % (mission["id"], name, what))
+
+    def nation(code):
+        if code not in owners:
+            fail("這一關沒有 %s" % code)
+        return code
+
+    def ids(keys):
+        out = []
+        for key in keys.split(","):
+            if "prov_" + key not in built.index_by_key:
+                fail("%s 不在圖上" % key)
+            out.append(built.index_by_key["prov_" + key])
+        return compress_ids(out)
+
+    def kind(short):
+        full = campaign_story.KINDS.get(short, short)
+        if full not in campaign_story.KINDS.values():
+            fail("沒有這種部隊：%s" % short)
+        return full
+
+    def place(text):
+        if not text.startswith("@"):
+            return str(built.provinces[int(ids(text))][3])
+        lon, lat = (float(v) for v in text[1:].split("/"))
+        if built.polar:
+            lon, lat = naturalearth.to_polar(lon, lat)
+        grid = built.grid
+        best = min(range(grid.cols * grid.rows), key=lambda t: sum(
+            (a - b) ** 2 for a, b in zip(grid.lonlat(t % grid.cols, t // grid.cols), (lon, lat))))
+        return str(best)
+
+    def condition(text):
+        a = text.split(":")
+        if a[0] == "HELD":
+            return "HELD:%s:%s" % (nation(a[1]), ids(a[2]))
+        if a[0] == "FEWER":
+            return "FEWER:%s:%s:%s" % (nation(a[1]), kind(a[2]), a[3])
+        return text
+
+    def effect(text):
+        a = text.split(":")
+        if a[0] == "SPAWN":
+            return ":".join(["SPAWN", nation(a[1]), kind(a[2])] + a[3:6] + [place(a[6])])
+        if a[0] == "CEDE":
+            return "CEDE:%s:%s" % (nation(a[1]), ids(a[2]))
+        if a[0] == "HURT":
+            return "HURT:%s:%s:%s" % (nation(a[1]), a[2] if a[2] == "*" else kind(a[2]), a[3])
+        if a[0] == "GOAL" and a[1] in ("CAPTURE_PROVINCES", "HOLD_PROVINCES"):
+            return ":".join(["GOAL", a[1], ids(a[2])] + a[3:])
+        if a[0] in ("MORALE", "JOIN", "FUNDS"):
+            nation(a[1])
+        return text
+
+    return "|".join([
+        name, difficulty, nation(speaker),
+        "&".join(condition(c) for c in conditions.split("&")),
+        ";".join(effect(e) for e in effects.split(";") if e),
+    ])
+
+
 def write_campaign(built, mission):
     """戰役關卡：只有演習部隊，其餘全部中立。"""
     owners = {}
@@ -823,7 +900,11 @@ def write_campaign(built, mission):
         if code not in mission["forces"]:
             bystanders.add(code)
 
-    nation_funds = {code: campaign_profile(code, mission)[1] for code in owners}
+    # 開局不在圖上、由劇情事件帶進場的國家：列進國家表，但沒有省份、部隊與陣營。
+    for code in mission.get("reserve", ()):
+        if code in owners:
+            raise SystemExit("%s：%s 在圖上有城，不能當預備國家" % (mission["id"], code))
+        owners[code] = []
 
     lines = []
     lines.append("# SPDX-FileCopyrightText: 2026 AcideFluorhydrique")
@@ -854,7 +935,7 @@ def write_campaign(built, mission):
             mission.get("renames", places.WW2_RENAMES).get(code, "nation_" + code.lower()),
             colour, capital, profile, funds,
             ",".join(str(v) for v in mission.get("tech", {}).get(code, [1, 1, 1, 0, 0, 1])),
-            places.flag_for(code, mission["year"]),
+            mission.get("flags", {}).get(code) or places.flag_for(code, mission["year"]),
             bloc_of(code, mission["blocs"]),
             mission.get("entry", {}).get(code, 1),
         ))
@@ -864,7 +945,8 @@ def write_campaign(built, mission):
     lines.append("")
     lines.append("[owners]")
     for code, ids in owners.items():
-        lines.append("%s: %s" % (code, compress_ids(ids)))
+        if ids:
+            lines.append("%s: %s" % (code, compress_ids(ids)))
     lines.append("")
     lines.append("[units]")
     taken = set()
@@ -885,6 +967,11 @@ def write_campaign(built, mission):
             lines.append("%s|%s" % (kind, objective[1]))
         else:
             lines.append("%s||%d" % (kind, objective[1]))
+    if mission.get("events"):
+        lines.append("")
+        lines.append("[events]")
+        for event in mission["events"]:
+            lines.append(event_line(built, mission, event, owners))
 
     path = os.path.join(SCEN_DIR, mission["id"] + ".scn")
     with open(path, "w", encoding="utf-8") as fh:
@@ -1041,6 +1128,14 @@ def campaign_units(built, owners, mission, taken):
     return lines
 
 
+def _write_theatre(theatre):
+    built = build_theatre(theatre)
+    passes = carve_passes(built)
+    path = write_map(built)
+    built.grid = None       # 裡面有 lambda，不能跨行程傳；主行程自己再算一份
+    return built, passes, path
+
+
 def main():
     os.makedirs(MAPS_DIR, exist_ok=True)
     os.makedirs(SCEN_DIR, exist_ok=True)
@@ -1062,11 +1157,12 @@ def main():
         for key, reason in built.dropped:
             print("    - %s 放不下：%s" % (key, reason))
 
-    for theatre in theatres.THEATRES:
-        built = build_theatre(theatre)
+    # 戰區彼此獨立，分給幾個行程一起算；map 保留順序，所以輸出每次都一樣。
+    with ProcessPoolExecutor() as pool:
+        results = list(pool.map(_write_theatre, theatres.THEATRES))
+    for theatre, (built, passes, path) in zip(theatres.THEATRES, results):
+        built.grid = theatres.grid_for(theatre)
         built_maps[built.id] = built
-        passes = carve_passes(built)
-        path = write_map(built)
         land = sum(1 for t in built.terrain if t not in "~-")
         print("map %-13s %3dx%-3d  provinces %3d  land %4d  -> %s"
               % (built.id, built.grid.cols, built.grid.rows,

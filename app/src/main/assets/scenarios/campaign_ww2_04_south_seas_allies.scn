@@ -7,7 +7,7 @@ map south_seas_1942
 mode CAMPAIGN
 nameKey scn_campaign_ww2_04_south_seas_allies
 descKey scn_campaign_ww2_04_south_seas_allies_desc
-order 211
+order 212
 chapter ww2_pacific
 route ALLIES
 turnLimit 28
@@ -78,3 +78,8 @@ GBR
 
 [objectives]
 HOLD_PROVINCES|9|22
+
+[events]
+seas_pow|RECRUIT|GBR|FEWER:GBR:BATTLESHIP:1|MORALE:GBR:-1:4
+seas_guns|RECRUIT|GBR|FROM:8|SPAWN:GBR:ARTILLERY:2:1:2:4166
+seas_bicycle|COMMANDER|JPN|FROM:5|SPAWN:JPN:INFANTRY:2:1:2:3207

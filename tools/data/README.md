@@ -7,7 +7,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 The `theatre_*.json` files here are cropped extracts of
 [Natural Earth](https://www.naturalearthdata.com) vector data: the land polygons
-(1:50m) and river centrelines (1:10m) that fall inside each theatre map's bounds.
+(1:50m, or 1:10m for the smallest theatres), river centrelines and lakes (1:10m),
+and for Antarctica the ice shelves, that fall inside each theatre map's bounds.
 
 Natural Earth is in the **public domain**: it may be used, modified and
 redistributed for any purpose without permission or attribution. It is credited

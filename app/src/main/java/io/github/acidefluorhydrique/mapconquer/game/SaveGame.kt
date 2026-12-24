@@ -116,6 +116,14 @@ object SaveGame {
             sb.append("sorties ").append(session.sortieBases.joinToString(",")).append('\n')
         }
 
+        // 發生過的劇情不能再發生一次；玩家還沒看到的那幾則，讀檔後要接著演。
+        if (session.firedStory.isNotEmpty()) {
+            sb.append("story ").append(session.firedStory.joinToString(",")).append('\n')
+        }
+        if (session.pendingStory.isNotEmpty()) {
+            sb.append("unread ").append(session.pendingStory.joinToString(",") { it.id }).append('\n')
+        }
+
         for (nation in session.nations) {
             sb.append("nation ")
                 .append(nation.code).append(' ')
@@ -127,7 +135,13 @@ object SaveGame {
                 .append(nation.provincesTaken).append(' ')
                 // 收入快照只在回合開始時算。不存的話，讀檔後 HUD 顯示的是開局第一回合的收入。
                 .append(nation.lastIncome).append(' ')
-                .append(nation.lastUpkeep).append('\n')
+                .append(nation.lastUpkeep).append(' ')
+                // 劇情會讓國家換邊、改打法、士氣大亂。
+                .append(nation.bloc.ifEmpty { "-" }).append(' ')
+                .append(nation.warTurn).append(' ')
+                .append(nation.aiProfile.name).append(' ')
+                .append(nation.moraleShift).append(' ')
+                .append(nation.moraleUntil).append('\n')
         }
 
         for (unit in session.units) {
@@ -222,6 +236,8 @@ object SaveGame {
         var owners = ""
         var cityHp = ""
         var sorties = ""
+        var story = ""
+        var unread = ""
         val nationLines = ArrayList<String>()
         val unitLines = ArrayList<String>()
         val cargoLines = ArrayList<String>()
@@ -246,6 +262,8 @@ object SaveGame {
                 "owners" -> owners = value
                 "cityhp" -> cityHp = value
                 "sorties" -> sorties = value
+                "story" -> story = value
+                "unread" -> unread = value
                 "nation" -> nationLines.add(value)
                 "unit" -> unitLines.add(value)
                 "cargo" -> cargoLines.add(value)
@@ -307,6 +325,20 @@ object SaveGame {
                 nation.lastIncome = p[7].toIntOrNull() ?: 0
                 nation.lastUpkeep = p[8].toIntOrNull() ?: 0
             }
+            if (p.size >= 14) {
+                nation.bloc = if (p[9] == "-") "" else p[9]
+                nation.warTurn = p[10].toIntOrNull() ?: nation.warTurn
+                nation.aiProfile = runCatching { AiProfile.valueOf(p[11]) }.getOrDefault(nation.aiProfile)
+                nation.moraleShift = p[12].toIntOrNull() ?: 0
+                nation.moraleUntil = p[13].toIntOrNull() ?: 0
+            }
+            // 進場過又被打掉的預備國家不會再來第二次。
+            if (!nation.eliminated || nation.unitsLost > 0) nation.reserve = false
+        }
+
+        story.split(',').filterTo(session.firedStory) { it.isNotBlank() }
+        for (id in unread.split(',')) {
+            scenario.story.firstOrNull { it.id == id }?.let { session.pendingStory.addLast(it) }
         }
 
         session.clearAllUnits()

@@ -7,7 +7,7 @@ map europe_1985
 mode CAMPAIGN
 nameKey scn_campaign_cw_03_central_front
 descKey scn_campaign_cw_03_central_front_desc
-order 313
+order 316
 chapter cold_war
 route WEST
 turnLimit 35
@@ -156,3 +156,8 @@ DEU
 
 [objectives]
 HOLD_PROVINCES|0-2|30
+
+[events]
+fulda_alarm|RECRUIT|RUS|FROM:5|MORALE:RUS:-1:2
+fulda_solidarity|RECRUIT|POL|HELD:DEU:20|JOIN:POL:-;MORALE:RUS:-1:4
+fulda_second|COMMANDER|RUS|FROM:12|SPAWN:RUS:ARMOUR:3:2:3:2199

@@ -104,6 +104,12 @@ class Session(
     /** 最近的事件，UI 拿去跑訊息帶。刻意有上限，戰報不該無限長。 */
     val events = ArrayList<GameEvent>(32)
 
+    /** 已經發生過的劇情事件。 */
+    internal val firedStory = LinkedHashSet<String>()
+
+    /** 發生了但玩家還沒看的劇情，依先後排。畫面看完一則就拿掉一則。 */
+    val pendingStory = ArrayDeque<StoryEvent>()
+
     private val neighbourBuf = IntArray(6)
     private val directionBuf = IntArray(6)
     private val starved = ArrayList<ArmyUnit>(8)
@@ -138,6 +144,12 @@ class Session(
         applyScenarioFunds()
         computeProvinceIncome()
         spawnScenarioUnits()
+        // 沒有陣營、沒有地、沒有部隊：等劇情事件帶進場的預備國家。
+        for (nation in nations) {
+            if (nation.bloc.isNotEmpty() || provincesOf(nation.id) > 0 || units.any { it.nationId == nation.id }) continue
+            nation.reserve = true
+            nation.eliminated = true
+        }
 
         activeNationId = 0
         beginNationTurn(nations[activeNationId])
@@ -625,6 +637,8 @@ class Session(
             else -> 0
         }
         level -= unit.rumour
+        val nation = nations[unit.nationId]
+        if (turn <= nation.moraleUntil) level += nation.moraleShift
         return level.coerceIn(ArmyUnit.MIN_MORALE, ArmyUnit.MAX_MORALE)
     }
 
@@ -706,13 +720,36 @@ class Session(
     // 勝負
     // ------------------------------------------------------------------
 
+    /** 劇本的勝利條件，加上劇情事件中途追加的。 */
+    val objectives: List<Objective>
+        get() = if (firedStory.isEmpty()) scenario.objectives else scenario.objectives +
+            firedEffects().filterIsInstance<StoryEffect.Goal>().map { it.objective }
+
+    /** 劇情把期限延後了幾回合。 */
+    private val extraTurns: Int
+        get() = firedEffects().filterIsInstance<StoryEffect.Extend>().sumOf { it.turns }
+
+    val turnLimit: Int get() = if (scenario.turnLimit > 0) scenario.turnLimit + extraTurns else 0
+
+    /** 現在結束的話拿幾顆星。追加的回合不算在玩家頭上。 */
+    fun starsNow(): Int = scenario.starsFor(turn - extraTurns)
+
+    private fun firedEffects(): List<StoryEffect> =
+        scenario.story.filter { it.id in firedStory }.flatMap { it.effects }
+
+    /** 這一省在不在 [nationId] 自己或它的盟友手上。 */
+    fun isHeldBySideOf(provinceId: Int, nationId: Int): Boolean {
+        val owner = provinceOwner.getOrElse(provinceId) { -1 }
+        return owner >= 0 && diplomacy.isAllied(owner, nationId)
+    }
+
+    /**
+     * 佔領與防守目標算的是「我方」：盟友攻下來的也算數。原本只算玩家自己的，
+     * 盟友搶先進城的話那一關就再也贏不了 —— 盟友的城是不能打的。
+     */
     fun objectiveProgress(objective: Objective): Pair<Int, Int> = when (objective.type) {
-        ObjectiveType.CAPTURE_PROVINCES ->
-            objective.provinces.count { it in provinceOwner.indices && provinceOwner[it] == playerNationId } to
-                objective.provinces.size
-        ObjectiveType.HOLD_PROVINCES ->
-            objective.provinces.count { it in provinceOwner.indices && provinceOwner[it] == playerNationId } to
-                objective.provinces.size
+        ObjectiveType.CAPTURE_PROVINCES, ObjectiveType.HOLD_PROVINCES ->
+            objective.provinces.count { isHeldBySideOf(it, playerNationId) } to objective.provinces.size
         ObjectiveType.ELIMINATE_NATION ->
             (if (nationByCode(objective.nationCode)?.eliminated == true) 1 else 0) to 1
         ObjectiveType.SURVIVE_TURNS -> turn.coerceAtMost(objective.turn) to objective.turn
@@ -729,13 +766,15 @@ class Session(
 
     private fun evaluateOutcome() {
         if (status != SessionStatus.PLAYING) return
+        Story.advance(this)
         val player = playerNation
         if (player.eliminated) {
             status = SessionStatus.DEFEAT
             return
         }
-        val objectives = scenario.objectives
-        if (objectives.isNotEmpty() && objectives.all { isObjectiveMet(it) }) {
+        // 勝利前的最後一幕可能讓仗繼續打下去（例如盟友翻臉），所以演完要重新看一次目標。
+        while (objectives.isNotEmpty() && objectives.all { isObjectiveMet(it) }) {
+            if (Story.finale(this)) continue
             status = SessionStatus.VICTORY
             return
         }
@@ -750,7 +789,7 @@ class Session(
                 return
             }
         }
-        if (scenario.turnLimit > 0 && turn > scenario.turnLimit) {
+        if (turnLimit > 0 && turn > turnLimit) {
             status = SessionStatus.DEFEAT
         }
     }
@@ -1002,6 +1041,39 @@ class Session(
         val bloc = nations.getOrNull(nationId)?.bloc.orEmpty()
         if (bloc.isEmpty()) return emptyList()
         return nations.filter { it.bloc.isNotEmpty() && it.bloc != bloc }
+    }
+
+    /**
+     * 劇情讓一個國家換邊、參戰或退出（[bloc] 是空字串）。
+     *
+     * 關係立刻照新的陣營重排：同陣營的變盟友，敵對陣營的開戰。沒有陣營的國家不受影響，
+     * 還沒到參戰回合的也不會因此提早進場。
+     */
+    internal fun joinBloc(nation: Nation, bloc: String, profile: AiProfile?) {
+        if (nation.eliminated && !nation.reserve) return
+        nation.reserve = false
+        nation.eliminated = false
+        nation.bloc = bloc
+        nation.warTurn = turn
+        if (profile != null) nation.aiProfile = profile
+        for (other in nations) {
+            if (other.id == nation.id) continue
+            if (bloc.isEmpty()) {
+                diplomacy.set(nation.id, other.id, Relation.PEACE)
+            } else if (sameBloc(nation.id, other.id)) {
+                diplomacy.set(nation.id, other.id, if (isBelligerent(other.id)) Relation.ALLIED else Relation.PEACE)
+            } else if (opposingBlocs(nation.id, other.id)) {
+                diplomacy.set(nation.id, other.id, if (isBelligerent(other.id)) Relation.WAR else Relation.PEACE)
+            }
+        }
+    }
+
+    /** 省份和平轉手。跟攻下不同：城防不打折，也不算戰功。 */
+    internal fun cedeProvince(provinceId: Int, newOwner: Int) {
+        val old = provinceOwner.getOrElse(provinceId) { return }
+        if (old == newOwner) return
+        provinceOwner[provinceId] = newOwner
+        if (old >= 0 && !ownsAnyCity(old)) surrender(old, newOwner)
     }
 
     fun sameBloc(a: Int, b: Int): Boolean {

@@ -7,7 +7,7 @@ map suez_1956
 mode CAMPAIGN
 nameKey scn_campaign_cw_01_suez_west
 descKey scn_campaign_cw_01_suez_west_desc
-order 311
+order 313
 chapter cold_war
 route WEST
 turnLimit 30
@@ -80,3 +80,7 @@ FRA
 
 [objectives]
 CAPTURE_PROVINCES|7-8|0
+
+[events]
+suez_blocked|RECRUIT|EGY|FROM:3|HURT:FRA:TRANSPORT_SHIP:30;MORALE:EGY:1:3
+suez_superpowers|COMMANDER|FRA|FROM:16|FUNDS:FRA:-400;MORALE:FRA:-1:4

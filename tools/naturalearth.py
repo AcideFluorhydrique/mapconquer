@@ -19,6 +19,13 @@ Natural Earth（https://www.naturalearthdata.com）的資料屬於公有領域�
        ne_50m_land.geojson
        ne_10m_rivers_lake_centerlines.geojson
        ne_10m_rivers_europe.geojson         （歐洲的支流；沒有也行）
+       ne_10m_land.geojson                  （detail 是 "10m" 的小範圍戰區）
+       ne_10m_lakes.geojson                 （列了 lakes 的戰區）
+       ne_50m_antarctic_ice_shelves_polys.geojson   （南極）
+
+   給了戰區代號的話只裁那幾張：
+
+       python3 tools/naturalearth.py <目錄> antarctica korea_1950
 
 2. **產生地圖**（每次跑 genworld.py）：只讀 tools/data 底下裁好的檔案，
    不需要網路，也不需要原始檔。裁好的檔案跟著版本庫走，CI 重跑產生器時
@@ -26,13 +33,16 @@ Natural Earth（https://www.naturalearthdata.com）的資料屬於公有領域�
 """
 
 import json
+import math
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(HERE, "data")
 
-LAND_SOURCE = "ne_50m_land.geojson"
+LAND_SOURCES = {"50m": "ne_50m_land.geojson", "10m": "ne_10m_land.geojson"}
+LAKE_SOURCE = "ne_10m_lakes.geojson"
+ICE_SHELF_SOURCE = "ne_50m_antarctic_ice_shelves_polys.geojson"
 RIVER_SOURCES = ("ne_10m_rivers_lake_centerlines.geojson", "ne_10m_rivers_europe.geojson")
 
 # 裁切時在戰區四周多留的邊（度）。格子的取樣點都在範圍內，留邊只是保險。
@@ -149,9 +159,33 @@ def _lines(geometry):
     return []
 
 
+def to_polar(lon, lat):
+    """
+    南極的投影：以極點為原點的平面，離極點幾度就是多遠，0 度經線朝上。
+
+    等距圓柱投影到了極點會把一個點拉成一整條邊。換到這個平面之後，後面的程式照樣把
+    它當成「經緯度」處理 —— 平面的中心在 (0, 0)，跟赤道上的一小塊地圖沒有兩樣。
+    """
+    r = 90.0 + lat
+    return r * math.sin(math.radians(lon)), r * math.cos(math.radians(lon))
+
+
 # ----------------------------------------------------------------------
 # 裁切
 # ----------------------------------------------------------------------
+
+def _load_polygons(path, polar):
+    with open(path, encoding="utf-8") as fh:
+        features = json.load(fh)["features"]
+    for feature in features:
+        for polygon in _polygons(feature["geometry"]):
+            if polar:
+                # 只要南半球高緯度的；其他大陸投影過來會變成繞著地圖外圈的一條帶子。
+                if max(p[1] for p in polygon[0]) > -45 and min(p[1] for p in polygon[0]) > -57:
+                    continue
+                polygon = [[to_polar(p[0], p[1]) for p in ring] for ring in polygon]
+            yield feature["properties"], polygon
+
 
 def crop(source_dir, theatre):
     box = (
@@ -159,11 +193,13 @@ def crop(source_dir, theatre):
         theatre["lat_min"] - MARGIN, theatre["lat_max"] + MARGIN,
     )
 
-    with open(os.path.join(source_dir, LAND_SOURCE), encoding="utf-8") as fh:
-        land_features = json.load(fh)["features"]
+    polar = theatre.get("polar", False)
+    sources = [LAND_SOURCES[theatre.get("detail", "50m")]]
+    if polar:
+        sources.append(ICE_SHELF_SOURCE)
     land = []
-    for feature in land_features:
-        for polygon in _polygons(feature["geometry"]):
+    for source in sources:
+        for _props, polygon in _load_polygons(os.path.join(source_dir, source), polar):
             rings = []
             for index, ring in enumerate(polygon):
                 clipped = _rounded(clip_ring(ring, box))
@@ -173,6 +209,18 @@ def crop(source_dir, theatre):
                     break       # 外環整個在範圍外，內環也不必看了
             if rings:
                 land.append(rings)
+
+    lakes = []
+    if theatre.get("lakes"):
+        found = set()
+        for props, polygon in _load_polygons(os.path.join(source_dir, LAKE_SOURCE), polar):
+            if props.get("name") in theatre["lakes"]:
+                ring = _rounded(clip_ring(polygon[0], box))
+                if len(ring) >= 3:
+                    found.add(props["name"])
+                    lakes.append(ring)
+        for name in sorted(set(theatre["lakes"]) - found):
+            print("  ! %s：找不到湖 %s" % (theatre["id"], name))
 
     wanted = set(theatre.get("rivers", ()))
     rivers = []
@@ -208,6 +256,8 @@ def crop(source_dir, theatre):
         "land": land,
         "rivers": rivers,
     }
+    if lakes:
+        out["lakes"] = lakes
     path = theatre_path(theatre["id"])
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
@@ -217,11 +267,13 @@ def crop(source_dir, theatre):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) < 2:
         raise SystemExit(__doc__)
     sys.path.insert(0, HERE)
     import theatres
     for theatre in theatres.THEATRES:
+        if len(sys.argv) > 2 and theatre["id"] not in sys.argv[2:]:
+            continue
         crop(sys.argv[1], theatre)
 
 

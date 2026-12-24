@@ -17,10 +17,13 @@ Simplified Chinese and English, switchable inside the app.
 
 ## What you can play
 
-**Campaign.** Nine historical battles in three chapters — World War II in Europe,
-World War II in the Pacific, and the Cold War — from Poland 1939 to the Central
-Front 1985. Every battle can be played from either side. Each one has a clear
-goal: take the named cities, or hold them until a given turn. Winning faster
+**Campaign.** 53 missions in four chapters — World War II in Europe, World War
+II in the Pacific, the Cold War, and the Ashen War that follows it. The first
+three chapters have two routes each. They open on real battles and then leave
+history behind: across the Channel, over the Rockies, down to a base in
+Antarctica that should not exist. Story events happen in the middle of a battle —
+allies join, lines collapse, friends turn on you — and the hard difficulties hold
+some the easy ones never show. Each mission has a clear goal: take the named cities, or hold them until a given turn. Winning faster
 earns more stars, and stars buy commanders you keep for every later game.
 
 **Conquest.** The whole world, starting in the year you choose:

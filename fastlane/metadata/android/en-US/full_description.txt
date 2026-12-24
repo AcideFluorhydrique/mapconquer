@@ -2,9 +2,10 @@ A turn-based grand-strategy game on a hex grid. Move armies, hold supply lines, 
 cities, and decide who the next war is with.
 
 CAMPAIGN
-Three chapters — World War II in Europe, World War II in the Pacific, the Cold War —
-and nine battles from Poland 1939 to the Central Front 1985. Every battle can be fought
-from either side, and each side has its own goal: take the named cities, or hold them
+Four chapters and 53 missions: World War II in Europe, World War II in the Pacific, the
+Cold War, and the Ashen War that follows it. They open on real battles and turn into
+alternate history, with story events in the middle of the fighting: allies join, lines
+collapse, friends turn on you. Every mission has its own goal: take the named cities, or hold them
 until the given turn. Finish faster for more stars; stars pay out medals you spend on
 commanders who then serve you in every later game.
 

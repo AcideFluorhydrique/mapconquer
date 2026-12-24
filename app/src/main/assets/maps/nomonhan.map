@@ -1,0 +1,156 @@
+# SPDX-FileCopyrightText: 2026 AcideFluorhydrique
+# SPDX-License-Identifier: GPL-3.0-or-later
+# 由 tools/genworld.py 產生，請勿手動編輯。
+format 1
+id nomonhan
+cols 60
+rows 64
+
+[terrain]
+ffffffffffhhhhhhffffff.......rr...crffffffffffffffffffff...r
+hhhhhhhhhhhhhhhfffffff......rr....rrrrfffffffffffffffff....r
+hhhhhhhhhhhhhhhhffffff.......r.....ffrfffffffffffffffff.....
+hhhhhhhhhhhhhhhfffffff...rrrr.....hhhrfffffffffffffffff.....
+hhhhhhhhhhhhhhhfffffff..rr........hhhhrhhhfffffffffffff.....
+hhhhhhhchhhhhhhfffffcrrr..........hhhrhhhhhhhhhfffffff......
+hhhhhhhhhhhhhhhfffrrrr.............hhrhhhhhhhhhhhffffff.....
+hhhhhhhhhhhhhhfffrffff.............rrhhhhhhhhhhhffffff......
+hhhhhhhhhhhhhhhffrffff.............rhhhhhhhhhhhhhfffff......
+hhhhhhhhhhhhhhfffrrf..............rhhhhhhhhhhhhhffffff......
+hhhhhhhhhhhhhhfff.r...............rfhhhhhhhhhhhhffffff......
+hhhhhhhhhhhhhh...r...............r.hhhhhhhhhhhhhffffff......
+hhhhhhhhhhhhhh..rr...............r..hhhhhhhhhhhhffffff......
+hhhhhhhhhhhh....r...............r..fhhhhhhhhhhhhfffff......r
+hhhhhhhhhh......rr..............r...hhhhhhhhhhhhffffff.....r
+hhhhhhh........rr..............rr..fhhhhhhhhhhhffffff.....r.
+hhhh.....rrrrrrrr..............rr...fhhhhhhhhhhhfffff.....rr
+h.....rrr..........c..........rr....hhhhhhhhhhhffffff....r..
+......r.........................r...fhhhhhhhhhhffffff....r..
+.....r.........................r....fhhhhhhhhhhffffff...r...
+.....r.......................rrr....ffhhhhhhhhhffffff...rr..
+....r......................rr.......fhhhhhhrhhffffff....r...
+....r......................r.........fhhhrrrhhhffffff...r...
+...r...................c.rr.........ffhhrhhhhhffffff....r...
+..rr......................rrr........frrrhhhhhffff......r...
+.r......................-.rrrr.rrrr.rrhhhhhhhhf.........r...
+.r......................--...rrrrc.rrfhhhhhhhh.........rr...
+r......................--............hhhhhhhhh........r.....
+r......................--............hhhhhhhhh........r.....
+r.....................--............hhhhhhhhh........r......
+r.............rr....rrr-.............hhhhhhhhh.......rr.....
+..............rr..rr................hhhhhhhhh::::::::r::::::
+..............rr..r........c........hhhhhhhhh::::::::r::::::
+............rr.rrrr................hhhhhhhhhh::::::::r::::::
+......rrrrrrc...rr..................hhhhhhhhh::::::::r::::::
+....rr.............................hhhhhhhhh::::::::r:::::::
+.rrrr........................c.....hhhhhhhhh.:::::::r:::::::
+r.................................hhhhhhhhh.:::::::r::::::::
+r.................................hhhhhhhh...::::::r::::::::
+..................................hhhhhhh...::::::c:::::::::
+.......................c..........chhhhhh....:::::rr::::::::
+.................................hhhhhhh....:::::r::::::::::
+..................................hhhhhh....:::::r::::::::::
+..................................hhhh......::::::::::::::::
+.......c...........................hhh......::::::::::::::::
+.............ddddddd...............hh.......::::::::::::::::
+dddddddddddddddddddd........................::::::::::::::::
+dddddddddddddddddddd........................::::::::::::::::
+dddddddddddddddddddd........................::::::::::::::::
+dddddddddddddddddddd........................::::::::::::::::
+dddddddddddddddddddd........................::::::::::::::::
+dddddddddddddddddddd.......................::::::::::::::::r
+dddddddddddddddddddd........................::c::::::::r::rr
+dddddddddddddddddddd.......................:::::::::::rrrrr:
+dddddddddddddddddddd........................::::::::::::::::
+dddddddddddddddddddd.......................:::::::::::::::::
+dddddddddddddddddddd........................::::::::::::::::
+dddddddddddddddddddd.......................:::::::::::::::::
+dddddddddddddddddddd........................::::::::::::::::
+dddddddddddddddddddd.......................:::::::::::::::::
+dddddddddddddddddddd........................::::::::::::::::
+dddddddddddddddddddd.......................:::::::::::::::::
+dddddddddddddddddddd.......................:::::::::::::::::
+dddddddddddddddddddd.......................:::::::::::::c:::
+
+[provinces]
+15:12 12:13 33:14
+14:12 13:13 33:14
+15:12 13:13 32:14
+14:12 14:13 32:14
+15:12 14:13 31:14
+14:12 15:13 31:14
+15:12 14:13 31:14
+14:12 15:13 31:14
+15:12 14:13 31:14
+14:12 15:13 30:14 1:3
+14:12 3:11 12:13 29:14 2:3
+13:12 10:11 6:13 27:14 4:3
+13:12 15:11 3:6 24:14 5:3
+12:12 15:11 4:6 9:0 13:14 7:3
+12:12 15:11 4:6 22:0 7:3
+10:12 16:11 4:6 22:0 8:3
+9:12 17:11 4:6 22:0 8:3
+7:12 18:11 4:6 22:0 9:3
+7:12 17:11 5:6 22:0 9:3
+6:12 16:11 7:6 21:0 10:3
+4:12 4:9 14:11 7:6 21:0 10:3
+2:12 7:9 11:11 9:6 20:0 11:3
+1:12 10:9 8:11 10:6 20:0 11:3
+12:9 5:11 12:6 19:0 12:3
+14:9 3:11 12:6 19:0 12:3
+15:9 1:11 8:6 1:-1 3:6 19:0 13:3
+17:9 7:6 2:-1 2:6 19:0 13:3
+17:9 6:6 2:-1 3:2 17:0 15:3
+18:9 5:6 2:-1 5:2 15:0 15:3
+18:9 4:6 2:-1 6:2 14:0 16:3
+19:9 2:6 2:2 1:-1 7:2 13:0 16:3
+19:9 12:2 12:0 17:3
+19:9 14:2 10:0 17:3
+19:9 1:8 10:2 4:7 3:0 5:1 18:3
+19:9 3:8 7:2 5:7 9:1 17:3
+3:10 15:9 5:8 4:2 6:7 9:1 18:3
+5:10 13:9 7:8 1:2 7:7 10:1 17:3
+6:10 11:9 8:8 7:7 10:1 18:3
+8:10 9:9 9:8 6:7 11:1 17:3
+9:10 7:9 10:8 5:7 11:1 18:3
+11:10 5:9 11:8 3:7 13:1 17:3
+12:10 4:9 11:8 2:7 14:1 17:3
+14:10 2:9 12:8 1:7 14:1 17:3
+15:10 13:8 14:1 1:4 17:3
+16:10 13:8 13:1 3:4 15:3
+16:10 12:8 13:1 5:4 14:3
+16:10 13:8 12:1 9:4 10:3
+16:10 12:8 12:1 11:4 9:3
+16:10 13:8 11:1 13:4 7:3
+16:10 12:8 11:1 15:4 6:3
+16:10 13:8 9:1 18:4 3:3 1:5
+16:10 12:8 8:1 22:4 2:5
+16:10 12:8 7:1 23:4 2:5
+16:10 11:8 7:1 22:4 4:5
+16:10 11:8 7:1 21:4 5:5
+16:10 10:8 7:1 20:4 7:5
+17:10 9:8 7:1 20:4 7:5
+17:10 8:8 7:1 20:4 8:5
+18:10 7:8 7:1 20:4 8:5
+18:10 6:8 7:1 20:4 9:5
+19:10 5:8 7:1 20:4 9:5
+19:10 4:8 7:1 19:4 11:5
+20:10 3:8 7:1 18:4 12:5
+20:10 2:8 7:1 17:4 14:5
+
+[meta]
+0|prov_hailar|2|33,26
+1|prov_arxan|1|34,40
+2|prov_ganjur|1|27,32
+3|prov_qiqihar|3|50,39
+4|prov_baicheng|1|46,52
+5|prov_changchun|3|56,63
+6|prov_manzhouli|1|23,23
+7|prov_nomonhan|1|29,36
+8|prov_tamsag|2|23,40
+9|prov_choibalsan|3|12,34
+10|prov_baruun_urt|1|7,44
+11|prov_borzya|2|19,17
+12|prov_chita|3|7,5
+13|prov_nerchinsk|1|20,5
+14|prov_mogocha|1|34,0

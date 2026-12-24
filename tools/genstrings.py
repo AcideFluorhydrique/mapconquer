@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import places
 import scenarios as scn
+import story_text
 import theatres
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -207,6 +208,8 @@ UI = {
                                 "你与所有国家和平相处，宣战之后才有征服的对象"),
 
     # 難度
+    "story_tap": ("Tap to continue", "點一下繼續", "点一下继续"),
+
     "difficulty_recruit": ("Recruit", "新兵", "新兵"),
     "difficulty_officer": ("Officer", "軍官", "军官"),
     "difficulty_commander": ("Commander", "指揮官", "指挥官"),
@@ -221,6 +224,9 @@ UI = {
     "chapter_ww2_pacific": ("WWII · Pacific", "二戰 · 太平洋", "二战 · 太平洋"),
     "chapter_cold_war": ("Cold War", "冷戰", "冷战"),
 
+    "chapter_ashen_war": ("The Ashen War", "灰燼戰爭", "灰烬战争"),
+
+    "bloc_reich":  ("The former Axis partners", "昔日的盟友", "昔日的盟友"),
     "bloc_axis":    ("Axis",         "軸心國",   "轴心国"),
     "bloc_allies":  ("Allies",       "同盟國",   "同盟国"),
     "bloc_west":    ("Western bloc", "西方陣營", "西方阵营"),
@@ -627,11 +633,6 @@ SCENARIO_TEXT = {
         "Your tanks are better and your supply line is longer. Every hex toward the Nile is one more hex from Tunis. Take Alexandria and Cairo before the desert finishes the war for the enemy.",
         "你的坦克比較好，補給線也比較長。往尼羅河多走一格，就離突尼斯遠一格。在沙漠替敵人把仗打完之前，拿下亞歷山大港與開羅。",
         "你的坦克比较好，补给线也比较长。往尼罗河多走一格，就离突尼斯远一格。在沙漠替敌人把仗打完之前，拿下亚历山大港与开罗。"),
-    "scn_campaign_ww2_05_east_front_axis": ("1943 · Holding the Dnieper", "1943 · 守住聶伯河", "1943 · 守住聂伯河"),
-    "scn_campaign_ww2_05_east_front_axis_desc": (
-        "The initiative is gone and it is not coming back. Hold Kyiv and Kharkiv to turn 28 against an enemy with more of everything, and do not let yourself be surrounded while you do it.",
-        "主動權已經沒了，也不會再回來。面對樣樣都比你多的對手，把基輔與哈爾科夫守到第 28 回合，而且守的時候別讓自己被包圍。",
-        "主动权已经没了，也不会再回来。面对样样都比你多的对手，把基辅与哈尔科夫守到第 28 回合，而且守的时候别让自己被包围。"),
     "scn_campaign_ww2_04_south_seas_allies": ("1942 · Fortress Singapore", "1942 · 新加坡要塞", "1942 · 新加坡要塞"),
     "scn_campaign_ww2_04_south_seas_allies_desc": (
         "Singapore's guns face the sea, and the enemy is coming through the jungle. Hold it to turn 22. The fleet will not save you, so do not spend it trying.",
@@ -642,11 +643,6 @@ SCENARIO_TEXT = {
         "You do not have to take every island. Take the ones that cut the enemy's shipping and the rest will starve on their own. Manila and Cebu.",
         "不必把每一座島都拿下。拿下切斷敵人航線的那幾座，其餘的會自己餓死。目標是馬尼拉與塞布。",
         "不必把每一座岛都拿下。拿下切断敌人航线的那几座，其余的会自己饿死。目标是马尼拉与塞布。"),
-    "scn_campaign_ww2_06_philippines_axis": ("1944 · The Last Perimeter", "1944 · 最後防線", "1944 · 最后防线"),
-    "scn_campaign_ww2_06_philippines_axis_desc": (
-        "The fleet that won this ocean is gone. Hold Manila and Cebu to turn 26 with what is left, and make every landing cost more than the one before.",
-        "打贏這片海洋的艦隊已經沒了。用剩下的東西把馬尼拉與塞布守到第 26 回合，讓每一次登陸都比上一次更貴。",
-        "打赢这片海洋的舰队已经没了。用剩下的东西把马尼拉与塞布守到第 26 回合，让每一次登陆都比上一次更贵。"),
     "scn_campaign_cw_01_suez_west": ("1956 · Operation Musketeer", "1956 · 火槍手行動", "1956 · 火枪手行动"),
     "scn_campaign_cw_01_suez_west_desc": (
         "Paratroops first, then the landing. Take Alexandria and Cairo before the rest of the world decides this war should not be happening.",
@@ -704,6 +700,10 @@ SCENARIO_TEXT = {
         "\u516d\u9762\u76df\u65d7\uff0c\u4f46\u4f60\u53ea\u6307\u63ee\u5f97\u52d5\u4e00\u652f\u8ecd\u968a\u3002\u5176\u4ed6\u4eba\u66ff\u4f60\u63db\u56de\u5408 \u2014\u2014 \u90a3\u662f\u62ff\u4f86\u82b1\u7684\uff0c\u4e0d\u662f\u62ff\u4f86\u5b58\u7684\u3002\u5b88\u4f4f\u4e09\u5ea7\u57ce\u5230\u7b2c 30 \u56de\u5408\u3002",
         "\u516d\u9762\u76df\u65d7\uff0c\u4f46\u4f60\u53ea\u6307\u6325\u5f97\u52a8\u4e00\u652f\u519b\u961f\u3002\u5176\u4ed6\u4eba\u66ff\u4f60\u6362\u56de\u5408 \u2014\u2014 \u90a3\u662f\u62ff\u6765\u82b1\u7684\uff0c\u4e0d\u662f\u62ff\u6765\u5b58\u7684\u3002\u5b88\u4f4f\u4e09\u5ea7\u57ce\u5230\u7b2c 30 \u56de\u5408\u3002"),
 }
+
+
+# 劇情戰役的關卡與事件（文字在 story_text.py）。
+SCENARIO_TEXT.update(story_text.STORY_TEXT)
 
 
 def escape(text):

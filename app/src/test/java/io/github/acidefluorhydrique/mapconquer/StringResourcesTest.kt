@@ -6,6 +6,7 @@ package io.github.acidefluorhydrique.mapconquer
 import io.github.acidefluorhydrique.mapconquer.game.AirMission
 import io.github.acidefluorhydrique.mapconquer.game.Difficulty
 import io.github.acidefluorhydrique.mapconquer.game.GameMode
+import io.github.acidefluorhydrique.mapconquer.game.StoryEffect
 import io.github.acidefluorhydrique.mapconquer.render.Palette
 import io.github.acidefluorhydrique.mapconquer.units.Commander
 import io.github.acidefluorhydrique.mapconquer.units.CommanderSkill
@@ -85,6 +86,10 @@ class StringResourcesTest {
             scenario.nations.mapTo(keys) { it.nameKey }
             scenario.nations.mapTo(keys) { Palette.blocNameKey(it.bloc) }
             scenario.objectives.mapTo(keys) { it.key }
+            for (event in scenario.story) {
+                keys += listOf(event.titleKey, event.textKey)
+                event.effects.filterIsInstance<StoryEffect.Join>().mapTo(keys) { Palette.blocNameKey(it.bloc) }
+            }
             if (scenario.mode == GameMode.CAMPAIGN) {
                 keys += "chapter_" + scenario.chapter
                 keys += Palette.blocNameKey(scenario.route)

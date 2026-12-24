@@ -43,9 +43,17 @@ class ScenarioAssetTest {
             val codes = scenario.nations.map { it.code }.toSet()
 
             for (nation in scenario.nations) {
+                // 開局不在圖上的預備國家沒有首都（劇情事件才把它帶進場）。
+                val landless = nation.code !in scenario.ownership
                 assertTrue(
                     "$id/${nation.code}: 首都省份 ${nation.capitalProvince} 越界",
-                    nation.capitalProvince in map.provinces.indices
+                    if (landless) nation.capitalProvince == -1 else nation.capitalProvince in map.provinces.indices
+                )
+                assertTrue(
+                    "$id/${nation.code}: 沒有地也沒有劇情會用到它",
+                    !landless || scenario.story.any { e ->
+                        e.effects.any { it is StoryEffect.Join && it.code == nation.code }
+                    }
                 )
                 assertEquals("$id/${nation.code}: 科技必須六項", 6, nation.tech.size)
                 assertTrue("$id/${nation.code}: 開局資金", nation.funds > 0)
@@ -146,7 +154,8 @@ class ScenarioAssetTest {
         assertTrue("每一關都要有章節與路線", campaign.all { it.chapter.isNotEmpty() && it.route.isNotEmpty() })
         for (chapter in CampaignOrder.CHAPTERS) {
             val routes = campaign.filter { it.chapter == chapter }.groupBy { it.route }
-            assertEquals("$chapter 應該正好兩條路線", 2, routes.size)
+            // 灰燼戰爭只有聯合國軍一條：敵人是玩家不能選的灰燼軍團。
+            assertEquals("$chapter 的路線數", if (chapter == "ashen_war") 1 else 2, routes.size)
             for ((route, missions) in routes) {
                 assertEquals(
                     "$chapter/$route 的關卡順序有重複",
@@ -167,9 +176,18 @@ class ScenarioAssetTest {
         val nextOpener = campaign.filter { it.chapter == CampaignOrder.CHAPTERS[1] }.minByOrNull { it.order }!!
         assertFalse("前一章還沒打完，下一章不開", unlocked(nextOpener))
 
+        routeA.take(CampaignOrder.CHAPTER_KEY - 1).forEach { cleared.add(it.id) }
+        assertFalse("還差一關，下一章不開", unlocked(nextOpener))
+        cleared.add(routeA[CampaignOrder.CHAPTER_KEY - 1].id)
+        assertTrue("同一條路線打過三關，下一章就開", unlocked(nextOpener))
+
+        // 改版在路線中間插了新關卡：後面打過的那一關不能因此鎖回去。
+        assertFalse(unlocked(routeA.last()))
+        cleared.add(routeA.last().id)
+        assertTrue("打過的關卡永遠開著", unlocked(routeA.last()))
+
         routeA.forEach { cleared.add(it.id) }
         assertTrue("一條路線整條打完，這條路線的每一關都開著", routeA.all { unlocked(it) })
-        assertTrue("前一章有一條路線整條打完，下一章就開", unlocked(nextOpener))
     }
 
     @Test
@@ -270,7 +288,7 @@ class ScenarioAssetTest {
     fun `theatre missions carry only the nations that were there`() {
         val poland = TestAssets.scenario("campaign_ww2_01_poland")
         assertEquals("poland_1939", poland.mapId)
-        assertEquals(setOf("POL", "DEU", "LTU", "SVK"), poland.nations.map { it.code }.toSet())
+        assertEquals(setOf("POL", "DEU", "LTU", "SVK", "RUS"), poland.nations.map { it.code }.toSet())
 
         val france = TestAssets.scenario("campaign_ww2_02_france")
         assertEquals("france_1940", france.mapId)
@@ -289,25 +307,27 @@ class ScenarioAssetTest {
             assertTrue("$key 要在地圖上", map.provinces.any { it.nameKey == key })
         }
 
-        // 其餘戰役也各用自己的戰區，翻面的那一條路線共用同一張圖、同一批國家。
+        // 其餘戰役也各用自己的戰區，翻面的那一條路線共用同一張圖；只有一面的寫自己。
         val rest = listOf(
             TheatreCheck(
                 "campaign_ww2_03_desert", "campaign_ww2_03_desert_axis", "desert_1942",
-                setOf("GBR", "DEU", "ITA", "TUR"),
+                setOf("GBR", "DEU", "ITA", "TUR", "USA"),
                 listOf("prov_tripoli", "prov_tunis", "prov_el_alamein")
             ),
             TheatreCheck(
-                "campaign_ww2_05_east_front", "campaign_ww2_05_east_front_axis", "east_front_1943",
+                "campaign_ww2_05_east_front", "campaign_ww2_05_east_front", "east_front_1943",
                 setOf("RUS", "DEU", "FIN", "ROU", "HUN"),
                 listOf("prov_kyiv", "prov_kharkiv", "prov_kursk")
             ),
             TheatreCheck(
                 "campaign_ww2_04_south_seas", "campaign_ww2_04_south_seas_allies", "south_seas_1942",
-                setOf("JPN", "USA", "GBR", "NLD", "THA"),
-                listOf("prov_singapore", "prov_manila", "prov_saigon")
+                // 軸心路線接在 1941 年的菲律賓之後，美軍已經不在圖上。
+                setOf("JPN", "GBR", "NLD", "THA"),
+                listOf("prov_singapore", "prov_manila", "prov_saigon"),
+                flipNations = setOf("JPN", "USA", "GBR", "NLD", "THA")
             ),
             TheatreCheck(
-                "campaign_ww2_06_philippines", "campaign_ww2_06_philippines_axis", "philippines_1944",
+                "campaign_ww2_06_philippines", "campaign_ww2_06_philippines", "philippines_1944",
                 setOf("USA", "JPN"),
                 listOf("prov_manila", "prov_cebu", "prov_hollandia")
             ),
@@ -336,7 +356,7 @@ class ScenarioAssetTest {
             assertEquals(check.nations, scenario.nations.map { it.code }.toSet())
             val flip = TestAssets.scenario(check.flipId)
             assertEquals(scenario.mapId, flip.mapId)
-            assertEquals(check.nations, flip.nations.map { it.code }.toSet())
+            assertEquals(check.flipNations, flip.nations.map { it.code }.toSet())
             val theatre = TestAssets.cachedMap(check.mapId)
             assertEquals(
                 "${check.id}: 每個省都有主人",
@@ -354,6 +374,7 @@ class ScenarioAssetTest {
         val mapId: String,
         val nations: Set<String>,
         val keys: List<String>,
+        val flipNations: Set<String> = nations,
     )
 
     /**

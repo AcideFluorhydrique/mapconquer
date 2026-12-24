@@ -34,7 +34,7 @@ class Nation(
     val code: String,
     val nameKey: String,
     val colour: String,
-    val aiProfile: AiProfile,
+    aiProfile: AiProfile,
     /** 首都省份 id；-1 代表這個劇本不給它首都（例如流亡政權）。 */
     var capitalProvince: Int,
     /**
@@ -52,10 +52,31 @@ class Nation(
      * [aiProfile] 只描述打法，講不出立場 —— 一張 1939 年的地圖上，
      * 德國與義大利都可以是侵略性格，但它們不會互相宣戰。
      */
-    val bloc: String = "",
+    bloc: String = "",
     /** 參戰回合，見 ScenarioNation.warTurn。 */
-    val warTurn: Int = 1
+    warTurn: Int = 1
 ) {
+    // 這三樣開局由劇本給定，之後只有劇情事件會改（見 Session.joinBloc）。
+    var aiProfile: AiProfile = aiProfile
+        internal set
+    var bloc: String = bloc
+        internal set
+    var warTurn: Int = warTurn
+        internal set
+
+    /**
+     * 預備國家：劇本裡有它，但它開局不在地圖上（沒有土地也沒有部隊），等劇情事件
+     * 把它帶進來。進場之前當作已經出局，輪不到它行動。
+     */
+    var reserve: Boolean = false
+        internal set
+
+    /** 劇情造成的全國士氣增減，到第 [moraleUntil] 回合（含）為止。 */
+    var moraleShift: Int = 0
+        internal set
+    var moraleUntil: Int = 0
+        internal set
+
     var funds: Int = 0
 
     /** 六個分支各自的研發等級 0..[MAX_TECH_LEVEL]。 */

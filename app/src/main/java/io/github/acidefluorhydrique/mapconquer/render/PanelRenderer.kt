@@ -26,7 +26,7 @@ import io.github.acidefluorhydrique.mapconquer.units.TechBranch
 import io.github.acidefluorhydrique.mapconquer.units.UnitKind
 
 /** 目前疊在地圖上的面板。同時只會有一個。 */
-enum class Panel { NONE, PRODUCTION, AIR, TECH, OBJECTIVES, PAUSE, UNIT_DETAIL, RESULT }
+enum class Panel { NONE, PRODUCTION, AIR, TECH, OBJECTIVES, PAUSE, UNIT_DETAIL, RESULT, STORY }
 
 /**
  * 蓋在地圖上的各種面板。
@@ -76,6 +76,7 @@ class PanelRenderer(private val session: Session) {
             Panel.PAUSE -> drawPause(canvas, buttons)
             Panel.UNIT_DETAIL -> selectedUnit?.let { drawUnitDetail(canvas, buttons, it) }
             Panel.RESULT -> drawResult(canvas, buttons)
+            Panel.STORY -> drawStory(canvas, buttons)
             Panel.NONE -> Unit
         }
     }
@@ -392,7 +393,7 @@ class PanelRenderer(private val session: Session) {
         val ink = Colors.of(Widgets.INK)
         val dim = Colors.of(Widgets.INK_DIM)
 
-        val objectives = session.scenario.objectives
+        val objectives = session.objectives
         if (objectives.isEmpty()) {
             Widgets.leftFit(
                 canvas,
@@ -513,7 +514,7 @@ class PanelRenderer(private val session: Session) {
         var y = panel.top + Ui.dp(54f)
 
         if (victory && session.scenario.mode == GameMode.CAMPAIGN) {
-            Widgets.stars(canvas, panel.centerX(), y, session.scenario.starsFor(session.turn), Ui.dp(20f))
+            Widgets.stars(canvas, panel.centerX(), y, session.starsNow(), Ui.dp(20f))
             y += Ui.dp(24f)
         }
 
@@ -544,6 +545,56 @@ class PanelRenderer(private val session: Session) {
             Widgets.GREEN_TOP, Widgets.GREEN_BOTTOM, textSize = Ui.dp(12.5f)
         )
         buttons.add(ID_RESULT_OK, inner)
+    }
+
+    // ------------------------------------------------------------------
+    // 劇情
+    // ------------------------------------------------------------------
+
+    /** 劇情對話框。框的高度跟著文字走；點畫面任何地方都算看完。 */
+    private fun drawStory(canvas: Canvas, buttons: ButtonLayer) {
+        val event = session.pendingStory.firstOrNull() ?: return
+        val width = Ui.dp(460f).coerceAtMost(Ui.screenWidth - Ui.dp(24f))
+        val textSize = Ui.dp(12.5f)
+        val lineHeight = Ui.dp(18f)
+        Widgets.wrap(Strings.byName(event.textKey), textSize, width - Ui.dp(40f), lines)
+        val height = Ui.dp(76f) + lines.size * lineHeight + Ui.dp(26f)
+        frameRect.set(
+            (Ui.screenWidth - width) / 2f, (Ui.screenHeight - height) / 2f,
+            (Ui.screenWidth + width) / 2f, (Ui.screenHeight + height) / 2f
+        )
+        Widgets.panel(canvas, frameRect)
+
+        val left = frameRect.left + Ui.dp(20f)
+        val nation = session.nationByCode(event.speaker)
+        var y = frameRect.top + Ui.dp(24f)
+        if (nation != null) {
+            var x = left
+            if (nation.flag.isNotEmpty()) {
+                FlagArt.left(canvas, nation.flag, x, y, Ui.dp(12f))
+                x += FlagArt.measure(nation.flag, Ui.dp(12f)) + Ui.dp(5f)
+            }
+            Widgets.leftFit(
+                canvas, Strings.byName(nation.nameKey), x, y, Ui.dp(11f),
+                frameRect.right - Ui.dp(20f) - x, Colors.of(Widgets.INK_DIM)
+            )
+        }
+        y += Ui.dp(24f)
+        Widgets.leftFit(
+            canvas, Strings.byName(event.titleKey), left, y, Ui.dp(16f),
+            width - Ui.dp(40f), Colors.of("#F2D08A"), bold = true
+        )
+        y += Ui.dp(24f)
+        for (line in lines) {
+            Widgets.left(canvas, line, left, y, textSize, Colors.of(Widgets.INK))
+            y += lineHeight
+        }
+        Widgets.right(
+            canvas, Strings.get(R.string.story_tap), frameRect.right - Ui.dp(20f),
+            frameRect.bottom - Ui.dp(12f), Ui.dp(10f), Colors.of(Widgets.INK_DIM)
+        )
+        rect.set(0f, 0f, Ui.screenWidth.toFloat(), Ui.screenHeight.toFloat())
+        buttons.add(ID_STORY_NEXT, rect)
     }
 
     // ------------------------------------------------------------------
@@ -642,6 +693,7 @@ class PanelRenderer(private val session: Session) {
         const val ID_SETTINGS = "pause_settings"
         const val ID_QUIT = "quit"
         const val ID_RESULT_OK = "result_ok"
+        const val ID_STORY_NEXT = "story_next"
         const val ID_ASSIGN_COMMANDER = "assign_commander"
     }
 }

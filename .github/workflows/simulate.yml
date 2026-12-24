@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 AcideFluorhydrique
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# 征服地圖的平衡模擬：每一個國家都交給 AI 打 N 回合，報告各陣營的消長。
+# 平衡模擬。征服地圖：每一個國家都交給 AI 打 N 回合，報告各陣營的消長。
+# 戰役：玩家那一邊也交給 AI，看每一關會打成什麼樣子（太簡單或打不贏）。
 # 只能手動觸發（Actions → Simulate conquest balance → Run workflow），
 # 不擋任何建置。報告顯示在這次執行的摘要頁面，也存成 artifact。
-# 測試本身見 app/src/test/java/.../game/ConquestSimulation.kt。
+# 測試本身見 app/src/test/java/.../game/ConquestSimulation.kt 與 CampaignSimulation.kt。
 
 name: Simulate conquest balance
 
@@ -62,3 +63,29 @@ jobs:
           name: simulation-${{ matrix.scenario }}
           path: app/build/reports/simulation/
           if-no-files-found: ignore
+
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Play every campaign mission with the AI on every side
+        run: >
+          ./gradlew testDebugUnitTest --tests '*CampaignSimulation*' --stacktrace
+          -Dmapconquer.simulate=true
+          -Dmapconquer.simulate.seeds=${{ inputs.seeds }}
+
+      - name: Show the report
+        if: always()
+        run: cat app/build/reports/simulation/campaign.md >> "$GITHUB_STEP_SUMMARY" || echo "No report was written." >> "$GITHUB_STEP_SUMMARY"

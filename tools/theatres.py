@@ -25,6 +25,7 @@ import math
 
 import hexraster
 import naturalearth
+import theatres_story
 
 # 尖頂六角格：列距是欄距的 √3/2。
 ROW_RATIO = math.sqrt(3.0) / 2.0
@@ -615,6 +616,24 @@ THEATRES = [
     POLAND_1939, FRANCE_1940, DESERT_1942, SUEZ_1956, EAST_FRONT_1943, EUROPE_1985,
     INDOCHINA_1968, SOUTH_SEAS_1942, PHILIPPINES_1944,
 ]
+
+
+def _projected(theatre):
+    """南極：把城市與地勢的經緯度換成投影平面上的座標。其他戰區原樣放行。"""
+    if not theatre.get("polar"):
+        return theatre
+    out = dict(theatre)
+    out["cities"] = [(row[0],) + naturalearth.to_polar(row[1], row[2]) + tuple(row[3:])
+                     for row in theatre["cities"]]
+    out["islets"] = [naturalearth.to_polar(*p) for p in theatre.get("islets", ())]
+    for layer in ("cover", "relief"):
+        out[layer] = [(kind, [naturalearth.to_polar(*p) for p in polygon])
+                      for kind, polygon in theatre[layer]]
+    return out
+
+
+THEATRES += [_projected(t) for t in theatres_story.THEATRES]
+THEATRE_BY_ID = {t["id"]: t for t in THEATRES}
 BY_ID = {t["id"]: t for t in THEATRES}
 
 # 所有戰區的城市，鍵不重複。給 genstrings 補譯名用。
@@ -645,7 +664,10 @@ def grid_for(theatre):
 
 def _in_land(lon, lat, land):
     """點是否在陸地上：在某個多邊形的外環裡，而且不在它的任何內環（內海）裡。"""
-    for rings in land:
+    for rings, (west, east, south, north) in land:
+        # 先看外框：一張圖有幾百座島，絕大多數的格子離絕大多數的島都很遠。
+        if not (west <= lon <= east and south <= lat <= north):
+            continue
         if hexraster.point_in_polygon(lon, lat, rings[0]):
             if not any(hexraster.point_in_polygon(lon, lat, hole) for hole in rings[1:]):
                 return True
@@ -665,7 +687,12 @@ def build_terrain(theatre, grid):
     用 [settle_city] 保證，這裡只管自然地理。
     """
     data = naturalearth.load(theatre["id"])
-    land = data["land"]
+    land = [
+        (rings, (min(p[0] for p in rings[0]), max(p[0] for p in rings[0]),
+                 min(p[1] for p in rings[0]), max(p[1] for p in rings[0])))
+        for rings in data["land"]
+    ]
+    lakes = data.get("lakes", ())
     count = grid.cols * grid.rows
     lon_step = (theatre["lon_max"] - theatre["lon_min"]) / grid.cols
     lat_step = (theatre["lat_max"] - theatre["lat_min"]) / grid.rows
@@ -680,8 +707,14 @@ def build_terrain(theatre, grid):
             hits = sum(
                 1 for dx, dy in _SAMPLES
                 if _in_land(lon + dx * lon_step, lat + dy * lat_step, land)
+                and not any(hexraster.point_in_polygon(lon + dx * lon_step, lat + dy * lat_step, lake)
+                            for lake in lakes)
             )
             is_land[i] = hits * 2 > len(_SAMPLES)
+    for lon, lat in theatre.get("islets", ()):
+        i = _cell_at(theatre, grid, lon, lat)
+        if i is not None:
+            is_land[i] = True
 
     terrain = ["~"] * count
     for i in range(count):

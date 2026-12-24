@@ -4,6 +4,7 @@
 package io.github.acidefluorhydrique.mapconquer.game
 
 import android.content.Context
+import io.github.acidefluorhydrique.mapconquer.units.UnitKind
 import java.io.BufferedReader
 
 /**
@@ -53,6 +54,7 @@ object ScenarioLoader {
         val units = ArrayList<ScenarioUnit>()
         val playable = ArrayList<String>()
         val objectives = ArrayList<Objective>()
+        val story = ArrayList<StoryEvent>()
 
         var section = ""
         reader.forEachLine { raw ->
@@ -94,6 +96,7 @@ object ScenarioLoader {
                     .filter { it.isNotEmpty() }
                     .forEach(playable::add)
                 section == "[objectives]" -> parseObjective(line)?.let(objectives::add)
+                section == "[events]" -> story.add(parseEvent(line))
             }
         }
 
@@ -103,7 +106,7 @@ object ScenarioLoader {
         return Scenario(
             id, mapId, mode, nameKey, descKey, order, turnLimit, startYear, startMonth,
             nations, relations, ownership, units, playable, objectives, starTurns,
-            chapter, route
+            chapter, route, story
         )
     }
 
@@ -200,6 +203,56 @@ object ScenarioLoader {
                 amount = (arg2.ifEmpty { arg1 }).toIntOrNull() ?: 0
             )
         }
+    }
+
+    /**
+     * `sedan|RECRUIT|FRA|HELD:DEU:8|MORALE:FRA:-1:4;FUNDS:DEU:200`
+     *
+     * 欄位：代號、最低難度、說話的國家、條件（`&` 分隔，全部成立才發生）、
+     * 效果（`;` 分隔，可以是空的）。寫錯的事件直接讓劇本讀不起來：默默略過的話，
+     * 少掉的可能是一條勝利條件。
+     */
+    private fun parseEvent(line: String): StoryEvent {
+        fun bad(what: String): Nothing = throw ScenarioFormatException("bad event ($what): $line")
+        val p = line.split('|')
+        if (p.size < 5) bad("fields")
+
+        fun kind(name: String) = UnitKind.byName(name) ?: bad("unit $name")
+        fun number(text: String) = text.toIntOrNull() ?: bad("number $text")
+
+        val conditions = p[3].split('&').map { text ->
+            val a = text.trim().split(':')
+            when (a[0]) {
+                "FROM" -> StoryCondition.FromTurn(number(a[1]))
+                "UNTIL" -> StoryCondition.UntilTurn(number(a[1]))
+                "HELD" -> StoryCondition.Held(a[1], expandRanges(a[2]))
+                "FEWER" -> StoryCondition.Fewer(a[1], kind(a[2]), number(a[3]))
+                "WON" -> StoryCondition.Won
+                else -> bad("condition ${a[0]}")
+            }
+        }
+        val effects = p[4].split(';').filter { it.isNotBlank() }.map { text ->
+            val a = text.trim().split(':')
+            when (a[0]) {
+                "MORALE" -> StoryEffect.Morale(a[1], number(a[2]), number(a[3]))
+                "JOIN" -> StoryEffect.Join(
+                    a[1], a[2].takeUnless { it == "-" }.orEmpty(),
+                    a.getOrNull(3)?.let { AiProfile.valueOf(it) }
+                )
+                "SPAWN" -> StoryEffect.Spawn(
+                    a[1], kind(a[2]), number(a[3]), number(a[4]), number(a[5]), number(a[6])
+                )
+                "FUNDS" -> StoryEffect.Funds(a[1], number(a[2]))
+                "CEDE" -> StoryEffect.Cede(a[1], expandRanges(a[2]))
+                "HURT" -> StoryEffect.Hurt(a[1], if (a[2] == "*") null else kind(a[2]), number(a[3]))
+                "GOAL" -> StoryEffect.Goal(
+                    parseObjective(a.drop(1).joinToString("|")) ?: bad("objective")
+                )
+                "EXTEND" -> StoryEffect.Extend(number(a[1]))
+                else -> bad("effect ${a[0]}")
+            }
+        }
+        return StoryEvent(p[0].trim(), Difficulty.valueOf(p[1].trim()), conditions, effects, p[2].trim())
     }
 
     /** `10-24,31,40` → [10,11,...,24,31,40] */
