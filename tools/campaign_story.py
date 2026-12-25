@@ -14,6 +14,10 @@ scenarios.py 裡的關卡是逐欄寫的；這裡的關卡多，用比較緊湊�
 差別只有兩個：省份寫城市的鍵（不帶 prov_），兵種可以用下面的縮寫；
 SPAWN 的地點寫城市的鍵，或是 `@經度/緯度`。產生器會換成編號。
 
+說話的人寫成「國家/人物」（人物在 story_text.PEOPLE），只寫國家就是旁白。效果裡有 `CHOICE` 的
+是選擇題：玩家選「是」才執行其他效果，兩顆鈕的字是 `story_<代號>_yes` 與 `_no`；後續事件用
+條件 `CHOSE:<代號>` 接下去。
+
 文字在 story_text.py：關卡是 `scn_<id>`，事件是 `story_<代號>`。
 
 史實與架空：波蘭被兩面夾擊、色當、火炬行動、天王星、仁川、志願軍過江都真的發生過。
@@ -39,7 +43,7 @@ EASY, OFFICER, HARD, MARSHAL = "RECRUIT", "OFFICER", "COMMANDER", "MARSHAL"
 _SOVIET_PINCER = ("poland_soviet", HARD, "RUS", "FROM:7",
                   "JOIN:RUS:AXIS:AGGRESSIVE;SPAWN:RUS:ARM:2:1:3:@26.2/52.6;SPAWN:RUS:INF:2:2:4:@26.2/50.4;"
                   "SPAWN:RUS:INF:2:2:2:@26.2/54.4;SPAWN:RUS:SUP:1:1:1:@26.2/52.2;FUNDS:RUS:600;MORALE:POL:-1:4")
-_SEDAN = ("france_sedan", EASY, "FRA", "HELD:DEU:sedan", "MORALE:FRA:-2:4")
+_SEDAN = ("france_sedan", EASY, "FRA/reynaud", "HELD:DEU:sedan", "MORALE:FRA:-2:4")
 _TORCH = "JOIN:USA:ALLIES:AGGRESSIVE;SPAWN:USA:ARM:2:1:3:@8.6/35.6;SPAWN:USA:INF:2:2:3:@8.6/36.6;SPAWN:USA:SUP:1:1:1:@8.6/36.0;FUNDS:USA:600"
 
 EXISTING = {
@@ -53,6 +57,7 @@ EXISTING = {
         _SOVIET_PINCER,
     ]},
     "campaign_ww2_02_france": {"events": [
+        ("france_guderian", EASY, "DEU/guderian", "FROM:2", "MORALE:DEU:1:2"),
         _SEDAN,
         ("france_weygand", HARD, "FRA", "FROM:7", "SPAWN:FRA:INF:2:2:3:paris;SPAWN:FRA:ARM:3:1:2:reims"),
         ("france_dynamo", EASY, "GBR", "HELD:DEU:dunkirk", "MORALE:GBR:-1:3;MORALE:FRA:-1:3"),
@@ -64,13 +69,14 @@ EXISTING = {
         ("france_reynaud", EASY, "FRA", "FROM:14", "SPAWN:FRA:INF:1:1:3:paris;MORALE:FRA:1:3"),
     ]},
     "campaign_ww2_03_desert_axis": {"reserve": ["USA"], "events": [
+        ("desert_rommel", EASY, "DEU/rommel", "FROM:2", "MORALE:DEU:1:2"),
         ("desert_alamein", EASY, "GBR", "HELD:DEU:el_alamein", "MORALE:GBR:-1:4"),
         ("desert_fuel", EASY, "ITA", "FROM:9", "FUNDS:DEU:-300;FUNDS:ITA:-200"),
         ("desert_torch", HARD, "USA", "FROM:15", _TORCH),
         ("desert_won", EASY, "DEU", "WON", ""),
     ]},
     "campaign_ww2_03_desert": {"reserve": ["USA"], "events": [
-        ("desert_montgomery", EASY, "GBR", "FROM:4", "FUNDS:GBR:300;MORALE:GBR:1:3"),
+        ("desert_montgomery", EASY, "GBR/montgomery", "FROM:4", "FUNDS:GBR:300;MORALE:GBR:1:3"),
         ("desert_torch", EASY, "USA", "FROM:12", _TORCH),
     ]},
     "campaign_ww2_05_east_front": {"events": [
@@ -78,18 +84,19 @@ EXISTING = {
         ("east_romania", EASY, "ROU", "HELD:RUS:dnipro", "JOIN:ROU:ALLIES:BALANCED;MORALE:DEU:-1:4"),
     ]},
     "campaign_ww2_04_south_seas": {"events": [
-        ("seas_pow", EASY, "GBR", "FEWER:GBR:BATTLESHIP:1", "MORALE:GBR:-2:4"),
+        ("seas_pow", EASY, "GBR/churchill", "FEWER:GBR:BATTLESHIP:1", "MORALE:GBR:-2:4"),
         ("seas_bicycle", EASY, "JPN", "FROM:5", "SPAWN:JPN:INF:2:1:2:@100.6/7.4"),
         ("seas_oil", EASY, "JPN", "HELD:JPN:medan", "FUNDS:JPN:500"),
+        ("seas_won", EASY, "JPN/yamashita", "WON", ""),
         ("seas_guns", HARD, "GBR", "FROM:8", "SPAWN:GBR:ART:3:1:2:singapore;SPAWN:GBR:INF:2:1:2:singapore"),
     ]},
     "campaign_ww2_04_south_seas_allies": {"events": [
-        ("seas_pow", EASY, "GBR", "FEWER:GBR:BATTLESHIP:1", "MORALE:GBR:-1:4"),
+        ("seas_pow", EASY, "GBR/churchill", "FEWER:GBR:BATTLESHIP:1", "MORALE:GBR:-1:4"),
         ("seas_guns", EASY, "GBR", "FROM:8", "SPAWN:GBR:ART:2:1:2:singapore"),
         ("seas_bicycle", HARD, "JPN", "FROM:5", "SPAWN:JPN:INF:2:1:2:@100.6/7.4"),
     ]},
     "campaign_ww2_06_philippines": {"events": [
-        ("phil_returned", EASY, "USA", "HELD:USA:tacloban", "MORALE:USA:1:4;FUNDS:USA:300"),
+        ("phil_returned", EASY, "USA/macarthur", "HELD:USA:tacloban", "MORALE:USA:1:4;FUNDS:USA:300"),
         ("phil_yamato", HARD, "JPN", "FROM:9", "SPAWN:JPN:BB:4:1:1:cebu;SPAWN:JPN:CA:3:1:2:cebu"),
     ]},
     "campaign_cw_01_suez": {"events": [
@@ -179,6 +186,7 @@ mission("ww2_stalingrad", "ww2_europe", "AXIS", 106, "stalingrad_1942", 1942, "D
         ai={"RUS": "BALANCED", "ROU": "TURTLE"},
         events=[
             ("stal_house", EASY, "RUS", "HELD:DEU:kalach", "SPAWN:RUS:INF:3:2:2:stalingrad;MORALE:RUS:1:3"),
+            ("stal_chuikov", EASY, "RUS/chuikov", "FROM:5", "MORALE:RUS:1:2"),
             ("stal_uranus", EASY, "RUS", "FROM:10", "SPAWN:RUS:ARM:2:2:3:serafimovich;SPAWN:RUS:ARM:2:2:2:@44.9/47.7;SPAWN:RUS:INF:2:2:2:serafimovich;MORALE:ROU:-2:5"),
             ("stal_airlift", HARD, "DEU", "FROM:11", "FUNDS:DEU:-600;MORALE:DEU:-1:3"),
             ("stal_storm", EASY, "DEU", "FROM:14", "SPAWN:DEU:ARM:3:2:3:kotelnikovo"),
@@ -192,6 +200,8 @@ mission("ww2_moscow", "ww2_europe", "AXIS", 107, "moscow", 1942, "DEU",
         funds={"DEU": 2200, "RUS": 1700}, tech={"DEU": "333202", "RUS": "221102"}, ai={"RUS": "BALANCED"},
         events=[
             ("mos_workers", EASY, "RUS", "HELD:DEU:mozhaisk", "SPAWN:RUS:INF:1:1:4:moscow"),
+            ("mos_kremlin", EASY, "DEU/bock", "HELD:DEU:klin", "MORALE:DEU:1:3"),
+            ("mos_zhukov", EASY, "RUS/zhukov", "FROM:4", "FUNDS:RUS:200"),
             ("mos_siberia", EASY, "RUS", "FROM:7", "SPAWN:RUS:INF:3:2:4:vladimir;SPAWN:RUS:ARM:2:2:2:ryazan"),
             ("mos_winter", EASY, "RUS", "FROM:12", "HURT:DEU:*:12;MORALE:DEU:-1:3"),
             ("mos_parade", HARD, "RUS", "FROM:10", "MORALE:RUS:1:5;SPAWN:RUS:ARM:3:1:3:moscow"),
@@ -207,6 +217,7 @@ mission("ww2_sealion", "ww2_europe", "AXIS", 108, "channel", 1943, "DEU",
         funds={"DEU": 2600, "GBR": 1300}, tech={"DEU": "332332", "GBR": "222332"}, ai={"GBR": "TURTLE"},
         events=[
             ("sea_eagle", EASY, "DEU", "FROM:2", "HURT:GBR:AA:30;HURT:GBR:DD:20"),
+            ("sea_churchill", EASY, "GBR/churchill", "FROM:4", "MORALE:GBR:1:2"),
             ("sea_fleet", HARD, "GBR", "FROM:7", "SPAWN:GBR:BB:3:1:2:norwich;SPAWN:GBR:DD:3:1:2:norwich"),
             ("sea_beach", EASY, "DEU", "HELD:DEU:dover", "MORALE:DEU:1:4;SPAWN:GBR:INF:1:1:4:london"),
             ("sea_won", EASY, "GBR", "WON", ""),
@@ -227,7 +238,7 @@ mission("ww2_dunkirk", "ww2_europe", "ALLIES", 113, "channel", 1940, "GBR",
             ("dun_halt", EASY, "DEU", "FROM:5", "MORALE:DEU:-1:2"),
             ("dun_lille", EASY, "FRA", "HELD:DEU:lille", "MORALE:FRA:1:3"),
             ("dun_belgium", HARD, "DEU", "FROM:8", "SPAWN:DEU:ARM:3:2:2:ostend;SPAWN:DEU:ART:3:1:2:ostend"),
-            ("dun_won", EASY, "FRA", "WON", ""),
+            ("dun_won", EASY, "FRA/degaulle", "WON", ""),
         ])
 mission("ww2_london", "ww2_europe", "ALLIES", 114, "channel", 1940, "GBR",
         hold(20, "london"),
@@ -244,6 +255,8 @@ mission("ww2_london", "ww2_europe", "ALLIES", 114, "channel", 1940, "GBR",
             ("lon_east", HARD, "DEU", "FROM:12", "SPAWN:DEU:MAR:3:2:3:@1.6/52.4;SPAWN:DEU:ARM:3:1:2:@1.6/52.4"),
             ("lon_poles", EASY, "POL", "FROM:10",
              "JOIN:POL:ALLIES:TURTLE;SPAWN:POL:AA:4:1:2:london;SPAWN:POL:INF:3:1:1:london;SPAWN:POL:SUP:1:1:1:london;MORALE:GBR:1:5"),
+            ("lon_dowding", EASY, "GBR/dowding", "FROM:15", "MORALE:GBR:1:5;MORALE:DEU:-1:2"),
+            ("lon_won", EASY, "GBR/churchill", "WON", ""),
         ])
 mission("ww2_italy", "ww2_europe", "ALLIES", 117, "italy_1943", 1943, "USA",
         attack(38, "rome"),
@@ -259,7 +272,7 @@ mission("ww2_italy", "ww2_europe", "ALLIES", 117, "italy_1943", 1943, "USA",
             ("ita_mussolini", EASY, "ITA", "HELD:USA:syracuse,palermo",
              "JOIN:ITA:ALLIES:TURTLE;MORALE:DEU:-1:3;SPAWN:DEU:INF:3:1:2:rome"),
             ("ita_cassino", HARD, "DEU", "HELD:USA:naples", "SPAWN:DEU:INF:4:2:2:cassino;SPAWN:DEU:ART:3:1:2:cassino"),
-            ("ita_anzio", EASY, "USA", "FROM:16", "SPAWN:USA:MAR:3:2:2:@12.7/41.5"),
+            ("ita_anzio", EASY, "GBR/churchill", "FROM:16", "SPAWN:USA:MAR:3:2:2:@12.7/41.5"),
             ("ita_bear", EASY, "POL", "HELD:USA:cassino", "JOIN:POL:ALLIES:AGGRESSIVE;SPAWN:POL:ART:3:2:1:cassino;SPAWN:POL:INF:3:2:2:cassino;SPAWN:POL:SUP:1:1:1:cassino;MORALE:USA:1:4"),
         ])
 mission("ww2_normandy", "ww2_europe", "ALLIES", 118, "channel", 1944, "USA",
@@ -275,14 +288,16 @@ mission("ww2_normandy", "ww2_europe", "ALLIES", 118, "channel", 1944, "USA",
         funds={"USA": 2400, "GBR": 1200, "DEU": 1500}, tech={"USA": "333333", "GBR": "222322", "DEU": "333102"},
         ai={"DEU": "BALANCED", "GBR": "AGGRESSIVE"},
         events=[
-            ("nor_dday", EASY, "USA", "FROM:1",
+            ("nor_dday", EASY, "USA/eisenhower", "FROM:1",
              "SPAWN:USA:MAR:3:2:3:@-1.05/49.33;SPAWN:GBR:INF:3:2:3:@-0.45/49.30;HURT:DEU:ART:30"),
             ("nor_sleep", EASY, "DEU", "FROM:2", "MORALE:DEU:-1:3"),
+            ("nor_rommel", EASY, "DEU/rommel", "FROM:3", "MORALE:DEU:1:2"),
             ("nor_crossword", EASY, "GBR", "FROM:4", "FUNDS:GBR:150;FUNDS:USA:150"),
             ("nor_panzer", EASY, "DEU", "FROM:6", "SPAWN:DEU:ARM:3:1:3:chartres"),
             ("nor_tigers", HARD, "DEU", "FROM:7", "SPAWN:DEU:ARM:4:2:2:caen"),
             ("nor_paris", EASY, "FRA", "HELD:USA:chartres",
              "JOIN:FRA:ALLIES:AGGRESSIVE;SPAWN:FRA:INF:1:1:3:@2.3/48.7;SPAWN:FRA:ARM:2:1:1:chartres;SPAWN:FRA:SUP:1:1:1:chartres;MORALE:DEU:-1:4"),
+            ("nor_won", EASY, "FRA/degaulle", "WON", ""),
         ])
 mission("ww2_rhine", "ww2_europe", "ALLIES", 119, "rhine_1945", 1945, "USA",
         attack(34, "cologne", "essen", "frankfurt"),
@@ -294,7 +309,8 @@ mission("ww2_rhine", "ww2_europe", "ALLIES", 119, "rhine_1945", 1945, "USA",
         ai={"DEU": "TURTLE", "GBR": "AGGRESSIVE", "FRA": "BALANCED"},
         events=[
             ("rhi_ardennes", EASY, "DEU", "FROM:4", "SPAWN:DEU:ARM:3:2:4:@6.6/50.25;MORALE:DEU:1:4"),
-            ("rhi_nuts", EASY, "USA", "FROM:8&HELD:USA:bastogne", "MORALE:USA:1:4;SPAWN:USA:INF:3:1:2:bastogne"),
+            ("rhi_patton", EASY, "USA/patton", "FROM:6", "MORALE:USA:1:2"),
+            ("rhi_nuts", EASY, "USA/mcauliffe", "FROM:8&HELD:USA:bastogne", "MORALE:USA:1:4;SPAWN:USA:INF:3:1:2:bastogne"),
             ("rhi_remagen", EASY, "USA", "HELD:USA:remagen", "SPAWN:USA:INF:3:2:2:remagen;MORALE:DEU:-1:4"),
             ("rhi_dams", HARD, "DEU", "FROM:10", "HURT:USA:ARM:15;HURT:GBR:ARM:15;SPAWN:DEU:INF:2:2:2:essen"),
         ])
@@ -309,6 +325,7 @@ mission("ww2_berlin", "ww2_europe", "ALLIES", 120, "berlin_1945", 1945, "RUS",
         ai={"DEU": "TURTLE", "USA": "BALANCED", "GBR": "BALANCED", "FRA": "BALANCED"},
         events=[
             ("ber_fortress", EASY, "DEU", "FROM:1", "SPAWN:DEU:AA:4:2:2:berlin;SPAWN:DEU:AT:4:2:2:berlin"),
+            ("ber_konev", EASY, "RUS/konev", "FROM:3", "MORALE:RUS:1:2"),
             ("ber_seelow", EASY, "RUS", "HELD:RUS:seelow", "MORALE:DEU:-1:4;FUNDS:RUS:300"),
             ("ber_militia", HARD, "DEU", "FROM:7", "SPAWN:DEU:INF:1:1:6:berlin"),
             ("ber_elbe", EASY, "USA", "FROM:8", "MORALE:RUS:1:3;MORALE:USA:1:3"),
@@ -325,10 +342,10 @@ mission("ww2_pearl", "ww2_pacific", "AXIS", 201, "hawaii_1941", 1941, "JPN",
         owners={"french_frigate": "JPN"},
         funds={"JPN": 2400, "USA": 900}, tech={"JPN": "322432", "USA": "221222"}, ai={"USA": "BALANCED"},
         events=[
-            ("pearl_dawn", EASY, "JPN", "FROM:1", "HURT:USA:BB:50;HURT:USA:DD:30;HURT:USA:AA:40;MORALE:JPN:1:3"),
+            ("pearl_tora", EASY, "JPN/fuchida", "FROM:1", "HURT:USA:BB:50;HURT:USA:DD:30;HURT:USA:AA:40;MORALE:JPN:1:3"),
             ("pearl_arizona", EASY, "USA", "FEWER:USA:BATTLESHIP:3", "MORALE:USA:-2:4"),
             ("pearl_carriers", HARD, "USA", "FROM:7", "SPAWN:USA:CV:3:1:2:@-159.0/19.0;SPAWN:USA:CA:3:1:2:@-159.0/19.0"),
-            ("pearl_won", EASY, "JPN", "WON", ""),
+            ("pearl_won", EASY, "JPN/yamamoto", "WON", ""),
         ])
 mission("ww2_philippines_1941", "ww2_pacific", "AXIS", 202, "philippines_1941", 1941, "JPN",
         attack(32, "manila", "bataan"),
@@ -340,7 +357,7 @@ mission("ww2_philippines_1941", "ww2_pacific", "AXIS", 202, "philippines_1941", 
             ("phi_clark", EASY, "JPN", "FROM:1", "HURT:USA:AA:50;MORALE:USA:-1:2"),
             ("phi_open_city", EASY, "USA", "HELD:JPN:manila", "SPAWN:USA:INF:2:2:2:bataan;MORALE:USA:-1:3"),
             ("phi_guns", HARD, "USA", "FROM:9", "SPAWN:USA:ART:4:1:2:bataan;SPAWN:USA:INF:2:1:2:bataan"),
-            ("phi_return", EASY, "USA", "WON", ""),
+            ("phi_return", EASY, "USA/macarthur", "WON", ""),
         ])
 mission("ww2_coral_sea_axis", "ww2_pacific", "AXIS", 204, "coral_sea_1942", 1942, "JPN",
         attack(36, "port_moresby", "tulagi"),
@@ -367,7 +384,7 @@ mission("ww2_nomonhan", "ww2_pacific", "AXIS", 205, "nomonhan", 1942, "JPN",
         events=[
             ("nom_river", EASY, "JPN", "HELD:JPN:nomonhan", "MORALE:JPN:1:3"),
             ("nom_trucks", HARD, "RUS", "FROM:5", "SPAWN:RUS:ART:3:1:3:tamsag;SPAWN:RUS:SUP:1:1:1:tamsag"),
-            ("nom_zhukov", EASY, "RUS", "FROM:6", "SPAWN:RUS:ARM:2:2:3:choibalsan;MORALE:RUS:1:4"),
+            ("nom_zhukov", EASY, "RUS/zhukov", "FROM:6", "SPAWN:RUS:ARM:2:2:3:choibalsan;MORALE:RUS:1:4"),
             ("nom_won", EASY, "JPN", "WON", ""),
         ])
 mission("ww2_west_coast", "ww2_pacific", "AXIS", 206, "west_coast", 1943, "JPN",
@@ -381,7 +398,7 @@ mission("ww2_west_coast", "ww2_pacific", "AXIS", 206, "west_coast", 1943, "JPN",
         events=[
             ("wc_searchlights", EASY, "USA", "FROM:3", "HURT:USA:AA:25"),
             ("wc_balloons", EASY, "JPN", "FROM:7", "HURT:USA:INF:10"),
-            ("wc_farthest", EASY, "JPN", "HELD:JPN:san_francisco", "MORALE:JPN:1:5;FUNDS:JPN:400"),
+            ("wc_farthest", EASY, "JPN/yamamoto", "HELD:JPN:san_francisco", "MORALE:JPN:1:5;FUNDS:JPN:400"),
             ("wc_rockies", HARD, "USA", "FROM:10", "SPAWN:USA:ARM:3:2:3:salt_lake;SPAWN:USA:INF:3:2:2:reno"),
         ])
 _BETRAYAL = ("JOIN:DEU:REICH:AGGRESSIVE;JOIN:ITA:REICH:BALANCED;SPAWN:DEU:ARM:4:2:3:boston;SPAWN:DEU:INF:3:2:3:charleston;"
@@ -417,6 +434,7 @@ mission("ww2_pearl_allies", "ww2_pacific", "ALLIES", 211, "hawaii_1941", 1941, "
         events=[
             ("pearl_dawn", EASY, "JPN", "FROM:1", "HURT:USA:BB:50;HURT:USA:DD:30;HURT:USA:AA:40"),
             ("pearl_arizona", EASY, "USA", "FEWER:USA:BATTLESHIP:3", "MORALE:USA:-1:3"),
+            ("pearl_infamy", EASY, "USA/roosevelt", "FROM:2", "MORALE:USA:1:2"),
             ("pearl_carriers", EASY, "USA", "FROM:7", "SPAWN:USA:CV:3:1:2:@-159.0/19.0"),
             ("pearl_second", HARD, "JPN", "FROM:9", "SPAWN:JPN:CV:4:1:1:@-161.0/25.0;SPAWN:JPN:DD:3:1:2:@-161.0/25.0"),
         ])
@@ -434,6 +452,38 @@ mission("ww2_coral_sea", "ww2_pacific", "ALLIES", 213, "coral_sea_1942", 1942, "
             ("cor_lady", EASY, "USA", "FEWER:USA:CARRIER:2", "MORALE:USA:-1:3"),
             ("cor_kokoda", EASY, "AUS", "FROM:7", "SPAWN:AUS:MTN:3:1:2:port_moresby"),
             ("cor_track", HARD, "JPN", "FROM:8", "SPAWN:JPN:MTN:3:2:3:lae"),
+        ])
+mission("ww2_downfall", "ww2_pacific", "ALLIES", 215, "japan_1945", 1945, "USA",
+        attack(38, "kagoshima", "tokyo"),
+        {"AXIS": ["JPN"], "ALLIES": ["USA", "GBR"]},
+        {"USA": "MAR 4 6, INF 3 3 2, SUP 1 1, TRN 3 8, CV 4 3, BB 3 2, CA 3 3, DD 3 4",
+         "GBR": "INF 3 2, TRN 2 2, CV 3 1, CA 3 1, DD 3 2",
+         "JPN": "HQ 2 1, INF 2 12 2, INF 1 8, ARM 2 4, AT 2 5, ART 2 5, AA 2 4, DD 2 2, SS 2 3"},
+        funds={"USA": 3000, "GBR": 800, "JPN": 1300, "RUS": 900},
+        tech={"USA": "333433", "GBR": "222332", "JPN": "222211", "RUS": "333202"},
+        ai={"JPN": "TURTLE", "GBR": "AGGRESSIVE"},
+        events=[
+            ("dow_landing", EASY, "USA/macarthur", "FROM:1",
+             "SPAWN:USA:INF:3:2:4:@131.1/31.35;SPAWN:USA:ARM:3:1:3:@131.1/31.35;SPAWN:USA:ART:3:1:2:@131.1/31.35;"
+             "SPAWN:USA:HQ:3:1:1:@131.1/31.35;SPAWN:USA:SUP:1:1:2:@131.1/31.35;MORALE:USA:1:3"),
+            ("dow_scorched", EASY, "JPN/anami", "FROM:2", "MORALE:JPN:1:4;SPAWN:JPN:INF:1:1:3:kumamoto"),
+            ("dow_burnt", EASY, "USA", "HELD:USA:kagoshima", "FUNDS:USA:-300"),
+            ("dow_ketsugo", HARD, "JPN", "FROM:4", "HURT:USA:TRN:35;HURT:USA:CV:25;SPAWN:JPN:INF:2:2:3:kagoshima"),
+            ("dow_ike", EASY, "USA/eisenhower", "FROM:5", ""),
+            ("dow_bomb", EASY, "USA/truman", "FROM:6", "CHOICE;BLAST:hiroshima;MORALE:JPN:-1:4"),
+            ("dow_hiroshima", EASY, "JPN", "CHOSE:dow_bomb", ""),
+            ("dow_second", EASY, "USA/truman", "CHOSE:dow_bomb&FROM:8", "CHOICE;BLAST:nagasaki;MORALE:JPN:-1:4"),
+            ("dow_nagasaki", EASY, "JPN", "CHOSE:dow_second", ""),
+            ("dow_soviets", EASY, "RUS", "FROM:9",
+             "JOIN:RUS:ALLIES:AGGRESSIVE;SPAWN:RUS:INF:3:2:3:@141.8/44.2;SPAWN:RUS:ARM:3:1:2:@141.8/44.2;SPAWN:RUS:SUP:1:1:1:@141.8/44.2"),
+            ("dow_broadcast", EASY, "JPN", "CHOSE:dow_second&FROM:10", "MORALE:JPN:-2:6;FUNDS:JPN:-800"),
+            ("dow_cabinet", EASY, "JPN", "HELD:USA:osaka,fukuoka", "MORALE:JPN:-2:5;FUNDS:JPN:-500"),
+            ("dow_coronet", EASY, "USA", "FROM:13&HELD:USA:kagoshima",
+             "SPAWN:USA:MAR:4:2:3:@140.5/35.4;SPAWN:USA:ARM:3:2:3:@140.5/35.4;SPAWN:USA:ART:3:1:2:@140.5/35.4;"
+             "SPAWN:USA:SUP:1:1:1:@140.5/35.4"),
+            ("dow_matsushiro", HARD, "JPN/anami", "WON",
+             "SPAWN:JPN:INF:3:2:3:nagano;SPAWN:JPN:ART:3:1:2:nagano;GOAL:CAPTURE_PROVINCES:nagano;EXTEND:10"),
+            ("dow_won", EASY, "USA/macarthur", "WON", ""),
         ])
 
 # ---- 冷戰 · 東方 ----
@@ -459,7 +509,7 @@ mission("cw_korea", "cold_war", "EAST", 302, "korea_1950", 1950, "PRK",
         funds={"PRK": 1600, "KOR": 700}, tech={"PRK": "222002", "USA": "222322"}, ai={"KOR": "TURTLE"},
         events=[
             ("kor_un", EASY, "USA", "FROM:6", _UN_KOREA),
-            ("kor_inchon", EASY, "USA", "FROM:14", "SPAWN:USA:MAR:3:2:3:@126.7/37.35;SPAWN:USA:ARM:2:1:1:@126.7/37.35"),
+            ("kor_inchon", EASY, "USA/macarthur", "FROM:14", "SPAWN:USA:MAR:3:2:3:@126.7/37.35;SPAWN:USA:ARM:2:1:1:@126.7/37.35"),
             ("kor_jets", HARD, "USA", "FROM:9", "SPAWN:USA:CV:3:1:1:gangneung;HURT:PRK:SUP:50"),
             ("kor_yalu", EASY, "CHN", "HELD:KOR:pyongyang", "JOIN:CHN:EAST:AGGRESSIVE;SPAWN:CHN:INF:2:2:5:dandong;FUNDS:CHN:500"),
         ])
@@ -544,7 +594,7 @@ mission("cw_korea_west", "cold_war", "WEST", 312, "korea_1950", 1950, "USA",
         funds={"USA": 2800, "KOR": 900, "PRK": 700}, tech={"USA": "333323", "PRK": "222102"},
         ai={"PRK": "TURTLE", "KOR": "BALANCED"},
         events=[
-            ("kor_inchon", EASY, "USA", "FROM:6", "SPAWN:USA:MAR:3:2:3:@126.7/37.35;SPAWN:USA:ARM:3:1:1:@126.7/37.35;MORALE:PRK:-1:3"),
+            ("kor_inchon", EASY, "USA/macarthur", "FROM:6", "SPAWN:USA:MAR:3:2:3:@126.7/37.35;SPAWN:USA:ARM:3:1:1:@126.7/37.35;MORALE:PRK:-1:3"),
             ("kor_yalu", EASY, "CHN", "FROM:15",
              "JOIN:CHN:EAST:AGGRESSIVE;SPAWN:CHN:INF:2:2:5:dandong;SPAWN:CHN:INF:2:2:2:tonghua;FUNDS:CHN:200"),
             ("kor_chosin", HARD, "CHN", "HELD:USA:hamhung", "SPAWN:CHN:INF:3:2:4:kanggye;HURT:USA:*:10"),

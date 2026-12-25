@@ -551,14 +551,17 @@ class PanelRenderer(private val session: Session) {
     // 劇情
     // ------------------------------------------------------------------
 
-    /** 劇情對話框。框的高度跟著文字走；點畫面任何地方都算看完。 */
+    /**
+     * 劇情對話框。框的高度跟著文字走；點畫面任何地方都算看完。
+     * 選擇題例外：一定要按其中一顆鈕。
+     */
     private fun drawStory(canvas: Canvas, buttons: ButtonLayer) {
         val event = session.pendingStory.firstOrNull() ?: return
         val width = Ui.dp(460f).coerceAtMost(Ui.screenWidth - Ui.dp(24f))
         val textSize = Ui.dp(12.5f)
         val lineHeight = Ui.dp(18f)
         Widgets.wrap(Strings.byName(event.textKey), textSize, width - Ui.dp(40f), lines)
-        val height = Ui.dp(76f) + lines.size * lineHeight + Ui.dp(26f)
+        val height = Ui.dp(76f) + lines.size * lineHeight + Ui.dp(if (event.isChoice) 44f else 26f)
         frameRect.set(
             (Ui.screenWidth - width) / 2f, (Ui.screenHeight - height) / 2f,
             (Ui.screenWidth + width) / 2f, (Ui.screenHeight + height) / 2f
@@ -574,8 +577,12 @@ class PanelRenderer(private val session: Session) {
                 FlagArt.left(canvas, nation.flag, x, y, Ui.dp(12f))
                 x += FlagArt.measure(nation.flag, Ui.dp(12f)) + Ui.dp(5f)
             }
+            // 有名有姓的人說的話，把名字擺在國家前面。
+            val who = Strings.byName(nation.nameKey).let {
+                if (event.person.isEmpty()) it else Strings.byName("person_" + event.person) + " · " + it
+            }
             Widgets.leftFit(
-                canvas, Strings.byName(nation.nameKey), x, y, Ui.dp(11f),
+                canvas, who, x, y, Ui.dp(11f),
                 frameRect.right - Ui.dp(20f) - x, Colors.of(Widgets.INK_DIM)
             )
         }
@@ -588,6 +595,21 @@ class PanelRenderer(private val session: Session) {
         for (line in lines) {
             Widgets.left(canvas, line, left, y, textSize, Colors.of(Widgets.INK))
             y += lineHeight
+        }
+        if (event.isChoice) {
+            val gap = Ui.dp(10f)
+            val half = (width - Ui.dp(40f) - gap) / 2f
+            val top = frameRect.bottom - Ui.dp(42f)
+            inner.set(left, top, left + half, top + Ui.dp(30f))
+            Widgets.button(canvas, inner, Strings.byName(event.noKey), textSize = Ui.dp(12.5f))
+            buttons.add(ID_STORY_NO, inner)
+            inner.set(left + half + gap, top, left + half + gap + half, top + Ui.dp(30f))
+            Widgets.button(
+                canvas, inner, Strings.byName(event.yesKey),
+                Widgets.RED_TOP, Widgets.RED_BOTTOM, textSize = Ui.dp(12.5f)
+            )
+            buttons.add(ID_STORY_YES, inner)
+            return
         }
         Widgets.right(
             canvas, Strings.get(R.string.story_tap), frameRect.right - Ui.dp(20f),
@@ -694,6 +716,8 @@ class PanelRenderer(private val session: Session) {
         const val ID_QUIT = "quit"
         const val ID_RESULT_OK = "result_ok"
         const val ID_STORY_NEXT = "story_next"
+        const val ID_STORY_YES = "story_yes"
+        const val ID_STORY_NO = "story_no"
         const val ID_ASSIGN_COMMANDER = "assign_commander"
     }
 }

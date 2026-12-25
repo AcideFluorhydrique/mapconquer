@@ -265,10 +265,20 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
         Audio.play(if (active.status == SessionStatus.VICTORY) Sfx.VICTORY else Sfx.DEFEAT)
     }
 
-    /** 看完一則劇情。連著好幾則的話留在同一個畫面往下看。 */
-    private fun nextStory() {
+    /**
+     * 看完一則劇情。連著好幾則的話留在同一個畫面往下看。
+     *
+     * [choice] 是選擇題的答案；選擇題不能點旁邊或按返回跳過。
+     */
+    private fun nextStory(choice: Boolean? = null) {
         val active = session ?: return
-        active.pendingStory.removeFirstOrNull()
+        if (active.pendingStory.firstOrNull()?.isChoice == true && choice == null) return
+        active.closeStory(yes = choice == true)
+        // 核彈之類的選擇不能靠「復原」收回來。
+        if (choice == true) {
+            undoRecord = null
+            overlay?.clearSelection()
+        }
         if (active.pendingStory.isEmpty()) panel = Panel.NONE
         overlay?.let { refreshHighlights(active, it) }
     }
@@ -534,6 +544,8 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
             HudRenderer.ID_TOGGLE_SUPPLY -> overlay?.let { it.showSupply = !it.showSupply }
 
             PanelRenderer.ID_STORY_NEXT -> nextStory()
+            PanelRenderer.ID_STORY_YES -> nextStory(choice = true)
+            PanelRenderer.ID_STORY_NO -> nextStory(choice = false)
             PanelRenderer.ID_CLOSE, PanelRenderer.ID_RESUME -> panel = Panel.NONE
             PanelRenderer.ID_BUILD_KIND -> buildUnit(payload)
             PanelRenderer.ID_BUILD_SIZE -> panelRenderer?.productionSize = payload

@@ -4,12 +4,14 @@
 package io.github.acidefluorhydrique.mapconquer.game
 
 import io.github.acidefluorhydrique.mapconquer.TestAssets
+import io.github.acidefluorhydrique.mapconquer.units.Domain
 import io.github.acidefluorhydrique.mapconquer.units.UnitKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 /**
  * 劇情事件：條件對了才發生、只發生一次，而且效果真的落在局面上。
@@ -54,6 +56,10 @@ class StoryTest {
                         assertTrue(where, condition.provinces.isNotEmpty() && condition.provinces.all { it in provinces })
                     }
                     is StoryCondition.Fewer -> assertTrue("$where: ${condition.code}", condition.code in codes)
+                    is StoryCondition.Chosen -> assertTrue(
+                        "$where: ${condition.event} 不是選擇題",
+                        scenario.story.any { it.id == condition.event && it.isChoice }
+                    )
                     is StoryCondition.FromTurn ->
                         assertTrue("$where: 回合上限之後才發生", condition.turn <= scenario.turnLimit)
                     else -> Unit
@@ -75,6 +81,10 @@ class StoryTest {
                 }
                 val before = s.units.count { it.isAlive }
                 Story.fire(s, event)
+                if (event.isChoice) {
+                    assertEquals("$id/${event.id}: 還沒選就有動作", before, s.units.count { it.isAlive })
+                    continue
+                }
                 val where = "$id/${event.id}"
                 val expected = event.effects.filterIsInstance<StoryEffect.Spawn>().sumOf { it.count }
                 assertEquals("$where: 增援沒有全部到", expected, s.units.count { it.isAlive } - before)
@@ -189,6 +199,75 @@ class StoryTest {
             assertTrue("英國還站在這邊", s.diplomacy.isAllied(s.id("USA"), s.id("GBR")))
             assertTrue("也跟英國打起來", s.isHostile(s.id("GBR"), s.id("RUS")))
         }
+    }
+
+    private fun beforeTheBomb(): Session {
+        val s = session("campaign_ww2_downfall", Difficulty.OFFICER)
+        s.turn = 6
+        s.refreshOutcome()
+        while (s.pendingStory.first().id != "dow_bomb") s.closeStory()
+        return s
+    }
+
+    @Test
+    fun `the bomb only falls if the player says so`() {
+        val no = beforeTheBomb()
+        val units = no.units.size
+        val hiroshima = no.province("hiroshima")
+        val defence = no.cityHp[hiroshima]
+        no.closeStory(yes = false)
+        no.turn = 12
+        no.refreshOutcome()
+        assertEquals("沒選就沒有事發生", defence, no.cityHp[hiroshima])
+        assertTrue(no.units.size >= units)
+        assertFalse("沒有第一枚就不會問第二枚", "dow_second" in no.firedStory)
+        assertFalse("dow_hiroshima" in no.firedStory)
+
+        val yes = beforeTheBomb()
+        val centre = yes.map.provinces[hiroshima].capitalTile
+        val near = IntArray(6)
+        val n = yes.map.neighbours(centre, near)
+        val victim = (0 until n).map { near[it] }.first { yes.map.isLand(it) }
+        val own = yes.unitAt(victim, Domain.LAND)
+            ?: yes.spawnUnit(UnitKind.INFANTRY, yes.playerNationId, victim, 1)!!
+        yes.closeStory(yes = true)
+        assertEquals(0, yes.cityHp[hiroshima])
+        assertFalse("爆心旁邊的部隊不分敵我", own.isAlive)
+        assertEquals("緊接著就是後果", "dow_hiroshima", yes.pendingStory.first().id)
+        yes.turn = 8
+        yes.refreshOutcome()
+        assertTrue("dow_second" in yes.firedStory)
+    }
+
+    @Test
+    fun `an open question and its answer survive a save and a load`() {
+        fun reload(s: Session) = (SaveGame.decode(
+            SaveGame.encode(s).lines(), { TestAssets.scenario(it) }, { TestAssets.cachedMap(it) }
+        ) as SaveGame.Restore.Ok).session
+
+        val open = beforeTheBomb()
+        // 模擬器上的測試（tools/devicesmoke.sh）拿這一份存檔去按真的按鈕。
+        File("build/device").apply { mkdirs() }.resolve("choice.save").writeText(SaveGame.encode(open))
+        val asked = reload(open)
+        assertEquals("dow_bomb", asked.pendingStory.first().id)
+        asked.closeStory(yes = true)
+        assertEquals(0, asked.cityHp[asked.province("hiroshima")])
+
+        val answered = reload(asked)
+        assertEquals(asked.chosenStory, answered.chosenStory)
+        answered.turn = 8
+        answered.refreshOutcome()
+        assertTrue("第二枚要接得下去", "dow_second" in answered.firedStory)
+    }
+
+    @Test
+    fun `the soviets land in hokkaido as allies`() {
+        val s = session("campaign_ww2_downfall", Difficulty.RECRUIT)
+        assertFalse(s.isHostile(s.id("RUS"), s.id("JPN")))
+        s.turn = 9
+        s.refreshOutcome()
+        assertTrue(s.isHostile(s.id("RUS"), s.id("JPN")))
+        assertTrue(s.diplomacy.isAllied(s.id("RUS"), s.id("USA")))
     }
 
     /** 盟友攻下的目標也算數，盟友的城又不能打 —— 不算的話那一關就再也贏不了。 */

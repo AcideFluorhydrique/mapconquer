@@ -17,13 +17,15 @@ Simplified Chinese and English, switchable inside the app.
 
 ## What you can play
 
-**Campaign.** 53 missions in four chapters — World War II in Europe, World War
+**Campaign.** 54 missions in four chapters — World War II in Europe, World War
 II in the Pacific, the Cold War, and the Ashen War that follows it. The first
 three chapters have two routes each. They open on real battles and then leave
 history behind: across the Channel, over the Rockies, down to a base in
 Antarctica that should not exist. Story events happen in the middle of a battle —
 allies join, lines collapse, friends turn on you — and the hard difficulties hold
-some the easy ones never show. Each mission has a clear goal: take the named cities, or hold them until a given turn. Winning faster
+some the easy ones never show. Historical figures speak in these scenes; some lines are
+real or close to it, the rest were written for the game. Each mission has a clear
+goal: take the named cities, or hold them until a given turn. Winning faster
 earns more stars, and stars buy commanders you keep for every later game.
 
 **Conquest.** The whole world, starting in the year you choose:

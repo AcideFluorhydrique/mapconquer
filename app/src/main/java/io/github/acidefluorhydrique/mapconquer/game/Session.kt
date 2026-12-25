@@ -107,6 +107,9 @@ class Session(
     /** 已經發生過的劇情事件。 */
     internal val firedStory = LinkedHashSet<String>()
 
+    /** 玩家選了「是」的選擇題。 */
+    internal val chosenStory = LinkedHashSet<String>()
+
     /** 發生了但玩家還沒看的劇情，依先後排。畫面看完一則就拿掉一則。 */
     val pendingStory = ArrayDeque<StoryEvent>()
 
@@ -735,7 +738,19 @@ class Session(
     fun starsNow(): Int = scenario.starsFor(turn - extraTurns)
 
     private fun firedEffects(): List<StoryEffect> =
-        scenario.story.filter { it.id in firedStory }.flatMap { it.effects }
+        scenario.story.filter { it.id in if (it.isChoice) chosenStory else firedStory }.flatMap { it.effects }
+
+    /**
+     * 玩家看完了最前面那一則劇情。[yes] 只對選擇題有意義。
+     *
+     * 仗已經打完的話，選什麼都不再改變局面。
+     */
+    fun closeStory(yes: Boolean = false) {
+        val event = pendingStory.removeFirstOrNull() ?: return
+        if (!event.isChoice || !yes || status != SessionStatus.PLAYING) return
+        Story.choose(this, event)
+        evaluateOutcome()
+    }
 
     /** 這一省在不在 [nationId] 自己或它的盟友手上。 */
     fun isHeldBySideOf(provinceId: Int, nationId: Int): Boolean {

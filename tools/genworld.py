@@ -19,6 +19,7 @@ from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import campaign_story
+import story_text
 import hexraster
 import naturalearth
 import places
@@ -808,6 +809,12 @@ def event_line(built, mission, event, owners):
             fail("這一關沒有 %s" % code)
         return code
 
+    # 說話的人寫成「國家/人物」。
+    speaker_nation, _, person = speaker.partition("/")
+    if person and person not in story_text.PEOPLE:
+        fail("story_text.PEOPLE 裡沒有 %s" % person)
+    choices = {e[0] for e in mission["events"] if "CHOICE" in e[4].split(";")}
+
     def ids(keys):
         out = []
         for key in keys.split(","):
@@ -837,6 +844,8 @@ def event_line(built, mission, event, owners):
         a = text.split(":")
         if a[0] == "HELD":
             return "HELD:%s:%s" % (nation(a[1]), ids(a[2]))
+        if a[0] == "CHOSE" and a[1] not in choices:
+            fail("%s 不是這一關的選擇題" % a[1])
         if a[0] == "FEWER":
             return "FEWER:%s:%s:%s" % (nation(a[1]), kind(a[2]), a[3])
         return text
@@ -847,6 +856,8 @@ def event_line(built, mission, event, owners):
             return ":".join(["SPAWN", nation(a[1]), kind(a[2])] + a[3:6] + [place(a[6])])
         if a[0] == "CEDE":
             return "CEDE:%s:%s" % (nation(a[1]), ids(a[2]))
+        if a[0] == "BLAST":
+            return "BLAST:" + ids(a[1])
         if a[0] == "HURT":
             return "HURT:%s:%s:%s" % (nation(a[1]), a[2] if a[2] == "*" else kind(a[2]), a[3])
         if a[0] == "GOAL" and a[1] in ("CAPTURE_PROVINCES", "HOLD_PROVINCES"):
@@ -856,7 +867,7 @@ def event_line(built, mission, event, owners):
         return text
 
     return "|".join([
-        name, difficulty, nation(speaker),
+        name, difficulty, nation(speaker_nation) + ("/" + person if person else ""),
         "&".join(condition(c) for c in conditions.split("&")),
         ";".join(effect(e) for e in effects.split(";") if e),
     ])

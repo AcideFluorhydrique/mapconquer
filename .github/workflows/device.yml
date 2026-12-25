@@ -40,8 +40,8 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+      - name: Build debug APK and the save files to load
+        run: ./gradlew testDebugUnitTest --tests '*StoryTest' assembleDebug --stacktrace
 
       # 沒有 KVM 的話模擬器慢到不能用；runner 有，只是預設不給一般使用者。
       - name: Enable KVM

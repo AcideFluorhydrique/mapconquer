@@ -120,6 +120,9 @@ object SaveGame {
         if (session.firedStory.isNotEmpty()) {
             sb.append("story ").append(session.firedStory.joinToString(",")).append('\n')
         }
+        if (session.chosenStory.isNotEmpty()) {
+            sb.append("chosen ").append(session.chosenStory.joinToString(",")).append('\n')
+        }
         if (session.pendingStory.isNotEmpty()) {
             sb.append("unread ").append(session.pendingStory.joinToString(",") { it.id }).append('\n')
         }
@@ -237,6 +240,7 @@ object SaveGame {
         var cityHp = ""
         var sorties = ""
         var story = ""
+        var chosen = ""
         var unread = ""
         val nationLines = ArrayList<String>()
         val unitLines = ArrayList<String>()
@@ -263,6 +267,7 @@ object SaveGame {
                 "cityhp" -> cityHp = value
                 "sorties" -> sorties = value
                 "story" -> story = value
+                "chosen" -> chosen = value
                 "unread" -> unread = value
                 "nation" -> nationLines.add(value)
                 "unit" -> unitLines.add(value)
@@ -337,6 +342,7 @@ object SaveGame {
         }
 
         story.split(',').filterTo(session.firedStory) { it.isNotBlank() }
+        chosen.split(',').filterTo(session.chosenStory) { it.isNotBlank() }
         for (id in unread.split(',')) {
             scenario.story.firstOrNull { it.id == id }?.let { session.pendingStory.addLast(it) }
         }

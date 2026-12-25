@@ -19,6 +19,9 @@ sealed class StoryCondition {
     /** [code] 剩下的 [kind] 少於 [count] 支。拿來寫「某艘軍艦沉了」。 */
     class Fewer(val code: String, val kind: UnitKind, val count: Int) : StoryCondition()
 
+    /** 玩家在事件 [event] 裡選了「是」。選「否」的話，掛這個條件的後續永遠不會發生。 */
+    class Chosen(val event: String) : StoryCondition()
+
     /** 所有目標都達成了，正要宣布勝利。這時發生的事可以讓仗繼續打下去。 */
     object Won : StoryCondition()
 }
@@ -49,6 +52,12 @@ sealed class StoryEffect {
     /** [code] 的部隊損失最大 HP 的 [percent]%，最少留 1 點。[kind] 是 null 代表全部兵種。 */
     class Hurt(val code: String, val kind: UnitKind?, val percent: Int) : StoryEffect()
 
+    /**
+     * 核彈落在一座城：城防歸零，爆心與相鄰一格的部隊全滅，再外一格損失六成。
+     * 不分敵我 —— 對話框要先提醒玩家把部隊撤開。
+     */
+    class Blast(val province: Int) : StoryEffect()
+
     /** 多一條勝利條件。 */
     class Goal(val objective: Objective) : StoryEffect()
 
@@ -68,8 +77,14 @@ class StoryEvent(
     val conditions: List<StoryCondition>,
     val effects: List<StoryEffect>,
     /** 對話框上掛誰的國旗。 */
-    val speaker: String
+    val speaker: String,
+    /** 說話的人（字串 `person_<代號>`）。空的就是旁白。 */
+    val person: String = "",
+    /** 要玩家選擇的事件：選「是」才執行 [effects]。 */
+    val isChoice: Boolean = false
 ) {
+    val yesKey: String get() = "story_${id}_yes"
+    val noKey: String get() = "story_${id}_no"
     val titleKey: String get() = "story_${id}_title"
     val textKey: String get() = "story_$id"
 
@@ -118,6 +133,7 @@ internal object Story {
                 it.isAlive && it.nationId == nation.id && it.kind == condition.kind
             } < condition.count
         }
+        is StoryCondition.Chosen -> condition.event in session.chosenStory
         StoryCondition.Won -> true
     }
 
@@ -125,6 +141,16 @@ internal object Story {
     fun fire(session: Session, event: StoryEvent) {
         session.firedStory.add(event.id)
         session.pendingStory.addLast(event)
+        if (!event.isChoice) carryOut(session, event)
+    }
+
+    /** 玩家對選擇題選了「是」。 */
+    fun choose(session: Session, event: StoryEvent) {
+        if (!session.chosenStory.add(event.id)) return
+        carryOut(session, event)
+    }
+
+    private fun carryOut(session: Session, event: StoryEvent) {
         for (effect in event.effects) apply(session, effect)
         // 增援裡可能有補給卡車，盟友也可能換了一批。補給圈不重算的話，畫面上看到的跟
         // 存檔再讀回來的不一樣，AI 也會照著舊的圈走。
@@ -155,8 +181,32 @@ internal object Story {
                     unit.hp = (unit.hp - unit.maxHp * effect.percent / 100).coerceAtLeast(1)
                 }
             }
+            is StoryEffect.Blast -> blast(session, effect.province)
             // 這兩個不改動局面：勝負判定直接從發生過的事件推出來（Session.objectives）。
             is StoryEffect.Goal, is StoryEffect.Extend -> Unit
+        }
+    }
+
+    private fun blast(session: Session, province: Int) {
+        val centre = session.map.provinces[province].capitalTile
+        val distance = hashMapOf(centre to 0)
+        var ring = listOf(centre)
+        val buf = IntArray(6)
+        for (step in 1..BLAST_RADIUS) {
+            val next = ArrayList<Int>()
+            for (tile in ring) {
+                val n = session.map.neighbours(tile, buf)
+                for (i in 0 until n) if (distance.putIfAbsent(buf[i], step) == null) next.add(buf[i])
+            }
+            ring = next
+        }
+        session.cityHp[province] = 0
+        for (unit in session.units.toList()) {
+            // 被載的部隊跟著載具：載具沉了，destroyUnit 會一起處理。
+            if (!unit.isAlive || unit.isLoaded) continue
+            val away = distance[unit.tile] ?: continue
+            if (away < BLAST_RADIUS) session.destroyUnit(unit)
+            else unit.hp = (unit.hp - unit.maxHp * BLAST_EDGE_PERCENT / 100).coerceAtLeast(1)
         }
     }
 
@@ -194,4 +244,6 @@ internal object Story {
     }
 
     private const val SPAWN_RADIUS = 6
+    private const val BLAST_RADIUS = 2
+    private const val BLAST_EDGE_PERCENT = 60
 }

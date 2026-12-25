@@ -4,17 +4,18 @@
 #
 # 在一台已經開機的裝置或模擬器上實際玩一下 debug 版：
 #
-#     ./gradlew assembleDebug && tools/devicesmoke.sh [截圖資料夾]
+#     ./gradlew testDebugUnitTest --tests '*StoryTest' assembleDebug && tools/devicesmoke.sh [截圖資料夾]
 #
 # 注意：它會清掉裝置上這個 app 的資料（包括存檔）。
 #
 # JVM 測試碰不到畫面層（GameView 與所有 renderer）。這支腳本走一遍玩家的路：開第一場
-# 戰役、切到背景、程序被系統殺掉、回來按「繼續」，再看一則劇情，最後用固定種子亂點一輪。
+# 戰役、切到背景、程序被系統殺掉、回來按「繼續」，再看一則劇情、回答一題選擇題，最後用固定種子亂點一輪。
 # 任何一步閃退、存檔沒寫出來、讀檔後存檔不見了，都算失敗。
 set -euo pipefail
 
 app=io.github.acidefluorhydrique.mapconquer
 apk=app/build/outputs/apk/debug/app-debug.apk
+choice=app/build/device/choice.save
 shots=${1:-build/device}
 mkdir -p "$shots"
 
@@ -121,6 +122,36 @@ save | grep -q '^story .*poland_soviet' || fail "第 7 回合蘇聯沒有參戰"
 ! save | grep -q '^unread' || fail "點過的劇情還留在待看清單"
 launch
 
+# 選擇題：載入停在核彈抉擇的存檔（StoryTest 產生的），點旁邊不能跳過，按鈕要有作用。
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+adb shell am force-stop "$app"
+adb push "$choice" /data/local/tmp/choice.save > /dev/null
+adb shell "run-as $app sh -c 'cat > files/session.save' < /data/local/tmp/choice.save"
+launch
+tap 960 356    # 繼續
+sleep 3
+alive 選擇題
+shot 10-choice
+tap 960 150    # 對話框外面
+adb shell input keyevent KEYCODE_BACK
+sleep 1
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+save | grep -q '^unread dow_bomb' || fail "選擇題沒選就被跳過了"
+launch
+tap 960 356
+sleep 3
+tap 1250 750   # 投下
+shot 11-chosen
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+save | grep -q '^chosen dow_bomb' || fail "按了選擇題的按鈕，沒有反應"
+launch
+tap 960 356
+sleep 2
+tap 960 540
+
 # 亂點一輪。種子固定，出事時重跑得出同一串操作。不用 monkey：它會拉下通知列、點到別的
 # app，倒的常常是系統而不是遊戲。這裡只點畫面裡面，避開會觸發系統手勢的邊緣。
 awk -v seed=20261223 -v n=250 'BEGIN {
@@ -133,8 +164,8 @@ awk -v seed=20261223 -v n=250 'BEGIN {
 }' > "$shots/taps.txt"
 adb shell < "$shots/taps.txt"
 sleep 2
-shot 10-random
+shot 12-random
 alive 亂點
 ! adb logcat -d | grep -q "ANR in $app" || fail "亂點時沒有回應"
 
-echo "devicesmoke: 開局、存檔、讀檔、結束回合、劇情與 250 次亂點都沒有問題。"
+echo "devicesmoke: 開局、存檔、讀檔、結束回合、劇情、選擇題與 250 次亂點都沒有問題。"

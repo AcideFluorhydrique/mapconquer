@@ -354,7 +354,7 @@ enemies(P) = 與玩家 P 分屬敵對陣營的國家 ∪ 目前與 P 交戰中�
 - 戰區地圖定義在 `tools/theatres.py`，由 `tools/genworld.py` 的 `build_theatre` 產生。
   九場戰役各有一張，兩條路線共用：`poland_1939`、`france_1940`、`desert_1942`、
   `east_front_1943`、`south_seas_1942`、`philippines_1944`、`suez_1956`、
-  `indochina_1968`、`europe_1985`。後來加的劇情關卡另有 22 張，在 `tools/theatres_story.py`；
+  `indochina_1968`、`europe_1985`。後來加的劇情關卡另有 23 張，在 `tools/theatres_story.py`；
   關卡與劇情是本專案自己編的，不是原版的內容。
 - 地圖本身是本專案自己做的，跟原版的地圖無關：真實比例，海岸線與河流取自公有領域的
   Natural Earth，城市清單與歸屬照史實（開戰當天），地勢與植被是手繪的近似多邊形。

@@ -7,7 +7,11 @@
 關卡與事件本身在 campaign_story.py。
 
 故事裡的史實盡量查得到（華沙電臺、303 中隊、沃伊泰克、色當的那通電話）；軸心勝利的那幾關、
-冷戰最後幾關與灰燼戰爭是虛構的。山本五十六在西海岸說的話是遊戲編的，不是引文。
+冷戰最後幾關與灰燼戰爭是虛構的。
+
+歷史人物的臺詞一部分是真的說過的話（或它的意譯，例如「虎虎虎」、「我一定會回去」、諾曼第之前的
+那句「出發」），一部分是遊戲替他們寫的，例如道丁、馮·波克望著克里姆林宮的那一句、朱可夫在諾門罕，
+以及山本五十六的每一句。
 """
 
 STORY_TEXT = {
@@ -196,6 +200,11 @@ STORY_TEXT = {
         "We sealed that base ourselves ten years ago. Somebody opened it from the inside. Pole and Vostok, with the Soviets beside us this time.",
         "那座基地是我們十年前親手封起來的。有人從裡面把它打開了。南極點與東方站，這一次蘇聯跟我們並肩。",
         "那座基地是我们十年前亲手封起来的。有人从里面把它打开了。南极点与东方站，这一次苏联跟我们并肩。"),
+    "scn_campaign_ww2_downfall": ("1945 · Downfall", "1945 · 登陸日本", "1945 · 登陆日本"),
+    "scn_campaign_ww2_downfall_desc": (
+        "The last island chain. Take Kagoshima first, then Tokyo. Four thousand ships are behind you, a burning country is in front of you, and there is a sealed envelope from New Mexico.",
+        "最後一串島嶼。先拿下鹿兒島，再打進東京。你背後有四千艘船，前面是一個把自己燒光的國家，手上還有一封新墨西哥州來的密函。",
+        "最后一串岛屿。先拿下鹿儿岛，再打进东京。你背后有四千艘船，前面是一个把自己烧光的国家，手上还有一封新墨西哥州来的密函。"),
     "story_poland_bzura_title": ("Counterattack on the Bzura", "布楚拉河反擊", "布祖拉河反击"),
     "story_poland_bzura": (
         "The Polish armies you drove past have turned round and hit your flank. For two days it is their war.",
@@ -218,9 +227,14 @@ STORY_TEXT = {
         "英国与法国对德国宣战了。华沙的人群在大使馆外面唱歌。还没有人问他们什么时候会到。"),
     "story_france_sedan_title": ("The Front Is Broken at Sedan", "色當被突破了", "色当被突破了"),
     "story_france_sedan": (
-        "\"We have been defeated,\" the premier says on the telephone, five days in. The army that was supposed to be impassable has let the armour through, and the whole line knows it.",
-        "「我們被打敗了。」開戰才五天，總理在電話裡這樣說。號稱過不去的地方讓裝甲過去了，而整條戰線都知道了。",
-        "「我们被打败了。」开战才五天，总理在电话里这样说。号称过不去的地方让装甲过去了，而整条战线都知道了。"),
+        "\"We have been defeated. We are beaten; we have lost the battle.\" The premier is on the telephone to London, five days in. The hills that no army could cross have let the armour through, and the whole line knows it.",
+        "「我們被打敗了。我們輸了，這一仗輸了。」開戰才五天，總理在打給倫敦的電話裡這樣說。號稱誰都過不去的山地讓裝甲過去了，而整條戰線都知道了。",
+        "「我们被打败了。我们输了，这一仗输了。」开战才五天，总理在打给伦敦的电话里这样说。号称谁都过不去的山地让装甲过去了，而整条战线都知道了。"),
+    "story_france_guderian_title": ("A Fist, Not Fingers", "用拳頭，不要用手指", "用拳头，不要用手指"),
+    "story_france_guderian": (
+        "\"Hit them with the fist, not with spread fingers! Everything we have goes through one place. The fuel lasts to the Channel, and nobody is to stop and ask me whether he may go on.\"",
+        "「要用拳頭打，不要張開手指去戳！所有的東西都從同一個地方過去。燃料夠開到海峽，誰都不准停下來問我能不能再往前。」",
+        "「要用拳头打，不要张开手指去戳！所有的东西都从同一个地方过去。燃料够开到海峡，谁都不准停下来问我能不能再往前。」"),
     "story_france_weygand_title": ("A New Line", "新的防線", "新的防线"),
     "story_france_weygand": (
         "A new commander, a new line, and an armoured division led by a very tall colonel who has been asking for one for years.",
@@ -246,6 +260,11 @@ STORY_TEXT = {
         "El Alamein has fallen. In Cairo the embassies are burning their files, and half-burnt secrets drift over the street vendors, who use them to wrap peanuts.",
         "阿拉曼陷落了。開羅的使館在燒檔案，燒了一半的機密飄到街上，小販撿來包花生。",
         "阿拉曼陷落了。开罗的使馆在烧文件，烧了一半的机密飘到街上，小贩捡来包花生。"),
+    "story_desert_rommel_title": ("The Fox", "沙漠之狐", "沙漠之狐"),
+    "story_desert_rommel": (
+        "\"In the desert, ground is worth nothing. Fuel is worth something, and so is an hour. Go round them. If you get lost, drive towards the gunfire, and you will find me there.\"",
+        "「在沙漠裡，土地一文不值，值錢的是燃料，還有時間。從旁邊繞過去。要是迷路了，就往有砲聲的地方開，我會在那裡。」",
+        "「在沙漠里，土地一文不值，值钱的是燃料，还有时间。从旁边绕过去。要是迷路了，就往有炮声的地方开，我会在那里。」"),
     "story_desert_fuel_title": ("The Tanker", "油輪", "油轮"),
     "story_desert_fuel": (
         "The tanker went down in sight of Tobruk harbour. There goes next week's fuel.",
@@ -258,9 +277,9 @@ STORY_TEXT = {
         "美军在法属北非上岸了，正在往东来。沙漠多了一条战线。"),
     "story_desert_montgomery_title": ("The New General", "新來的將軍", "新来的将军"),
     "story_desert_montgomery": (
-        "He has two cap badges, no doubts at all, and a promise: there will be no more retreating.",
-        "他帽子上別著兩個帽徽，心裡沒有半點懷疑，還帶來一個保證：不會再撤退了。",
-        "他帽子上别着两个帽徽，心里没有半点怀疑，还带来一个保证：不会再撤退了。"),
+        "\"Here we will stand and fight. There will be no further withdrawal. I have ordered all the plans for one to be burnt. If we cannot stay here alive, then let us stay here dead.\"",
+        "「我們就在這裡站住，就在這裡打。不會再撤退了，撤退的計畫我已經下令全部燒掉。要是不能活著留在這裡，那就死了也留在這裡。」",
+        "「我们就在这里站住，就在这里打。不会再撤退了，撤退的计划我已经下令全部烧掉。要是不能活着留在这里，那就死了也留在这里。」"),
     "story_desert_won_title": ("The Road Bends North", "路往北彎", "路往北弯"),
     "story_desert_won": (
         "The canal is closed to the enemy and the oil lies open beyond it. In Berlin a hand moves across the map, away from the sand, and stops on the Bug river.",
@@ -278,9 +297,9 @@ STORY_TEXT = {
         "在布加勒斯特，年轻的国王下令逮捕了元帅，把他锁进放集邮册的保险库里。罗马尼亚现在站在你这边。"),
     "story_seas_pow_title": ("Force Z", "Z 艦隊", "Z 舰队"),
     "story_seas_pow": (
-        "The unsinkable flagship is at the bottom of the sea, sunk by aircraft alone. In London the Prime Minister says no news in the war has shocked him more.",
-        "號稱不沉的旗艦躺在海底，擊沉它的只有飛機。倫敦的首相說，整場戰爭沒有哪個消息比這個更讓他震驚。",
-        "号称不沉的旗舰躺在海底，击沉它的只有飞机。伦敦的首相说，整场战争没有哪个消息比这个更让他震惊。"),
+        "The unsinkable flagship is at the bottom of the sea, sunk by aircraft alone. The telephone rings by the Prime Minister's bed. \"In all the war,\" he says, \"I never received a more direct shock.\"",
+        "號稱不沉的旗艦躺在海底，擊沉它的只有飛機。首相床邊的電話響了。「整場戰爭裡，」他說，「我從來沒有受過這麼直接的打擊。」",
+        "号称不沉的旗舰躺在海底，击沉它的只有飞机。首相床边的电话响了。「整场战争里，」他说，「我从来没有受过这么直接的打击。」"),
     "story_seas_bicycle_title": ("Bicycles", "腳踏車", "自行车"),
     "story_seas_bicycle": (
         "They do not need trucks. Two divisions are coming down the peninsula on bicycles, and when the tyres burst they ride on the rims.",
@@ -296,11 +315,16 @@ STORY_TEXT = {
         "Contrary to the legend, the big guns of Singapore can fire inland. What they were short of was the right ammunition. Somebody has found some.",
         "跟傳說不一樣，新加坡的大砲其實可以朝內陸打，缺的是合用的砲彈。有人找到了一批。",
         "跟传说不一样，新加坡的大炮其实可以朝内陆打，缺的是合用的炮弹。有人找到了一批。"),
-    "story_phil_returned_title": ("He Has Returned", "他回來了", "他回来了"),
+    "story_seas_won_title": ("Yes or No?", "要，還是不要？", "要，还是不要？"),
+    "story_seas_won": (
+        "\"I want to hear yes or no. Do you surrender, or not?\" He bangs the table. What he does not mention is that his guns have ammunition for three more days, and that the garrison outnumbers him.",
+        "「我只要聽你說，要，還是不要！投降，還是不投降？」他拍著桌子。他沒有說出口的是，他的砲彈只夠再打三天，而守軍的人數比他還多。",
+        "「我只要听你说，要，还是不要！投降，还是不投降？」他拍着桌子。他没有说出口的是，他的炮弹只够再打三天，而守军的人数比他还多。"),
+    "story_phil_returned_title": ("I Have Returned", "我回來了", "我回来了"),
     "story_phil_returned": (
-        "The general waded ashore, and then did it again for the cameras. Two and a half years late, he has kept his word.",
-        "將軍涉水上岸，然後為了攝影機又走了一次。遲了兩年半，他說到做到。",
-        "将军涉水上岸，然后为了摄影机又走了一次。迟了两年半，他说到做到。"),
+        "\"People of the Philippines: I have returned.\" He waded ashore to say it, and then did it again for the cameras. Two and a half years late, he has kept his word.",
+        "「菲律賓的人民們，我回來了！」他涉水上岸說了這句話，然後為了攝影機又走了一次。遲了兩年半，他說到做到。",
+        "「菲律宾的人民们，我回来了！」他涉水上岸说了这句话，然后为了摄影机又走了一次。迟了两年半，他说到做到。"),
     "story_phil_yamato_title": ("The Biggest Ship in the World", "世界上最大的船", "世界上最大的船"),
     "story_phil_yamato": (
         "She has never fired her main guns at another ship. She is coming through the strait tonight.",
@@ -391,6 +415,11 @@ STORY_TEXT = {
         "Two dozen men are holding one apartment block. On the staff maps it is marked as a fortress.",
         "二十幾個人守著一棟公寓。在參謀的地圖上，它被標成一座要塞。",
         "二十几个人守着一栋公寓。在参谋的地图上，它被标成一座要塞。"),
+    "story_stal_chuikov_title": ("No Land Beyond the Volga", "伏爾加河對岸沒有土地", "伏尔加河对岸没有土地"),
+    "story_stal_chuikov": (
+        "\"Tell the men there is no land for us beyond the Volga. And move the trenches closer, as close as you can throw a grenade. Their aircraft will not dare to bomb us there.\"",
+        "「告訴弟兄們，對我們來說，伏爾加河對岸沒有土地了。還有，把戰壕往前挖，挖到手榴彈丟得到的地方。貼得那麼近，他們的飛機就不敢炸。」",
+        "「告诉弟兄们，对我们来说，伏尔加河对岸没有土地了。还有，把战壕往前挖，挖到手榴弹丢得到的地方。贴得那么近，他们的飞机就不敢炸。」"),
     "story_stal_uranus_title": ("Uranus", "天王星", "天王星"),
     "story_stal_uranus": (
         "The attack did not come at the city. It came through the fog on both sides of it, where the Romanians were.",
@@ -416,6 +445,16 @@ STORY_TEXT = {
         "Moscow's factories have closed for the day. The workers have been given a rifle each, or at least one between two.",
         "莫斯科的工廠今天停工。工人每人領到一支步槍，或者至少兩個人一支。",
         "莫斯科的工厂今天停工。工人每人领到一支步枪，或者至少两个人一支。"),
+    "story_mos_kremlin_title": ("The Golden Light", "金光", "金光"),
+    "story_mos_kremlin": (
+        "The field marshal stands at the scissor telescope for a long time. \"I can see it,\" he says. \"The sun is on the domes. I can see the golden light of the Kremlin.\" He does not say how far away it is.",
+        "元帥在剪形鏡前面站了很久。「我看到了，」他說，「太陽照在圓頂上。我已經看到了克里姆林宮的金光！」他沒有說那裡還有多遠。",
+        "元帅在剪形镜前面站了很久。「我看到了，」他说，「太阳照在圆顶上。我已经看到了克里姆林宫的金光！」他没有说那里还有多远。"),
+    "story_mos_zhukov_title": ("Behind Us Is Moscow", "背後就是莫斯科", "背后就是莫斯科"),
+    "story_mos_zhukov": (
+        "\"Can we hold Moscow? Speak honestly, as a Communist.\" The answer on the line comes without a pause: \"We will hold it. But I need two more armies, and two hundred tanks.\"",
+        "「我們守得住莫斯科嗎？你老實說。」電話另一頭毫不遲疑地回答：「一定守得住。但是我至少還要兩個集團軍，還有兩百輛戰車。」",
+        "「我们守得住莫斯科吗？你老实说。」电话另一头毫不迟疑地回答：「一定守得住。但是我至少还要两个集团军，还有两百辆坦克。」"),
     "story_mos_siberia_title": ("The Siberians", "西伯利亞師", "西伯利亚师"),
     "story_mos_siberia": (
         "A spy in Tokyo has reported that Japan will go south. The divisions from the Far East are getting off the trains, in white coats.",
@@ -441,6 +480,11 @@ STORY_TEXT = {
         "Every airfield from Brittany to Holland has launched at once. The radar masts on the far shore are still standing, but the huts below them are not.",
         "從布列塔尼到荷蘭，所有機場同時起飛。對岸的雷達天線還站著，底下的機房已經沒了。",
         "从布列塔尼到荷兰，所有机场同时起飞。对岸的雷达天线还站着，底下的机房已经没了。"),
+    "story_sea_churchill_title": ("On the Beaches", "在海灘上", "在海滩上"),
+    "story_sea_churchill": (
+        "\"We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields and in the streets. We shall never surrender.\" Then he puts his hand over the microphone: \"And we will hit them with beer bottles, because that is all we have got.\"",
+        "「我們將在海灘上作戰，在登陸場上作戰，在田野和街頭作戰。我們絕不投降。」然後他用手摀住麥克風：「而且要拿啤酒瓶砸他們，因為我們只剩那個了。」",
+        "「我们将在海滩上作战，在登陆场上作战，在田野和街头作战。我们绝不投降。」然后他用手摀住麦克风：「而且要拿啤酒瓶砸他们，因为我们只剩那个了。」"),
     "story_sea_fleet_title": ("The Home Fleet", "本土艦隊", "本土舰队"),
     "story_sea_fleet": (
         "They had been saving the big ships in Scotland for exactly this. They are saving nothing now.",
@@ -478,9 +522,9 @@ STORY_TEXT = {
         "比利时人放下了武器。你跟敌人之间，有三十公里什么都没有。"),
     "story_dun_won_title": ("A Tall General in London", "倫敦的高個子將軍", "伦敦的高个子将军"),
     "story_dun_won": (
-        "Three hundred and thirty-eight thousand men are home. One French general landed with two suitcases and went looking for a microphone. The flame, he says, must not go out.",
-        "三十三萬八千人回家了。一位法國將軍提著兩只皮箱落地，然後去找麥克風。他說，火焰不可以熄滅。",
-        "三十三万八千人回家了。一位法国将军提着两只皮箱落地，然后去找麦克风。他说，火焰不可以熄灭。"),
+        "Three hundred and thirty-eight thousand men are home. One French general landed with two suitcases and asked for a microphone. \"Whatever happens, the flame of French resistance must not and shall not go out.\"",
+        "三十三萬八千人回家了。一位法國將軍提著兩只皮箱落地，開口就要一支麥克風。「無論發生什麼事，法國抵抗的火焰不可以熄滅，也絕不會熄滅。」",
+        "三十三万八千人回家了。一位法国将军提着两只皮箱落地，开口就要一支麦克风。「无论发生什么事，法国抵抗的火焰不可以熄灭，也绝不会熄灭。」"),
     "story_lon_blitz_title": ("The Blitz", "倫敦大轟炸", "伦敦大轰炸"),
     "story_lon_blitz": (
         "They came at tea time and stayed until morning. The shop on the corner has lost its front wall and put up a sign: More open than usual.",
@@ -506,6 +550,16 @@ STORY_TEXT = {
         "The Poles were told to finish training before they were allowed to fight. They have become the best-scoring squadron of the battle. They have not forgotten Warsaw.",
         "上級要波蘭人先受完訓才准作戰。他們成了整場戰役戰果最高的中隊。他們沒有忘記華沙。",
         "上级要波兰人先受完训才准作战。他们成了整场战役战果最高的中队。他们没有忘记华沙。"),
+    "story_lon_dowding_title": ("The Air Is Ours", "天空還是我們的", "天空还是我们的"),
+    "story_lon_dowding": (
+        "\"We have held off the enemy's air attack. They came to break Fighter Command, and this morning Fighter Command took off again. Without the sky, they cannot cross the sea.\" He says it as if reading out a train timetable.",
+        "「我們抵擋住了敵人的空襲。他們想打垮戰鬥機司令部，而今天早上，戰鬥機司令部照樣起飛。沒有天空，他們就過不了海。」他的語氣像在念火車時刻表。",
+        "「我们抵挡住了敌人的空袭。他们想打垮战斗机司令部，而今天早上，战斗机司令部照样起飞。没有天空，他们就过不了海。」他的语气像在念火车时刻表。"),
+    "story_lon_won_title": ("The Few", "少數人", "少数人"),
+    "story_lon_won": (
+        "\"Never in the field of human conflict was so much owed by so many to so few.\" In the dispersal huts the few are asleep in their chairs with their boots on.",
+        "「在人類戰爭的歷史上，從來沒有這麼多人，欠這麼少的人這麼多。」而那少數人正穿著靴子，在待命室的椅子上睡著了。",
+        "「在人类战争的历史上，从来没有这么多人，欠这么少的人这么多。」而那少数人正穿着靴子，在待命室的椅子上睡着了。"),
     "story_ita_mussolini_title": ("The Meeting That Ran Late", "開到半夜的會", "开到半夜的会"),
     "story_ita_mussolini": (
         "The Grand Council voted at two in the morning. By evening the Duce was in an ambulance, under arrest, and Italy was looking for the other side's telephone number.",
@@ -518,9 +572,9 @@ STORY_TEXT = {
         "往罗马只有一条路，路的上面有一座山，山的上面有一个伞兵师。"),
     "story_ita_anzio_title": ("The Wildcat", "野貓", "野猫"),
     "story_ita_anzio": (
-        "A second landing, behind the line. Do not sit on the beach: the Prime Minister wanted a wildcat, not a stranded whale.",
-        "在防線後面的第二次登陸。別坐在海灘上 —— 首相要的是一隻野貓，不是一條擱淺的鯨魚。",
-        "在防线后面的第二次登陆。别坐在海滩上 —— 首相要的是一只野猫，不是一条搁浅的鲸鱼。"),
+        "A second landing, behind the line. \"I want a wildcat hurled onto that shore, tearing the bowels out of them,\" says the Prime Minister. \"Not a stranded whale.\" Do not sit on the beach.",
+        "在防線後面的第二次登陸。「我要的是一隻撲上岸去撕開他們肚子的野貓，」首相說，「不是一條擱淺的鯨魚。」所以，別坐在海灘上。",
+        "在防线后面的第二次登陆。「我要的是一只扑上岸去撕开他们肚子的野猫，」首相说，「不是一条搁浅的鲸鱼。」所以，别坐在海滩上。"),
     "story_ita_bear_title": ("Private Wojtek", "二等兵沃伊泰克", "二等兵沃伊泰克"),
     "story_ita_bear": (
         "The Polish company that took the hill has a bear on its payroll. He carries artillery shells and is paid in beer. This is true.",
@@ -528,14 +582,19 @@ STORY_TEXT = {
         "攻下山头的波兰部队，名册上有一头熊。牠负责搬炮弹，薪饷是啤酒。这是真的。"),
     "story_nor_dday_title": ("The Sixth of June", "六月六日", "六月六日"),
     "story_nor_dday": (
-        "Five beaches, seven thousand ships, and one weather forecast.",
-        "五片海灘，七千艘船，一份天氣預報。",
-        "五片海滩，七千艘船，一份天气预报。"),
+        "Five beaches, seven thousand ships, and one weather forecast. The room waits. \"OK,\" says the Supreme Commander, \"let's go.\" In his wallet there is a second note, for the other case: \"Any blame is mine alone.\"",
+        "五片海灘，七千艘船，一份天氣預報。整個房間都在等。「好，」最高統帥說，「出發。」他的皮夾裡還有另一張字條，是為失敗準備的：「所有的責任，都由我一個人承擔。」",
+        "五片海滩，七千艘船，一份天气预报。整个房间都在等。「好，」最高统帅说，「出发。」他的皮夹里还有另一张字条，是为失败准备的：「所有的责任，都由我一个人承担。」"),
     "story_nor_sleep_title": ("Do Not Wake Him", "別叫醒他", "别叫醒他"),
     "story_nor_sleep": (
         "The armoured reserve can move only on one man's order, and he is asleep. No one at headquarters wants to be the one to knock.",
         "裝甲預備隊只聽一個人的命令，而他在睡覺。司令部裡沒有人想去敲門。",
         "装甲预备队只听一个人的命令，而他在睡觉。司令部里没有人想去敲门。"),
+    "story_nor_rommel_title": ("The Longest Day", "最長的一日", "最长的一日"),
+    "story_nor_rommel": (
+        "\"The first twenty-four hours will decide it. For them and for us, it will be the longest day.\" He said it on this beach in April. This morning he is at home in Germany, with a pair of shoes for his wife's birthday.",
+        "「頭二十四小時就會決定一切。對他們、對我們，那都會是最長的一日。」四月的時候，他就站在這片海灘上這樣說。今天早上他人在德國的家裡，帶著要送給太太的生日禮物，一雙鞋。",
+        "「头二十四小时就会决定一切。对他们、对我们，那都会是最长的一日。」四月的时候，他就站在这片海滩上这样说。今天早上他人在德国的家里，带着要送给太太的生日礼物，一双鞋。"),
     "story_nor_crossword_title": ("Seventeen Across", "橫排第十七題", "横排第十七题"),
     "story_nor_crossword": (
         "A schoolmaster's crossword has given away five of the operation's code words. Security questioned him for a day. He really had just heard the boys using them.",
@@ -556,16 +615,26 @@ STORY_TEXT = {
         "The police have taken their own headquarters, the barricades are up, and a French armoured division is not waiting for permission.",
         "警察佔領了自己的總部，街壘築了起來，而一個法國裝甲師不打算等誰批准。",
         "警察占领了自己的总部，街垒筑了起来，而一个法国装甲师不打算等谁批准。"),
+    "story_nor_won_title": ("Paris Liberated", "巴黎解放", "巴黎解放"),
+    "story_nor_won": (
+        "\"Paris outraged! Paris broken! Paris martyred! But Paris liberated!\" There are still snipers on the roofs. He is the only man on the avenue who does not duck.",
+        "「巴黎受盡凌辱！巴黎遍體鱗傷！巴黎飽受折磨！但是，巴黎解放了！」屋頂上還有狙擊手。整條大道上，只有他一個人沒有低頭。",
+        "「巴黎受尽凌辱！巴黎遍体鳞伤！巴黎饱受折磨！但是，巴黎解放了！」屋顶上还有狙击手。整条大道上，只有他一个人没有低头。"),
     "story_rhi_ardennes_title": ("The Quiet Sector", "平靜的地段", "平静的地段"),
     "story_rhi_ardennes": (
         "They sent the tired divisions to the Ardennes to rest, because nothing ever happens there. That was the idea in 1940 as well.",
         "疲憊的師被送到阿登休息，因為那裡從來不會有事。1940 年的時候也是這麼想的。",
         "疲惫的师被送到阿登休息，因为那里从来不会有事。1940 年的时候也是这么想的。"),
+    "story_rhi_patton_title": ("Forty-Eight Hours", "四十八小時", "四十八小时"),
+    "story_rhi_patton": (
+        "\"I can attack with three divisions in forty-eight hours.\" The other generals laugh. He has already given the orders; he only needs to telephone one code word. \"This time the Kraut has stuck his head in the meat grinder, and I have hold of the handle.\"",
+        "「我四十八小時內就能用三個師發動進攻。」其他將軍笑了。他其實早就把命令下好了，只差打電話說出一個暗號。「這一次，他們把頭伸進了絞肉機，而握著把手的是我。」",
+        "「我四十八小时内就能用三个师发动进攻。」其他将军笑了。他其实早就把命令下好了，只差打电话说出一个暗号。「这一次，他们把头伸进了绞肉机，而握着把手的是我。」"),
     "story_rhi_nuts_title": ("One Word", "一個字", "一个字"),
     "story_rhi_nuts": (
-        "Bastogne was surrounded and was asked to surrender. The general's written reply was one word long, and it was \"Nuts!\"",
-        "巴斯通被包圍，對方要求投降。將軍的書面答覆只有一個字：「呸！」",
-        "巴斯托涅被包围，对方要求投降。将军的书面答复只有一个字：「呸！」"),
+        "Bastogne is surrounded, and two officers have come under a white flag to ask for its surrender. The general's typed reply is one word long: \"NUTS!\" The Germans ask whether that is a yes or a no.",
+        "巴斯通被包圍了，兩個軍官舉著白旗來勸降。將軍用打字機打的答覆只有一個字：「呸！」德國人問，這算是答應還是不答應。",
+        "巴斯托涅被包围了，两个军官举著白旗来劝降。将军用打字机打的答复只有一个字：「呸！」德国人问，这算是答应还是不答应。"),
     "story_rhi_remagen_title": ("The Bridge", "那座橋", "那座桥"),
     "story_rhi_remagen": (
         "They pressed the plunger. The bridge rose into the air, and settled back down onto its piers. Go.",
@@ -581,6 +650,11 @@ STORY_TEXT = {
         "The flak towers have walls three metres thick, and there are three rings of them. Prisoners say the inner one runs on its own power station.",
         "高射砲塔的牆有三公尺厚，而且一共圍了三圈。俘虜說，最裡面那一圈有自己的發電廠。",
         "高射炮塔的墙有三公尺厚，而且一共围了三圈。俘虏说，最里面那一圈有自己的发电厂。"),
+    "story_ber_konev_title": ("Who Will Take Berlin?", "誰來拿下柏林？", "谁来拿下柏林？"),
+    "story_ber_konev": (
+        "\"Well, who is going to take Berlin, we or the Allies?\" \"We will take Berlin,\" says Konev, before Zhukov can open his mouth. On the map, the line between their two fronts stops short of the city. Whoever gets there first may have it.",
+        "「那麼，誰來拿下柏林？是我們，還是盟軍？」「柏林會由我們拿下。」科涅夫搶在朱可夫開口之前回答。地圖上，兩個方面軍的分界線在城外就斷了。誰先到，就是誰的。",
+        "「那么，谁来拿下柏林？是我们，还是盟军？」「柏林会由我们拿下。」科涅夫抢在朱可夫开口之前回答。地图上，两个方面军的分界线在城外就断了。谁先到，就是谁的。"),
     "story_ber_seelow_title": ("The Heights", "高地", "高地"),
     "story_ber_seelow": (
         "A hundred and forty searchlights were meant to blind them, and lit up our own men instead. We took the heights anyway.",
@@ -611,11 +685,21 @@ STORY_TEXT = {
         "A band was playing the anthem on the deck of a battleship when the first aircraft came over. They finished the last bar before they ran.",
         "第一批飛機飛過來的時候，戰艦甲板上的樂隊正在奏國歌。他們奏完最後一個小節才跑。",
         "第一批飞机飞过来的时候，战舰甲板上的乐队正在奏国歌。他们奏完最后一个小节才跑。"),
+    "story_pearl_tora_title": ("Tora! Tora! Tora!", "虎！虎！虎！", "虎！虎！虎！"),
+    "story_pearl_tora": (
+        "The flight leader looks down through a gap in the clouds. Not one fighter in the air, and the whole battle line at its moorings. He turns to the radio operator. \"Tora! Tora! Tora!\" Surprise is complete.",
+        "飛行隊長從雲縫裡往下看。天上沒有一架戰鬥機，整排戰艦都還繫在泊位上。他轉頭對通信員說：「虎！虎！虎！」奇襲成功。",
+        "飞行队长从云缝里往下看。天上没有一架战斗机，整排战舰都还系在泊位上。他转头对通信员说：「虎！虎！虎！」奇袭成功。"),
     "story_pearl_arizona_title": ("The Arizona", "亞利桑那號", "亚利桑那号"),
     "story_pearl_arizona": (
         "One bomb went through to the forward magazine. The Arizona is gone, in nine seconds, with more than eleven hundred men.",
         "一枚炸彈穿進了前彈藥庫。九秒鐘，亞利桑那號沒了，帶走了一千一百多人。",
         "一枚炸弹穿进了前弹药库。九秒钟，亚利桑那号没了，带走了一千一百多人。"),
+    "story_pearl_infamy_title": ("A Date Which Will Live in Infamy", "國恥日", "国耻日"),
+    "story_pearl_infamy": (
+        "\"Yesterday, December 7th, 1941, a date which will live in infamy...\" The speech lasts six minutes. By the evening there are queues round the block at every recruiting office in the country.",
+        "「昨天，1941 年 12 月 7 日，一個將永遠背負恥辱的日子……」演說只有六分鐘。到了晚上，全國每一間募兵處的門口，隊伍都繞過了街角。",
+        "「昨天，1941 年 12 月 7 日，一个将永远背负耻辱的日子……」演说只有六分钟。到了晚上，全国每一间募兵处的门口，队伍都绕过了街角。"),
     "story_pearl_carriers_title": ("The Empty Berths", "空的泊位", "空的泊位"),
     "story_pearl_carriers": (
         "The carriers were not in harbour. Now we know where they are.",
@@ -628,9 +712,9 @@ STORY_TEXT = {
         "在我们的历史里，那位提督掉头回家了。这一位读过后人的批评。"),
     "story_pearl_won_title": ("The Sleeping Giant", "沉睡的巨人", "沉睡的巨人"),
     "story_pearl_won": (
-        "Films give Yamamoto a line about waking a sleeping giant. There is no proof he ever said it. Tonight, in a captured harbour, somebody ought to.",
-        "電影讓山本五十六說過一句話，說他們驚醒了一個沉睡的巨人。沒有證據顯示他真的說過。今晚，在這座佔領下來的港口，應該有人說一說。",
-        "电影让山本五十六说过一句话，说他们惊醒了一个沉睡的巨人。没有证据显示他真的说过。今晚，在这座占领下来的港口，应该有人说一说。"),
+        "The staff are drinking to the victory. Yamamoto is not. \"I fear that all we have done is to wake a sleeping giant,\" he says. In our history only the films have him say it. Here he has a captured harbour to say it in.",
+        "參謀們舉杯慶祝，山本五十六沒有。「我擔心，我們只是驚醒了一個沉睡的巨人。」在我們的歷史裡，這句話是電影替他寫的。在這裡，他站在一座打下來的港口裡，親口說了出來。",
+        "参谋们举杯庆祝，山本五十六没有。「我担心，我们只是惊醒了一个沉睡的巨人。」在我们的历史里，这句话是电影替他写的。在这里，他站在一座打下来的港口里，亲口说了出来。"),
     "story_phi_clark_title": ("Clark Field", "克拉克機場", "克拉克机场"),
     "story_phi_clark": (
         "They had nine hours' warning. The bombers were lined up on the runway being refuelled.",
@@ -648,9 +732,9 @@ STORY_TEXT = {
         "科雷希多岛的臼炮是 1890 年铸的，照样打得到巴丹。"),
     "story_phi_return_title": ("I Shall Return", "我會回來", "我会回来"),
     "story_phi_return": (
-        "The general left at night, by torpedo boat. From Australia he has sent three words. Remember them.",
-        "將軍在夜裡搭魚雷艇離開了。他從澳洲送來一句話，四個字。請記住它。",
-        "将军在夜里搭鱼雷艇离开了。他从澳洲送来一句话，四个字。请记住它。"),
+        "The general left at night, by torpedo boat, and reached Australia with one suitcase. \"I came through,\" he tells the reporters on the platform, \"and I shall return.\" Washington asks him to change it to \"we\". He declines.",
+        "將軍在夜裡搭魚雷艇離開，到澳洲時只剩一只皮箱。「我突圍出來了，」他在月臺上對記者說，「而我一定會回去。」華盛頓請他把「我」改成「我們」。他拒絕了。",
+        "将军在夜里搭鱼雷艇离开，到澳洲时只剩一只皮箱。「我突围出来了，」他在月台上对记者说，「而我一定会回去。」华盛顿请他把「我」改成「我们」。他拒绝了。"),
     "story_cor_codes_title": ("They Read the Mail", "他們在讀信", "他们在读信"),
     "story_cor_codes": (
         "In a cellar in Hawaii, a man in a dressing gown has read the enemy's orders before the enemy's captains did.",
@@ -681,6 +765,81 @@ STORY_TEXT = {
         "From the deck you can see the lights of the Australian coast. The staff want to go on. The army would rather settle an old account in the north.",
         "站在甲板上，看得見澳洲海岸的燈火。參謀想繼續往前。陸軍倒是想先去北邊算一筆舊帳。",
         "站在甲板上，看得见澳洲海岸的灯火。参谋想继续往前。陆军倒是想先去北边算一笔旧帐。"),
+    "story_dow_landing_title": ("Downfall", "沒落行動", "没落行动"),
+    "story_dow_landing": (
+        "\"Kyushu in the autumn, and Tokyo in the spring.\" The general draws two arrows on the chart. Someone in the medical corps has ordered half a million Purple Hearts. They will still be handing out that batch in the next century.",
+        "「秋天打九州，春天打東京。」將軍在海圖上畫了兩個箭頭。軍醫部門訂了五十萬枚紫心勳章。那一批到了下個世紀都還沒發完。",
+        "「秋天打九州，春天打东京。」将军在海图上画了两个箭头。军医部门订了五十万枚紫心勋章。那一批到了下个世纪都还没发完。"),
+    "story_dow_scorched_title": ("Scorched Earth", "焦土", "焦土"),
+    "story_dow_scorched": (
+        "\"Even if we must eat grass, swallow dirt and sleep in the fields, we will fight to the end.\" The war minister signs the order: whatever cannot be held is to be burnt. Bridges, granaries, everything. Schoolgirls are being drilled with bamboo spears.",
+        "「就算啃草、吞土、睡在荒野裡，也要戰鬥到底！」陸軍大臣簽下了命令：守不住的就燒掉，一座橋、一粒米都不留給敵人。女學生正在操場上練習竹槍。",
+        "「就算啃草、吞土、睡在荒野里，也要战斗到底！」陆军大臣签下了命令：守不住的就烧掉，一座桥、一粒米都不留给敌人。女学生正在操场上练习竹枪。"),
+    "story_dow_burnt_title": ("Nothing Left Standing", "什麼都沒留下", "什么都没留下"),
+    "story_dow_burnt": (
+        "The city is yours, and there is nothing in it. The wells have been filled in and the rice has been burnt. Every sack of flour has to come across the Pacific, and now there are civilians to feed as well.",
+        "城是你的了，裡面什麼都沒有。井填了，米燒了。每一袋麵粉都得從太平洋對岸運來，而現在還多了平民要養。",
+        "城是你的了，里面什么都没有。井填了，米烧了。每一袋面粉都得从太平洋对岸运来，而现在还多了平民要养。"),
+    "story_dow_ketsugo_title": ("Ketsu-Go", "決號作戰", "决号作战"),
+    "story_dow_ketsugo": (
+        "They worked out which beaches you would use. There are only so many beaches. Ten thousand aircraft have been hidden in barns and tunnels, with fuel for one way.",
+        "他們推算出了你會用哪幾片海灘。能用的海灘本來就只有那幾片。一萬架飛機藏在穀倉和隧道裡，燃料只加單程。",
+        "他们推算出了你会用哪几片海滩。能用的海滩本来就只有那几片。一万架飞机藏在谷仓和隧道里，燃料只加单程。"),
+    "story_dow_ike_title": ("A Dissent", "反對的人", "反对的人"),
+    "story_dow_ike": (
+        "A letter from Europe. \"I have told the Secretary of my grave misgivings. Japan is already defeated, and is looking for some way to surrender. It is not necessary to hit them with that awful thing.\"",
+        "歐洲來了一封信。「我已經向部長表達了我深深的疑慮。日本其實已經戰敗，正在找一個可以投降的辦法。沒有必要用那個可怕的東西去打他們。」",
+        "欧洲来了一封信。「我已经向部长表达了我深深的疑虑。日本其实已经战败，正在找一个可以投降的办法。没有必要用那个可怕的东西去打他们。」"),
+    "story_dow_bomb_title": ("The Decision", "決定", "决定"),
+    "story_dow_bomb": (
+        "A cable from New Mexico: the test worked. One aircraft, one bomb, one city. The target on the first line is Hiroshima, headquarters of the Second Army, and home to three hundred thousand people. Anything within two hexes will be hit, your own troops included. It is your decision.",
+        "新墨西哥州來了電報：試爆成功。一架飛機，一枚炸彈，一座城市。目標的第一行寫著廣島：第二總軍司令部所在地，也住著三十萬人。兩格之內的部隊都會被波及，包括你自己的。由你決定。",
+        "新墨西哥州来了电报：试爆成功。一架飞机，一枚炸弹，一座城市。目标的第一行写着广岛：第二总军司令部所在地，也住着三十万人。两格之内的部队都会被波及，包括你自己的。由你决定。"),
+    "story_dow_hiroshima_title": ("8:15", "八點十五分", "八点十五分"),
+    "story_dow_hiroshima": (
+        "Every watch found in the city has stopped at the same minute. A man's shadow is still on the steps of the bank. In the aircraft, the co-pilot writes in his log: \"My God, what have we done?\"",
+        "在那座城裡找到的每一只錶，都停在同一分鐘。銀行門口的石階上，還留著一個人的影子。飛機上，副駕駛在日誌裡寫道：「天啊，我們做了什麼？」",
+        "在那座城里找到的每一只表，都停在同一分钟。银行门口的石阶上，还留着一个人的影子。飞机上，副驾驶在日志里写道：「天啊，我们做了什么？」"),
+    "story_dow_second_title": ("The Second Bomb", "第二枚", "第二枚"),
+    "story_dow_second": (
+        "Tokyo has not answered. The second bomb is meant for Kokura, but there is cloud and smoke over Kokura today. The alternative is Nagasaki. Once more, everything within two hexes. Once more, it is your decision.",
+        "東京沒有回覆。第二枚本來是給小倉的，但是今天小倉上空有雲，還有煙。備用目標是長崎。一樣，兩格之內都會被波及。一樣，由你決定。",
+        "东京没有回复。第二枚本来是给小仓的，但是今天小仓上空有云，还有烟。备用目标是长崎。一样，两格之内都会被波及。一样，由你决定。"),
+    "story_dow_nagasaki_title": ("A Gap in the Clouds", "雲縫", "云缝"),
+    "story_dow_nagasaki": (
+        "The cloud opened for twenty seconds. The bomb fell over the valley of Urakami, above the largest cathedral in the Far East. Some of the people there had come from Hiroshima, by train, two days before.",
+        "雲只開了二十秒。炸彈落在浦上的山谷，底下是遠東最大的教堂。那裡有些人，是兩天前才從廣島搭火車過來的。",
+        "云只开了二十秒。炸弹落在浦上的山谷，底下是远东最大的教堂。那里有些人，是两天前才从广岛搭火车过来的。"),
+    "story_dow_soviets_title": ("August Storm", "八月風暴", "八月风暴"),
+    "story_dow_soviets": (
+        "Three months after Berlin, to the day, as promised. The Soviet Union has declared war on Japan. Their landing craft are off Hokkaido, and nobody in Washington remembers offering them that.",
+        "柏林之後整整三個月，說到做到。蘇聯對日本宣戰了。他們的登陸艇已經到了北海道外海，而華盛頓沒有人記得答應過這件事。",
+        "柏林之后整整三个月，说到做到。苏联对日本宣战了。他们的登陆艇已经到了北海道外海，而华盛顿没有人记得答应过这件事。"),
+    "story_dow_broadcast_title": ("The Voice on the Radio", "收音機裡的聲音", "收音机里的声音"),
+    "story_dow_broadcast": (
+        "At noon the whole country stands in front of its radios. Nobody has ever heard this voice before. \"We have resolved to endure the unendurable and suffer what is insufferable.\" Some officers tried to steal the recording last night. Some units are still fighting.",
+        "正午，全國的人站在收音機前面。這個聲音，從來沒有人聽過。「忍其所難忍，耐其所難耐。」昨天晚上，有幾個軍官想把錄音盤搶走。有些部隊還在打。",
+        "正午，全国的人站在收音机前面。这个声音，从来没有人听过。「忍其所难忍，耐其所难耐。」昨天晚上，有几个军官想把录音盘抢走。有些部队还在打。"),
+    "story_dow_cabinet_title": ("Three to Three", "三比三", "三比三"),
+    "story_dow_cabinet": (
+        "Kyushu has gone and Osaka with it. In the shelter under the palace the council votes on peace: three for, three against. For the first time, someone turns to the Emperor and asks him what he thinks.",
+        "九州丟了，大阪也丟了。皇居底下的防空洞裡，會議表決要不要談和：三票贊成，三票反對。第一次，有人轉過頭去，問天皇的意見。",
+        "九州丢了，大阪也丢了。皇居底下的防空洞里，会议表决要不要谈和：三票赞成，三票反对。第一次，有人转过头去，问天皇的意见。"),
+    "story_dow_coronet_title": ("Coronet", "冠冕行動", "冠冕行动"),
+    "story_dow_coronet": (
+        "The second landing, on the long beach east of Tokyo: more divisions than Normandy, brought all the way from Europe. Some of them had already bought tickets home.",
+        "第二次登陸，在東京東邊那片長長的海灘上。部隊比諾曼第還多，從歐洲一路載過來。其中有些人，本來已經買好了回家的票。",
+        "第二次登陆，在东京东边那片长长的海滩上。部队比诺曼底还多，从欧洲一路载过来。其中有些人，本来已经买好了回家的票。"),
+    "story_dow_matsushiro_title": ("Under the Mountains", "山底下", "山底下"),
+    "story_dow_matsushiro": (
+        "Tokyo is empty. The throne, the general staff and the radio station have gone to Matsushiro, where ten kilometres of tunnels were dug under three mountains. You did not know about it. Take Nagano.",
+        "東京是空的。御座、大本營和電臺都搬到了松代，那裡的三座山底下，早就挖好了十公里長的地道。你事前完全不知道。拿下長野。",
+        "东京是空的。御座、大本营和电台都搬到了松代，那里的三座山底下，早就挖好了十公里长的地道。你事前完全不知道。拿下长野。"),
+    "story_dow_won_title": ("On the Deck", "甲板上", "甲板上"),
+    "story_dow_won": (
+        "It takes eighteen minutes to sign. \"It is my earnest hope,\" the general says, \"that a better world shall emerge out of the blood and carnage of the past.\" He hands away the pens. \"These proceedings are closed.\" Then the sun comes out.",
+        "簽字只花了十八分鐘。「我衷心希望，」將軍說，「從過去的鮮血與屠殺之中，會誕生一個更好的世界。」他把用過的筆一枝一枝送了出去。「儀式到此結束。」這時候，太陽出來了。",
+        "签字只花了十八分钟。「我衷心希望，」将军说，「从过去的鲜血与屠杀之中，会诞生一个更好的世界。」他把用过的笔一枝一枝送了出去。「仪式到此结束。」这时候，太阳出来了。"),
     "story_nom_river_title": ("The River Again", "又是這條河", "又是这条河"),
     "story_nom_river": (
         "The same river, the same sandhills, and in the grass the wrecks from three summers ago. This time you are on the right side of it.",
@@ -693,9 +852,9 @@ STORY_TEXT = {
         "最近的铁路在六百公里外。照理说这里养不起一支大军。养不起的是我们。"),
     "story_nom_zhukov_title": ("The Same General", "同一位將軍", "同一位将军"),
     "story_nom_zhukov": (
-        "The man who won here in 1939 has been sent back to do it again.",
-        "1939 年在這裡打贏的那個人，被派回來再打一次。",
-        "1939 年在这里打赢的那个人，被派回来再打一次。"),
+        "The man who won here in 1939 has been sent back to do it again. \"I know this river,\" he says, taking off his coat. \"I know where they will be standing. They have not changed the plan. Neither have I.\"",
+        "1939 年在這裡打贏的那個人，被派回來再打一次。「這條河我認得，」朱可夫脫下大衣說，「他們會站在哪裡我也知道。他們的計畫沒有變，我的也沒有。」",
+        "1939 年在这里打赢的那个人，被派回来再打一次。「这条河我认得，」朱可夫脱下大衣说，「他们会站在哪里我也知道。他们的计划没有变，我的也没有。」"),
     "story_nom_won_title": ("The Other Ending", "另一個結局", "另一个结局"),
     "story_nom_won": (
         "In our history this steppe convinced Japan to go south, and that decided the war. Here the northern road is open, and nobody is looking at Siberia any more. The fleet has the next word.",
@@ -783,9 +942,9 @@ STORY_TEXT = {
         "苏联代表正在杯葛安理会，所以没有人在场说不。美军正在釜山登陆。"),
     "story_kor_inchon_title": ("Five Thousand to One", "五千分之一", "五千分之一"),
     "story_kor_inchon": (
-        "Ten metres of tide, a sea wall and a two-hour window. The general called it a five-thousand-to-one gamble. They are ashore at Inchon.",
-        "十公尺的潮差、一道海堤、兩個小時的窗口。將軍說這是五千比一的賭注。他們在仁川上岸了。",
-        "十公尺的潮差、一道海堤、两个小时的窗口。将军说这是五千比一的赌注。他们在仁川上岸了。"),
+        "A ten-metre tide, a sea wall and a two-hour window. The admirals list everything that can go wrong. \"It is a five-thousand-to-one gamble,\" the general answers, \"but I am used to taking such odds. We shall land at Inchon, and I shall crush them.\" They are ashore.",
+        "十公尺的潮差、一道海堤、兩個小時的窗口。海軍把每一件可能出錯的事都列了出來。「這是五千比一的賭注，」將軍回答，「但是我習慣了這種賠率。我們會在仁川登陸，我會粉碎他們。」他們上岸了。",
+        "十公尺的潮差、一道海堤、两个小时的窗口。海军把每一件可能出错的事都列了出来。「这是五千比一的赌注，」将军回答，「但是我习惯了这种赔率。我们会在仁川登陆，我会粉碎他们。」他们上岸了。"),
     "story_kor_jets_title": ("The Sky Belongs to Someone Else", "天空是別人的", "天空是别人的"),
     "story_kor_jets": (
         "There is a carrier off the east coast. From now on, move at night.",
@@ -1096,4 +1255,54 @@ STORY_TEXT = {
         "It is snowing on all the flags. The treaty will be signed again, and this time the shaft will be filled to the top. Counting the submarines in the ice dock, an engineer reaches seven. The plans say eight.",
         "雪落在所有的旗子上。條約會重新簽一次，而這一次，豎井會一路填到頂。工程師在冰塢裡清點潛艦，數到七艘。圖紙上寫的是八艘。",
         "雪落在所有的旗子上。条约会重新签一次，而这一次，竖井会一路填到顶。工程师在冰坞里清点潜舰，数到七艘。图纸上写的是八艘。"),
+    "story_dow_bomb_yes": ("Drop the bomb", "投下", "投下"),
+    "story_dow_bomb_no": ("Do not use it", "不使用", "不使用"),
+    "story_dow_second_yes": ("Drop the bomb", "投下", "投下"),
+    "story_dow_second_no": ("No more", "到此為止", "到此为止"),
+    "person_reynaud": ("Reynaud", "雷諾", "雷诺"),
+    "person_guderian": ("Guderian", "古德林", "古德林"),
+    "person_rommel": ("Rommel", "隆美爾", "隆美尔"),
+    "person_montgomery": ("Montgomery", "蒙哥馬利", "蒙哥马利"),
+    "person_chuikov": ("Chuikov", "崔可夫", "崔可夫"),
+    "person_bock": ("von Bock", "馮·波克", "冯·博克"),
+    "person_zhukov": ("Zhukov", "朱可夫", "朱可夫"),
+    "person_churchill": ("Churchill", "邱吉爾", "丘吉尔"),
+    "person_degaulle": ("de Gaulle", "戴高樂", "戴高乐"),
+    "person_dowding": ("Dowding", "道丁", "道丁"),
+    "person_eisenhower": ("Eisenhower", "艾森豪", "艾森豪威尔"),
+    "person_patton": ("Patton", "巴頓", "巴顿"),
+    "person_mcauliffe": ("McAuliffe", "麥考利夫", "麦考利夫"),
+    "person_konev": ("Konev", "科涅夫", "科涅夫"),
+    "person_fuchida": ("Fuchida", "淵田美津雄", "渊田美津雄"),
+    "person_roosevelt": ("Roosevelt", "羅斯福", "罗斯福"),
+    "person_yamamoto": ("Yamamoto", "山本五十六", "山本五十六"),
+    "person_yamashita": ("Yamashita", "山下奉文", "山下奉文"),
+    "person_macarthur": ("MacArthur", "麥克阿瑟", "麦克阿瑟"),
+    "person_anami": ("Anami", "阿南惟幾", "阿南惟几"),
+    "person_truman": ("Truman", "杜魯門", "杜鲁门"),
+}
+
+# 有臺詞的歷史人物。事件的說話者寫成「國家/代號」，字串是 `person_<代號>`。
+PEOPLE = {
+    "reynaud",
+    "guderian",
+    "rommel",
+    "montgomery",
+    "chuikov",
+    "bock",
+    "zhukov",
+    "churchill",
+    "degaulle",
+    "dowding",
+    "eisenhower",
+    "patton",
+    "mcauliffe",
+    "konev",
+    "fuchida",
+    "roosevelt",
+    "yamamoto",
+    "yamashita",
+    "macarthur",
+    "anami",
+    "truman",
 }

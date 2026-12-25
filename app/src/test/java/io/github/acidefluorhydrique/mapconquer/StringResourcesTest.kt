@@ -88,6 +88,8 @@ class StringResourcesTest {
             scenario.objectives.mapTo(keys) { it.key }
             for (event in scenario.story) {
                 keys += listOf(event.titleKey, event.textKey)
+                if (event.isChoice) keys += listOf(event.yesKey, event.noKey)
+                if (event.person.isNotEmpty()) keys += "person_" + event.person
                 event.effects.filterIsInstance<StoryEffect.Join>().mapTo(keys) { Palette.blocNameKey(it.bloc) }
             }
             if (scenario.mode == GameMode.CAMPAIGN) {

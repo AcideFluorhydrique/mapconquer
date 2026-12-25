@@ -132,7 +132,7 @@ fixtures:
 The rendering layer does need Android, so CI also plays the game on an emulator
 (`.github/workflows/device.yml`, API 26 and 34): `tools/devicesmoke.sh` starts a
 mission, saves by going to the background, is killed, continues, ends a turn, reads
-a story event, and then taps around at random, from a fixed seed. Screenshots are kept as an artifact.
+a story event, answers a choice, and then taps around at random, from a fixed seed. Screenshots are kept as an artifact.
 Both workflows run on `main`, on pull requests and on `test/**` branches.
 
 ## Generated content
@@ -152,7 +152,7 @@ python3 tools/genstrings.py   # → app/src/main/res/values*/strings.xml
   such as Arabia and Africa).
 - `tools/theatres.py` — the theatre maps: for each one its bounds, its own list of
   cities (owned as they were on the day the campaign opened), which rivers to
-  draw, and hand-drawn polygons for relief and vegetation. The 22 maps of the
+  draw, and hand-drawn polygons for relief and vegetation. The 23 maps of the
   story missions are in `tools/theatres_story.py`.
 - `tools/naturalearth.py` and `tools/data/` — the theatre maps take their
   coastlines and rivers from [Natural Earth](https://www.naturalearthdata.com),
@@ -169,7 +169,7 @@ python3 tools/genstrings.py   # → app/src/main/res/values*/strings.xml
 - `tools/campaign_story.py` and `tools/story_text.py` — the story missions, the
   story events of every mission, and their text in all three languages. An event is
   a minimum difficulty, a speaker, conditions and effects; it happens once, when all
-  its conditions hold. The notation is described at the top of `campaign_story.py`
+  its conditions hold, and a choice only takes effect if the player says yes. The notation is described at the top of `campaign_story.py`
   and the rules in `game/Story.kt`. A misspelt nation, city or unit makes
   `genworld.py` fail.
 - `tools/topology.py` — the geography written down as rules: borders that must

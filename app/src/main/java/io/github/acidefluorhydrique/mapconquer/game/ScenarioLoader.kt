@@ -227,11 +227,13 @@ object ScenarioLoader {
                 "UNTIL" -> StoryCondition.UntilTurn(number(a[1]))
                 "HELD" -> StoryCondition.Held(a[1], expandRanges(a[2]))
                 "FEWER" -> StoryCondition.Fewer(a[1], kind(a[2]), number(a[3]))
+                "CHOSE" -> StoryCondition.Chosen(a[1])
                 "WON" -> StoryCondition.Won
                 else -> bad("condition ${a[0]}")
             }
         }
-        val effects = p[4].split(';').filter { it.isNotBlank() }.map { text ->
+        val parts = p[4].split(';').filter { it.isNotBlank() }
+        val effects = parts.filter { it != "CHOICE" }.map { text ->
             val a = text.trim().split(':')
             when (a[0]) {
                 "MORALE" -> StoryEffect.Morale(a[1], number(a[2]), number(a[3]))
@@ -248,11 +250,17 @@ object ScenarioLoader {
                 "GOAL" -> StoryEffect.Goal(
                     parseObjective(a.drop(1).joinToString("|")) ?: bad("objective")
                 )
+                "BLAST" -> StoryEffect.Blast(number(a[1]))
                 "EXTEND" -> StoryEffect.Extend(number(a[1]))
                 else -> bad("effect ${a[0]}")
             }
         }
-        return StoryEvent(p[0].trim(), Difficulty.valueOf(p[1].trim()), conditions, effects, p[2].trim())
+        // 說話的人寫成「國家/人物」；只有國家就是旁白。
+        val (nation, person) = (p[2].trim() + "/").split('/')
+        return StoryEvent(
+            p[0].trim(), Difficulty.valueOf(p[1].trim()), conditions, effects,
+            nation, person, isChoice = "CHOICE" in parts
+        )
     }
 
     /** `10-24,31,40` → [10,11,...,24,31,40] */
