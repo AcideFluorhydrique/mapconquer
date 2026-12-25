@@ -88,7 +88,7 @@ against some things and poor against others, so send the right one.
 | Cruiser | All-round warship that also shields nearby ships from air attack. |
 | Battleship | The strongest ship. Shells the coast from three hexes out. |
 | Submarine | Hidden until something comes close. Deadly to transports. |
-| Carrier | A moving airfield: one free air strike a turn. |
+| Carrier | A moving airfield: one free air strike a turn. Its guns only fire back. |
 
 | Air mission | What it is for |
 | --- | --- |

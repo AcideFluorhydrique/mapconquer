@@ -20,7 +20,7 @@ class CombatContext(
     val defenderTerrain: Terrain = Terrain.PLAIN,
     /** 攻方站的地形，反擊時換它當守方地形。 */
     val attackerTerrain: Terrain = Terrain.PLAIN,
-    /** 距離 1 是貼身，> 1 是遠射（守方不還手）。 */
+    /** 距離 1 是貼身。守方的射程搆不到這個距離就還不了手。 */
     val distance: Int,
     /** 攻方所屬國家在該兵種分支上的科技加成（百分比）。 */
     val attackerTech: Int,
@@ -342,14 +342,16 @@ object Combat {
         distance >= attacker.kind.minRange.coerceAtLeast(1) && distance <= attacker.kind.maxRange
 
     /**
-     * 守方會不會還手。全部要成立：
-     * 還活著、貼身戰（遠程轟擊無法反擊）、守方的射程涵蓋這個距離、沒有混亂。
+     * 守方會不會還手。夠得著就還手：戰艦隔著三格對轟，對方的戰艦照樣打回來。
+     *
+     * 火炮是例外：它主動開火時誰都還不了手，這是它唯一的長處。反過來，火炮挨打時照一般規則
+     * 看射程 —— 被貼身還不了手，被兩三格外的艦砲轟就打得回去。
      */
     fun canRetaliate(ctx: CombatContext): Boolean {
         val d = ctx.defender
         if (!d.isAlive) return false
-        if (ctx.distance > 1) return false
-        if (d.kind.minRange > 1) return false
+        if (ctx.attacker.kind.isBombard) return false
+        if (!canReach(d, ctx.distance)) return false
         if (!d.kind.canAttack) return false
         if (ctx.defenderMorale <= ArmyUnit.MIN_MORALE) return false
         // 浮渡中的陸軍還不了手。

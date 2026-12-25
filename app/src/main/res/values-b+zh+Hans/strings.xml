@@ -181,7 +181,7 @@
     <string name="help_combat">战斗</string>
     <string name="help_morale">士气与包围</string>
     <string name="help_morale_body">士气不是会慢慢流失的一条槽，而是「这支部队现在站在什么处境」的读数。对向两格有敌人就是夹击、士气下降；四面以上有敌人就是包围、士气严重下降；再降一级就是混乱 —— 无法攻击，也无法还手。带谣言的指挥官每次命中都有机会再压一级，所以包围加一次谣言、夹击加两次、或是纯粹三次谣言，结果都一样。正因为它读的是处境，包围圈一松开，士气就立刻回来。</string>
-    <string name="help_combat_body">每次攻击在部队的最小与最大攻击之间掷一个数，目标的每一点防御都会把伤害削掉一些 —— 但永远削不完。部队对步兵、装甲、舰艇、飞机各有不同的效果：反坦克炮打战车势如破竹，打步兵却软弱无力。HP 不到一半的部队攻击减半；挨打后还活着的守方一定会全力反击。火炮从两格以外开火且不会被反击，可是一旦被贴身就还不了手 —— 前面一定要有步兵挡着。地形不会替守方挡伤害，而是让打进去的战车与火炮打折（丘陵、山地、森林、丛林、沙漠，还有城防被打掉之后的城市街道），所以守高地、打巷战的都是步兵。筑壕与城墙会减少守方挨的伤害。</string>
+    <string name="help_combat_body">每次攻击在部队的最小与最大攻击之间掷一个数，目标的每一点防御都会把伤害削掉一些 —— 但永远削不完。部队对步兵、装甲、舰艇、飞机各有不同的效果：反坦克炮打战车势如破竹，打步兵却软弱无力。HP 不到一半的部队攻击减半；守方挨打后还活着，而且射程够得着攻方，就会全力反击。火炮是例外：它开火时谁都不能反击，可是一旦被贴身就还不了手 —— 前面一定要有步兵挡着。地形不会替守方挡伤害，而是让打进去的战车与火炮打折（丘陵、山地、森林、丛林、沙漠，还有城防被打掉之后的城市街道），所以守高地、打巷战的都是步兵。筑壕与城墙会减少守方挨的伤害。</string>
     <string name="morale_elevated">士气高昂</string>
     <string name="morale_steady">正常</string>
     <string name="morale_shaken">士气下降</string>
@@ -241,7 +241,7 @@
     <string name="unit_submarine">潜艇</string>
     <string name="unit_submarine_desc">除非有东西靠得够近或驱逐舰来扫，否则看不见。专门猎杀运输舰。</string>
     <string name="unit_carrier">航空母舰</string>
-    <string name="unit_carrier_desc">移动的机场：每回合可以从所在位置免费空袭一次。</string>
+    <string name="unit_carrier_desc">移动的机场：每回合免费空袭一次。舰炮只在被贴身攻击时还手。</string>
 
     <!-- Commander skills -->
     <string name="skill_offensive">攻势</string>
@@ -255,9 +255,9 @@
     <string name="skill_armour_expert">装甲专家</string>
     <string name="skill_armour_expert_desc" formatted="false">装甲部队攻击 +20%</string>
     <string name="skill_air_expert">空战专家</string>
-    <string name="skill_air_expert_desc" formatted="false">三格内的空袭威力 +20%</string>
+    <string name="skill_air_expert_desc" formatted="false">三格内的空袭，以及从所在航舰起飞的空袭，威力 +20%</string>
     <string name="skill_naval_expert">海战专家</string>
-    <string name="skill_naval_expert_desc" formatted="false">海军部队攻击 +20%</string>
+    <string name="skill_naval_expert_desc" formatted="false">舰炮攻击与还手 +20%（航舰只有还手）</string>
     <string name="skill_artillery_expert">炮术专家</string>
     <string name="skill_artillery_expert_desc" formatted="false">火炮部队攻击 +20%</string>
     <string name="skill_fortress">堡垒</string>

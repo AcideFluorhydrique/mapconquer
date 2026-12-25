@@ -157,10 +157,10 @@ enum class UnitKind(
         320, 3, 0, false, false, 8, Flags.INTERCEPT
     ),
     /**
-     * 戰艦的射程 1..3 已經給了它岸轟能力：[Combat.canRetaliate] 只看距離，
-     * 隔著兩格開火本來就不會被還手。
+     * 戰艦的射程 1..3 給了它岸轟能力：岸上多半的部隊搆不到那麼遠，還不了手；
+     * 搆得到的（別的戰艦、巡洋艦、岸上的火炮）會打回來，見 [Combat.canRetaliate]。
      *
-     * 它刻意**沒有** [Flags.BOMBARD] —— 那個旗標的意思是「只能遠射、被貼身時還不了手」，
+     * 它刻意**沒有** [Flags.BOMBARD] —— 那個旗標的意思是「只能遠射、開火時不會被還手」，
      * 適用於火炮與火箭炮那種薄皮兵器。戰艦貼身照樣開火。
      */
     BATTLESHIP(
@@ -173,6 +173,10 @@ enum class UnitKind(
         28, 48, intArrayOf(10, 10, 100, 0), 180, 6, 7, 1, 1, 3,
         280, 3, 0, false, false, 7, Flags.STEALTH
     ),
+    /**
+     * 航艦主動攻擊用的是艦載機（見 game.AirOps），這裡的攻擊值是自衛的艦砲：
+     * 只在被貼身時還手，算海軍，吃海軍科技與海戰專家。
+     */
     CARRIER(
         "unit_carrier", Domain.SEA, TargetClass.SHIP, TechBranch.NAVY,
         16, 26, intArrayOf(60, 50, 70, 125), 300, 18, 7, 1, 1, 5,
@@ -181,7 +185,7 @@ enum class UnitKind(
 
     val descKey: String get() = key + "_desc"
 
-    /** 砲兵：只能遠射，被貼身時打不還手。 */
+    /** 砲兵：只能遠射，開火時不會被還手，被貼身時打不還手。 */
     val isBombard: Boolean get() = flags and Flags.BOMBARD != 0
     val isSupplier: Boolean get() = flags and Flags.SUPPLIER != 0
     val isStealth: Boolean get() = flags and Flags.STEALTH != 0
@@ -198,6 +202,9 @@ enum class UnitKind(
     val isAssault: Boolean get() = flags and Flags.ASSAULT != 0
 
     val canAttack: Boolean get() = attackMax > 0 && versus.any { it > 0 }
+
+    /** 能不能主動開火。航艦不行：它的攻擊是空襲，艦砲只用來還手。 */
+    val canOpenFire: Boolean get() = canAttack && !isAirbase
 
     /** 只能停在海上，且需要臨海城市才造得出來。 */
     val isNaval: Boolean get() = domain == Domain.SEA
@@ -242,7 +249,7 @@ enum class UnitKind(
 /** 兵種旗標。用位元而不是一堆 Boolean 欄位，純粹是為了讓上面的表讀得完。 */
 object Flags {
     /**
-     * 只能遠射，被貼身時還不了手。
+     * 只能遠射；開火時對方還不了手，自己被貼身時也還不了手。
      * 帶這個旗標的兵種 minRange 必須 > 1 —— 「射程涵蓋一格」與「近戰無力」
      * 是互相矛盾的兩件事，CombatTest 會把這條不變量釘住。
      */

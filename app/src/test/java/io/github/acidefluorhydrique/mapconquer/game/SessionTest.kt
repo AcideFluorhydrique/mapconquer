@@ -5,6 +5,7 @@ package io.github.acidefluorhydrique.mapconquer.game
 
 import io.github.acidefluorhydrique.mapconquer.TestAssets
 import io.github.acidefluorhydrique.mapconquer.units.ArmyUnit
+import io.github.acidefluorhydrique.mapconquer.units.Combat
 import io.github.acidefluorhydrique.mapconquer.units.CommanderSkill
 import io.github.acidefluorhydrique.mapconquer.units.Domain
 import io.github.acidefluorhydrique.mapconquer.units.UnitKind
@@ -614,6 +615,37 @@ class SessionTest {
         assertNotNull(AirOps.fly(s, 0, AirMission.FIGHTER, target, deck))
         assertFalse("甲板這回合放過飛機了", AirOps.canFly(s, 0, AirMission.FIGHTER, target, deck))
         assertTrue("城裡的機場還能飛", AirOps.canFly(s, 0, AirMission.FIGHTER, target))
+    }
+
+    /** 跟 World Conqueror 4 一樣：航艦進攻是空軍，被貼身還手是海軍，指揮官的專長各管各的。 */
+    @Test
+    fun `a carrier attacks with aircraft and fires back with its guns`() {
+        fun setUp(commander: String): Session = session(
+            listOf(
+                ScenarioUnit("AAA", 2, 5, "CARRIER", 1, commander),
+                ScenarioUnit("BBB", 3, 5, "DESTROYER", 1, "")
+            )
+        )
+        val s = setUp("")
+        val carrier = s.units.first { it.kind == UnitKind.CARRIER }
+        val destroyer = s.units.first { it.kind == UnitKind.DESTROYER }
+        assertEquals(1, s.map.distance(carrier.tile, destroyer.tile))
+        assertFalse("艦砲不能主動開火", Orders.canAttack(s, carrier, destroyer.tile))
+        assertTrue(Combat.canRetaliate(Orders.buildContext(s, destroyer, carrier)))
+
+        fun guns(commander: String): Int = setUp(commander).let { x ->
+            val (cv, dd) = x.units.first { it.kind == UnitKind.CARRIER } to x.units.first { it.kind == UnitKind.DESTROYER }
+            Combat.previewRetaliation(Orders.buildContext(x, dd, cv), 0)
+        }
+        fun planes(commander: String): Float = setUp(commander).let { x ->
+            val deck = AirOps.baseAt(x, 0, x.units.first { it.kind == UnitKind.CARRIER }.tile)
+            // 目標放遠一點，確定是「在那艘航艦上」而不是「在目標三格內」的加成。
+            AirOps.strikePercent(x, 0, x.map.index(7, 0), deck)
+        }
+        // cmd_tanaka 只有海戰專家，cmd_moreau 只有空戰專家（另有攻勢）。
+        assertTrue("海戰專家強化還手", guns("cmd_tanaka") > guns(""))
+        assertEquals("但不管空襲", planes(""), planes("cmd_tanaka"), 0.01f)
+        assertEquals("空戰專家強化空襲", planes("") * 1.2f, planes("cmd_moreau"), 0.01f)
     }
 
     /** 艦載機是航艦的主砲，不該另外收費；空降會生出一支部隊，照付。 */

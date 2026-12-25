@@ -181,7 +181,7 @@
     <string name="help_combat">Combat</string>
     <string name="help_morale">Morale and encirclement</string>
     <string name="help_morale_body">Morale is not a bar that drains -- it is a read of the position a unit is in right now. Enemies on two opposite sides leave it shaken; four or more around it leave it broken; one step further and it is disrupted, unable to attack or even return fire. A commander with Rumour pushes the target one step lower on a hit, so encircle plus one rumour, or a flank plus two, or three rumours alone all reach the same place. Because morale reads the position, it comes straight back the moment the ring opens up.</string>
-    <string name="help_combat_body">Every attack rolls a number between the unit\'s minimum and maximum attack, and each point of the target\'s defence trims a little off the hit — never all of it. Units have separate strengths against infantry, armour, ships and aircraft: anti-tank guns shred armour and bounce off infantry. A unit below half its HP hits at half strength, and a defender that survives always fires back at full strength. Artillery strikes from two or more hexes away and takes no return fire, but cannot fire back once something reaches it — keep infantry in front of it. Terrain does not shield the defender; it hampers tanks and guns attacking into it (hills, mountains, forest, jungle, desert — and city streets, once the walls are down), which is why infantry holds the high ground and clears the cities. Entrenchment and city walls cut the damage a defender takes.</string>
+    <string name="help_combat_body">Every attack rolls a number between the unit\'s minimum and maximum attack, and each point of the target\'s defence trims a little off the hit — never all of it. Units have separate strengths against infantry, armour, ships and aircraft: anti-tank guns shred armour and bounce off infantry. A unit below half its HP hits at half strength, and a defender that survives fires back at full strength if its own range reaches the attacker. Artillery is the exception: nothing can return its fire, but it cannot fire back once something reaches it — keep infantry in front of it. Terrain does not shield the defender; it hampers tanks and guns attacking into it (hills, mountains, forest, jungle, desert — and city streets, once the walls are down), which is why infantry holds the high ground and clears the cities. Entrenchment and city walls cut the damage a defender takes.</string>
     <string name="morale_elevated">Elevated</string>
     <string name="morale_steady">Steady</string>
     <string name="morale_shaken">Shaken</string>
@@ -241,7 +241,7 @@
     <string name="unit_submarine">Submarine</string>
     <string name="unit_submarine_desc">Invisible until something gets close or a destroyer sweeps for it. Murders transports.</string>
     <string name="unit_carrier">Carrier</string>
-    <string name="unit_carrier_desc">A moving airfield: one free air strike a turn from wherever it is.</string>
+    <string name="unit_carrier_desc">A moving airfield: one free air strike a turn. Its own guns only fire back at ships and troops next to it.</string>
 
     <!-- Commander skills -->
     <string name="skill_offensive">Offensive</string>
@@ -255,9 +255,9 @@
     <string name="skill_armour_expert">Armour Expert</string>
     <string name="skill_armour_expert_desc" formatted="false">+20% attack with armour</string>
     <string name="skill_air_expert">Air Expert</string>
-    <string name="skill_air_expert_desc" formatted="false">+20% to air strikes within three hexes</string>
+    <string name="skill_air_expert_desc" formatted="false">+20% to air strikes within three hexes, or flown from their carrier</string>
     <string name="skill_naval_expert">Naval Expert</string>
-    <string name="skill_naval_expert_desc" formatted="false">+20% attack with ships</string>
+    <string name="skill_naval_expert_desc" formatted="false">+20% attack with ships, and when a carrier fires back</string>
     <string name="skill_artillery_expert">Gunnery Expert</string>
     <string name="skill_artillery_expert_desc" formatted="false">+20% attack with artillery</string>
     <string name="skill_fortress">Fortress</string>

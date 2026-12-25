@@ -324,7 +324,7 @@ object Orders {
     /** 這格上有沒有這支部隊打得到的敵人。 */
     fun findTarget(session: Session, attacker: ArmyUnit, targetTile: Int): ArmyUnit? {
         if (attacker.hasAttacked || !attacker.isAlive || attacker.isLoaded) return null
-        if (!attacker.kind.canAttack) return null
+        if (!attacker.kind.canOpenFire) return null
         // 陷入混亂的部隊打不出去，這是包圍戰術的收益。
         if (session.isDisrupted(attacker)) return null
         val distance = session.map.distance(attacker.tile, targetTile)
@@ -378,7 +378,7 @@ object Orders {
      */
     fun cityTargetAt(session: Session, attacker: ArmyUnit, tile: Int): Int {
         if (attacker.hasAttacked || !attacker.isAlive || attacker.isLoaded) return -1
-        if (!attacker.kind.canAttack) return -1
+        if (!attacker.kind.canOpenFire) return -1
         if (session.isDisrupted(attacker)) return -1
         if (Combat.versusCity(attacker.kind) <= 0) return -1
         if (!Combat.canReach(attacker, session.map.distance(attacker.tile, tile))) return -1
@@ -393,7 +393,7 @@ object Orders {
 
     fun collectTargets(session: Session, attacker: ArmyUnit, into: MutableList<Int>) {
         into.clear()
-        if (attacker.hasAttacked || !attacker.kind.canAttack || attacker.isLoaded) return
+        if (attacker.hasAttacked || !attacker.kind.canOpenFire || attacker.isLoaded) return
         if (session.isDisrupted(attacker)) return
         val map = session.map
         val range = attacker.kind.maxRange

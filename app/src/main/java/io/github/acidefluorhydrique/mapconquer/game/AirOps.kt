@@ -353,10 +353,17 @@ object AirOps {
         return total
     }
 
-    /** 一次打擊的攻擊%：空軍科技、空戰專家，再被防空削減。 */
-    fun strikePercent(session: Session, nationId: Int, tile: Int): Float {
+    /**
+     * 一次打擊的攻擊%：空軍科技、空戰專家，再被防空削減。
+     *
+     * 航艦上的指揮官帶著自己的艦載機：空戰專家在起飛的那艘航艦上，目標多遠都算。
+     * 海戰專家加的是艦砲，也就是航艦被貼身時的還手，跟這裡無關（見 Combat）。
+     */
+    fun strikePercent(session: Session, nationId: Int, tile: Int, base: Int): Float {
         var p = 100f + session.nations[nationId].techBonus(TechBranch.AIR)
-        if (hasAirExpertNear(session, nationId, tile)) p *= 1.2f
+        val carrier = session.unitById(base - session.map.provinces.size)
+        val aboard = carrier?.kind?.isAirbase == true && carrier.commander?.has(CommanderSkill.AIR_EXPERT) == true
+        if (aboard || hasAirExpertNear(session, nationId, tile)) p *= 1.2f
         return Combat.flakFactor(flakAt(session, nationId, tile)) * p
     }
 
@@ -369,12 +376,17 @@ object AirOps {
 
     /** 不改變狀態的傷害預測（平均擲骰）。AI 拿它挑目標。 */
     fun previewDamage(session: Session, nationId: Int, mission: AirMission, defender: ArmyUnit): Int =
-        hitOn(session, nationId, mission, defender, (mission.attackMin + mission.attackMax) / 2).toUnit
+        hitOn(
+            session, nationId, mission, defender, (mission.attackMin + mission.attackMax) / 2,
+            launchBase(session, nationId, mission, defender.tile)
+        ).toUnit
 
-    private fun hitOn(session: Session, nationId: Int, mission: AirMission, defender: ArmyUnit, roll: Int): Combat.Hit =
+    private fun hitOn(
+        session: Session, nationId: Int, mission: AirMission, defender: ArmyUnit, roll: Int, base: Int
+    ): Combat.Hit =
         Combat.airHit(
             roll,
-            strikePercent(session, nationId, defender.tile),
+            strikePercent(session, nationId, defender.tile, base),
             mission.versus(defender.kind.targetClass),
             defender,
             session.nations[defender.nationId].techBonus(defender.kind.branch),
@@ -394,7 +406,7 @@ object AirOps {
         val result = if (mission == AirMission.AIRDROP) {
             drop(session, nationId, tile)
         } else {
-            strike(session, nationId, mission, tile)
+            strike(session, nationId, mission, tile, base)
         }
         session.refreshOutcome()
         return result
@@ -420,13 +432,13 @@ object AirOps {
         return AirResult(0, 0, false, unit)
     }
 
-    private fun strike(session: Session, nationId: Int, mission: AirMission, tile: Int): AirResult {
+    private fun strike(session: Session, nationId: Int, mission: AirMission, tile: Int, base: Int): AirResult {
         val defender = strikeTarget(session, nationId, mission, tile)
         if (defender == null) {
             val pid = cityTarget(session, nationId, mission, tile)
             if (pid < 0) return AirResult(0, 0, false, null)
             val roll = session.rng.range(mission.attackMin, mission.attackMax)
-            val damage = Combat.airStrikeCity(roll, strikePercent(session, nationId, tile), mission.versusCity)
+            val damage = Combat.airStrikeCity(roll, strikePercent(session, nationId, tile, base), mission.versusCity)
             val dealt = session.damageCity(pid, damage)
             session.pushEvent(
                 "event_city_shelled",
@@ -438,7 +450,9 @@ object AirOps {
         }
 
         // 跟地面攻擊同一套城牆規則：駐軍吃一半，城防另外吃一份。
-        val hit = hitOn(session, nationId, mission, defender, session.rng.range(mission.attackMin, mission.attackMax))
+        val hit = hitOn(
+            session, nationId, mission, defender, session.rng.range(mission.attackMin, mission.attackMax), base
+        )
         val before = defender.hp
         defender.damage(hit.toUnit)
         val lost = before - defender.hp

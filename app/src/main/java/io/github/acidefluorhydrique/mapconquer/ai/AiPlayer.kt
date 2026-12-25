@@ -324,6 +324,8 @@ class AiPlayer(private val session: Session, private val nationId: Int) {
             moveTowardsFriendlyFront(unit)
             return
         }
+        // 航艦打人靠飛機，飛機搆得到就不必再靠近：貼上去只是送給對方打。
+        if (unit.kind.isAirbase && distanceToNearestThreat(unit.tile) <= CARRIER_STANDOFF) return
         // 先看站著不動能不能打到人 —— 砲兵尤其常常已經在射程內了。
         // 突擊兵種殺光了身邊的目標，本回合就還能走，接著往下做。
         if (attackWhilePossible(unit) && (unit.hasAttacked || !unit.isAlive)) return
@@ -371,7 +373,7 @@ class AiPlayer(private val session: Session, private val nationId: Int) {
 
     /** 從現在的位置挑一個最划算的目標開火。 */
     private fun tryAttackFrom(unit: ArmyUnit): Boolean {
-        if (unit.hasAttacked || !unit.kind.canAttack) return false
+        if (unit.hasAttacked || !unit.kind.canOpenFire) return false
         Orders.collectTargets(session, unit, targets)
         if (targets.isEmpty()) return false
 
@@ -951,6 +953,9 @@ class AiPlayer(private val session: Session, private val nationId: Int) {
 
         /** 預期戰果至少要值任務價錢的這個比例才飛。 */
         const val MIN_SORTIE_VALUE_RATIO = 0.75f
+
+        /** 航艦離敵軍這麼近就停下來。比航程最短的戰鬥機再近一格，免得對方退一步就搆不到。 */
+        val CARRIER_STANDOFF = AirMission.FIGHTER.range - 1
 
         /** 免費的出擊排在所有付錢的前面。 */
         const val FREE_SORTIE_BONUS = 100f

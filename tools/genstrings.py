@@ -306,22 +306,22 @@ UI = {
         "Every attack rolls a number between the unit's minimum and maximum attack, and each point of the target's "
         "defence trims a little off the hit — never all of it. Units have separate strengths against infantry, armour, "
         "ships and aircraft: anti-tank guns shred armour and bounce off infantry. A unit below half its HP hits at half "
-        "strength, and a defender that survives always fires back at full strength. "
-        "Artillery strikes from two or more hexes away and takes no return fire, but cannot fire back once something "
+        "strength, and a defender that survives fires back at full strength if its own range reaches the attacker. "
+        "Artillery is the exception: nothing can return its fire, but it cannot fire back once something "
         "reaches it — keep infantry in front of it. Terrain does not shield the defender; it hampers tanks and guns "
         "attacking into it (hills, mountains, forest, jungle, desert — and city streets, once the walls are down), "
         "which is why infantry holds the high ground and clears the cities. "
         "Entrenchment and city walls cut the damage a defender takes.",
         "每次攻擊在部隊的最小與最大攻擊之間擲一個數，目標的每一點防禦都會把傷害削掉一些 —— 但永遠削不完。"
         "部隊對步兵、裝甲、艦艇、飛機各有不同的效果：反坦克炮打戰車勢如破竹，打步兵卻軟弱無力。"
-        "HP 不到一半的部隊攻擊減半；挨打後還活著的守方一定會全力反擊。"
-        "火炮從兩格以外開火且不會被反擊，可是一旦被貼身就還不了手 —— 前面一定要有步兵擋著。"
+        "HP 不到一半的部隊攻擊減半；守方挨打後還活著，而且射程夠得著攻方，就會全力反擊。"
+        "火炮是例外：它開火時誰都不能反擊，可是一旦被貼身就還不了手 —— 前面一定要有步兵擋著。"
         "地形不會替守方擋傷害，而是讓打進去的戰車與火炮打折（丘陵、山地、森林、叢林、沙漠，還有城防被打掉之後的城市街道），"
         "所以守高地、打巷戰的都是步兵。築壕與城牆會減少守方挨的傷害。",
         "每次攻击在部队的最小与最大攻击之间掷一个数，目标的每一点防御都会把伤害削掉一些 —— 但永远削不完。"
         "部队对步兵、装甲、舰艇、飞机各有不同的效果：反坦克炮打战车势如破竹，打步兵却软弱无力。"
-        "HP 不到一半的部队攻击减半；挨打后还活着的守方一定会全力反击。"
-        "火炮从两格以外开火且不会被反击，可是一旦被贴身就还不了手 —— 前面一定要有步兵挡着。"
+        "HP 不到一半的部队攻击减半；守方挨打后还活着，而且射程够得着攻方，就会全力反击。"
+        "火炮是例外：它开火时谁都不能反击，可是一旦被贴身就还不了手 —— 前面一定要有步兵挡着。"
         "地形不会替守方挡伤害，而是让打进去的战车与火炮打折（丘陵、山地、森林、丛林、沙漠，还有城防被打掉之后的城市街道），"
         "所以守高地、打巷战的都是步兵。筑壕与城墙会减少守方挨的伤害。"),
     "morale_elevated": ("Elevated", "士氣高昂", "士气高昂"),
@@ -550,9 +550,9 @@ UNITS = {
         "除非有東西靠得夠近或驅逐艦來掃，否則看不見。專門獵殺運輸艦。",
         "除非有东西靠得够近或驱逐舰来扫，否则看不见。专门猎杀运输舰。"),
     "unit_carrier": ("Carrier", "航空母艦", "航空母舰",
-        "A moving airfield: one free air strike a turn from wherever it is.",
-        "移動的機場：每回合可以從所在位置免費空襲一次。",
-        "移动的机场：每回合可以从所在位置免费空袭一次。"),
+        "A moving airfield: one free air strike a turn. Its own guns only fire back at ships and troops next to it.",
+        "移動的機場：每回合免費空襲一次。艦砲只在被貼身攻擊時還手。",
+        "移动的机场：每回合免费空袭一次。舰炮只在被贴身攻击时还手。"),
 }
 
 SKILLS = {
@@ -563,8 +563,8 @@ SKILLS = {
     "skill_logistics": ("Logistics", "後勤", "后勤",
                         "+16 supply recovered each turn", "每回合多回復 16 點補給", "每回合多回复 16 点补给"),
     "skill_armour_expert": ("Armour Expert", "裝甲專家", "装甲专家", "+20% attack with armour", "裝甲部隊攻擊 +20%", "装甲部队攻击 +20%"),
-    "skill_air_expert": ("Air Expert", "空戰專家", "空战专家", "+20% to air strikes within three hexes", "三格內的空襲威力 +20%", "三格内的空袭威力 +20%"),
-    "skill_naval_expert": ("Naval Expert", "海戰專家", "海战专家", "+20% attack with ships", "海軍部隊攻擊 +20%", "海军部队攻击 +20%"),
+    "skill_air_expert": ("Air Expert", "空戰專家", "空战专家", "+20% to air strikes within three hexes, or flown from their carrier", "三格內的空襲，以及從所在航艦起飛的空襲，威力 +20%", "三格内的空袭，以及从所在航舰起飞的空袭，威力 +20%"),
+    "skill_naval_expert": ("Naval Expert", "海戰專家", "海战专家", "+20% attack with ships, and when a carrier fires back", "艦砲攻擊與還手 +20%（航艦只有還手）", "舰炮攻击与还手 +20%（航舰只有还手）"),
     "skill_artillery_expert": ("Gunnery Expert", "炮術專家", "炮术专家", "+20% attack with artillery", "火炮部隊攻擊 +20%", "火炮部队攻击 +20%"),
     "skill_fortress": ("Fortress", "堡壘", "堡垒", "+20% defence when well entrenched", "築壕兩級以上時防禦 +20%", "筑壕两级以上时防御 +20%"),
     "skill_siege": ("Siege", "攻堅", "攻坚", "+25% attack against entrenched enemies", "對已築壕的敵人攻擊 +25%", "对已筑壕的敌人攻击 +25%"),

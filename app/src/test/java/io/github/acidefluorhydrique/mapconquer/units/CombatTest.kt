@@ -139,6 +139,22 @@ class CombatTest {
         assertEquals(0, result.damageToAttacker)
     }
 
+    /** 夠得著就還手；火炮主動開火是唯一的例外。 */
+    @Test
+    fun `whoever can reach the attacker fires back, except at artillery`() {
+        fun fires(attacker: UnitKind, defender: UnitKind, distance: Int) =
+            Combat.canRetaliate(context(unit(attacker), unit(defender, nation = 1), distance = distance))
+        assertTrue("戰艦對轟", fires(UnitKind.BATTLESHIP, UnitKind.BATTLESHIP, 3))
+        assertTrue("巡洋艦射程 2", fires(UnitKind.BATTLESHIP, UnitKind.CRUISER, 2))
+        assertFalse("巡洋艦搆不到 3", fires(UnitKind.BATTLESHIP, UnitKind.CRUISER, 3))
+        assertFalse("岸上的步兵搆不到", fires(UnitKind.BATTLESHIP, UnitKind.INFANTRY, 2))
+        assertTrue("岸炮打得回去", fires(UnitKind.BATTLESHIP, UnitKind.ARTILLERY, 3))
+        assertFalse("火炮對火炮", fires(UnitKind.ARTILLERY, UnitKind.ARTILLERY, 2))
+        assertFalse("火炮打戰艦", fires(UnitKind.ROCKET, UnitKind.BATTLESHIP, 3))
+        assertTrue("航艦被貼身", fires(UnitKind.DESTROYER, UnitKind.CARRIER, 1))
+        assertFalse("航艦的艦砲只有一格", fires(UnitKind.CRUISER, UnitKind.CARRIER, 2))
+    }
+
     @Test
     fun `artillery caught in melee cannot fire back`() {
         // 被貼身的砲兵還不了手，所以「保護砲兵」是個真的決策。
