@@ -58,6 +58,10 @@ CI（`.github/workflows/build.yml`）每次 push 都會：
    `RELEASE_KEY_PASSWORD`，並印出憑證指紋；
 3. 另一個 job 從兩個不同的目錄各建一次 release，兩份不一致就讓建置失敗。
 
+另外還會建一份試玩用的 debug APK（artifact 叫 `mapconquer-debug`），用同一把金鑰簽章，
+新版可以直接蓋過舊版。它叫「MapConquer Debug」，包名結尾是 `.debug`，可以跟正式版並存、
+存檔各自獨立，而且戰役關卡全部開放。
+
 簽章憑證 SHA-256：
 
 ```

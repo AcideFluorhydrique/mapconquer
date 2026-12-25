@@ -24,6 +24,12 @@ android {
         release {
             isMinifyEnabled = false
         }
+        // 試玩用：包名不同，可以跟正式版裝在一起，存檔與進度各自獨立。
+        // 名稱在 src/debug/AndroidManifest.xml，關卡全開在 game/Progress.kt。
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
     }
 
     compileOptions {

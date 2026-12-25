@@ -13,7 +13,9 @@
 # 任何一步閃退、存檔沒寫出來、讀檔後存檔不見了，都算失敗。
 set -euo pipefail
 
-app=io.github.acidefluorhydrique.mapconquer
+# debug 版的包名多了 .debug，類別的套件沒有變。
+app=io.github.acidefluorhydrique.mapconquer.debug
+activity=io.github.acidefluorhydrique.mapconquer.MainActivity
 apk=app/build/outputs/apk/debug/app-debug.apk
 choice=app/build/device/choice.save
 shots=${1:-build/device}
@@ -60,7 +62,7 @@ alive() {
 }
 
 launch() {
-    adb shell am start -W -n "$app/.MainActivity" > /dev/null
+    adb shell am start -W -n "$app/$activity" > /dev/null
     # 等到視窗拿到焦點、而且真的畫出東西。剛開機的模擬器可能要二十秒，這之前點什麼都會
     # 落空。空白畫面壓縮之後只有十幾 KB，主選單超過 300 KB。
     for _ in $(seq 1 60); do

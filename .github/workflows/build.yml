@@ -87,6 +87,10 @@ jobs:
           path: app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error
 
+      # 試玩用的 debug 版：包名多了 .debug、名稱也不同，可以跟正式版並存，關卡全開。
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
       # 用正式金鑰簽名。簽名刻意不放進 Gradle：建置產物保持跟 F-Droid 的一致，
       # 簽名是建置之後的一步，F-Droid 比對時把這份的簽章複製到它自己建的 APK 上
       # 驗證即可。
@@ -94,7 +98,10 @@ jobs:
       # 金鑰以 base64 存在 repo secret RELEASE_KEYSTORE，密碼與別名另外三個
       # secret。keystore 只在這一步寫進 runner 的暫存目錄，簽完立刻刪除。
       # 拿不到 secret 的情況（來自 fork 的 PR）只留警告，不讓建置失敗。
-      - name: Sign release APK
+      #
+      # debug 版也用同一把金鑰重簽：Gradle 的 debug 金鑰在每台 runner 上都是新的，
+      # 不重簽的話每次下載的簽章都不同，裝新版之前得先解除安裝，進度就沒了。
+      - name: Sign the APKs
         id: sign
         env:
           RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
@@ -108,22 +115,28 @@ jobs:
               echo "::error::RELEASE_KEYSTORE secret 沒有設定，無法簽章發行版本。"
               exit 1
             fi
-            echo "::warning::RELEASE_KEYSTORE secret 沒有設定，只產出未簽章的 release APK。"
+            echo "::warning::RELEASE_KEYSTORE secret 沒有設定，release APK 不簽章，debug APK 用這台 runner 的臨時金鑰。"
             exit 0
           fi
           apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)/apksigner"
           keystore="$RUNNER_TEMP/release.keystore"
           trap 'rm -f "$keystore"' EXIT
           echo "$RELEASE_KEYSTORE" | base64 -d > "$keystore"
-          "$apksigner" sign \
-            --ks "$keystore" \
-            --ks-pass env:RELEASE_KEYSTORE_PASSWORD \
-            --ks-key-alias "$RELEASE_KEY_ALIAS" \
-            --key-pass env:RELEASE_KEY_PASSWORD \
-            --out app/build/outputs/apk/release/mapconquer-release.apk \
-            app/build/outputs/apk/release/app-release-unsigned.apk
+          sign() {
+            "$apksigner" sign \
+              --ks "$keystore" \
+              --ks-pass env:RELEASE_KEYSTORE_PASSWORD \
+              --ks-key-alias "$RELEASE_KEY_ALIAS" \
+              --key-pass env:RELEASE_KEY_PASSWORD \
+              --out "$2" "$1"
+          }
+          sign app/build/outputs/apk/release/app-release-unsigned.apk \
+            app/build/outputs/apk/release/mapconquer-release.apk
+          sign app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/debug.apk"
+          mv "$RUNNER_TEMP/debug.apk" app/build/outputs/apk/debug/app-debug.apk
           # 憑證指紋印在 log 上：F-Droid metadata 的 AllowedAPKSigningKeys 填的就是它。
           "$apksigner" verify --print-certs app/build/outputs/apk/release/mapconquer-release.apk
+          "$apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk
           echo "signed=true" >> "$GITHUB_OUTPUT"
 
       - name: Upload signed release APK
@@ -132,6 +145,16 @@ jobs:
         with:
           name: mapconquer-release
           path: app/build/outputs/apk/release/mapconquer-release.apk
+          if-no-files-found: error
+
+      - name: Rename the debug APK
+        run: mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/mapconquer-debug.apk
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v5
+        with:
+          name: mapconquer-debug
+          path: app/build/outputs/apk/debug/mapconquer-debug.apk
           if-no-files-found: error
 
   # 可重現建置的檢查：在另一個目錄、關掉 build cache 再建一次 release，

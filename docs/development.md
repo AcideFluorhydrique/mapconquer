@@ -64,6 +64,11 @@ CI (`.github/workflows/build.yml`) does this on every push:
 3. in a separate job, builds the release twice from two different directories
    and fails unless the two APKs are identical.
 
+It also builds a debug APK for playtesting (artifact `mapconquer-debug`), signed
+with the same key so a newer one installs over an older one. It is called
+"MapConquer Debug", its package name ends in `.debug` so it sits next to the
+released game with its own saves, and every campaign mission is unlocked.
+
 Signing certificate SHA-256:
 
 ```

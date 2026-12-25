@@ -4,6 +4,7 @@
 package io.github.acidefluorhydrique.mapconquer.game
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import io.github.acidefluorhydrique.mapconquer.core.Prefs
 import io.github.acidefluorhydrique.mapconquer.units.Commander
 
@@ -87,9 +88,15 @@ object Progress {
         return true
     }
 
-    /** 戰役關卡的解鎖規則在 [CampaignOrder]；這裡只負責把星等讀出來。 */
+    /**
+     * 戰役關卡的解鎖規則在 [CampaignOrder]；這裡只負責把星等讀出來。
+     * debug 版每一關都開著，不必先打過前面的就能試玩。
+     */
     fun isScenarioUnlocked(context: Context, scenarios: List<Scenario>, index: Int): Boolean =
-        CampaignOrder.isUnlocked(scenarios, index) { starsFor(context, it) }
+        isDebugBuild(context) || CampaignOrder.isUnlocked(scenarios, index) { starsFor(context, it) }
+
+    private fun isDebugBuild(context: Context): Boolean =
+        context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
 
     const val MEDALS_PER_STAR = 3
 }

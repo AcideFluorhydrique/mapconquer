@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 AcideFluorhydrique
+    SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 跟正式版裝在同一台裝置上時，桌面上要分得出哪個是哪個。 -->
+    <application
+        android:label="MapConquer Debug"
+        tools:replace="android:label" />
+</manifest>
