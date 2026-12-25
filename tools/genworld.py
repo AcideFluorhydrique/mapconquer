@@ -842,8 +842,10 @@ def event_line(built, mission, event, owners):
 
     def condition(text):
         a = text.split(":")
-        if a[0] == "HELD":
-            return "HELD:%s:%s" % (nation(a[1]), ids(a[2]))
+        if a[0] in ("HELD", "OWNS"):
+            return "%s:%s:%s" % (a[0], nation(a[1]), ids(a[2]))
+        if a[0] == "OWNSGOAL":
+            nation(a[1])
         if a[0] == "CHOSE" and a[1] not in choices:
             fail("%s 不是這一關的選擇題" % a[1])
         if a[0] == "FEWER":

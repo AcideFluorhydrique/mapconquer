@@ -16,6 +16,12 @@ sealed class StoryCondition {
     /** [code] 或它的盟友握有這些省份的全部。 */
     class Held(val code: String, val provinces: IntArray) : StoryCondition()
 
+    /** 這些省份全部在 [code] 自己手上，盟友的不算。 */
+    class Owned(val code: String, val provinces: IntArray) : StoryCondition()
+
+    /** 至少有一個要攻佔的目標，是盟友 [code] 佔走的。拿來寫「盟友不肯交出來」。 */
+    class OwnsGoal(val code: String) : StoryCondition()
+
     /** [code] 剩下的 [kind] 少於 [count] 支。拿來寫「某艘軍艦沉了」。 */
     class Fewer(val code: String, val kind: UnitKind, val count: Int) : StoryCondition()
 
@@ -126,6 +132,17 @@ internal object Story {
         is StoryCondition.Held -> {
             val nation = session.nationByCode(condition.code)
             nation != null && condition.provinces.all { session.isHeldBySideOf(it, nation.id) }
+        }
+        is StoryCondition.Owned -> {
+            val nation = session.nationByCode(condition.code)
+            nation != null && condition.provinces.all { session.provinceOwner[it] == nation.id }
+        }
+        is StoryCondition.OwnsGoal -> {
+            val nation = session.nationByCode(condition.code)
+            nation != null && session.objectives.any { goal ->
+                goal.type == ObjectiveType.CAPTURE_PROVINCES &&
+                    goal.provinces.any { session.provinceOwner[it] == nation.id }
+            }
         }
         is StoryCondition.Fewer -> {
             val nation = session.nationByCode(condition.code)

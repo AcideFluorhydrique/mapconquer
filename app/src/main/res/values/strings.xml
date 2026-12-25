@@ -408,7 +408,7 @@
     <string name="scn_campaign_ash_antarctica">1997 · Where It Began</string>
     <string name="scn_campaign_ash_antarctica_desc">We sealed that base ourselves ten years ago. Somebody opened it from the inside. Pole and Vostok, with the Soviets beside us this time.</string>
     <string name="scn_campaign_ww2_downfall">1945 · Downfall</string>
-    <string name="scn_campaign_ww2_downfall_desc">The last island chain. Take Kagoshima first, then Tokyo. Four thousand ships are behind you, a burning country is in front of you, and there is a sealed envelope from New Mexico.</string>
+    <string name="scn_campaign_ww2_downfall_desc">The last island chain. Kagoshima first, then Tokyo, and Sapporo before somebody else gets there. Four thousand ships are behind you, a burning country is in front of you, and there is a sealed envelope from New Mexico.</string>
     <string name="story_poland_bzura_title">Counterattack on the Bzura</string>
     <string name="story_poland_bzura">The Polish armies you drove past have turned round and hit your flank. For two days it is their war.</string>
     <string name="story_poland_soviet_title">The Eastern Border</string>
@@ -652,7 +652,7 @@
     <string name="story_dow_nagasaki_title">A Gap in the Clouds</string>
     <string name="story_dow_nagasaki">The cloud opened for twenty seconds. The bomb fell over the valley of Urakami, above the largest cathedral in the Far East. Some of the people there had come from Hiroshima, by train, two days before.</string>
     <string name="story_dow_soviets_title">August Storm</string>
-    <string name="story_dow_soviets">Three months after Berlin, to the day, as promised. The Soviet Union has declared war on Japan. Their landing craft are off Hokkaido, and nobody in Washington remembers offering them that.</string>
+    <string name="story_dow_soviets">Three months after Berlin, to the day, as promised. The Soviet Union has declared war on Japan. Their landing craft are off Hokkaido, and nobody in Washington remembers offering them that. Nor has anyone agreed what happens if they reach one of your objectives first.</string>
     <string name="story_dow_broadcast_title">The Voice on the Radio</string>
     <string name="story_dow_broadcast">At noon the whole country stands in front of its radios. Nobody has ever heard this voice before. \"We have resolved to endure the unendurable and suffer what is insufferable.\" Some officers tried to steal the recording last night. Some units are still fighting.</string>
     <string name="story_dow_cabinet_title">Three to Three</string>
@@ -661,8 +661,12 @@
     <string name="story_dow_coronet">The second landing, on the long beach east of Tokyo: more divisions than Normandy, brought all the way from Europe. Some of them had already bought tickets home.</string>
     <string name="story_dow_matsushiro_title">Under the Mountains</string>
     <string name="story_dow_matsushiro">Tokyo is empty. The throne, the general staff and the radio station have gone to Matsushiro, where ten kilometres of tunnels were dug under three mountains. You did not know about it. Take Nagano.</string>
+    <string name="story_dow_curtain_title">The Iron Curtain</string>
+    <string name="story_dow_curtain">Japan is beaten. You ask for the city, and the marshal pours you a glass of vodka first. \"The Red Army paid for it in blood. We do not hand back what we have paid for.\" The road-blocks close behind you. The last war ended this morning. The reserve is already going ashore near Hakodate. Take the city back.</string>
     <string name="story_dow_won_title">On the Deck</string>
     <string name="story_dow_won">It takes eighteen minutes to sign. \"It is my earnest hope,\" the general says, \"that a better world shall emerge out of the blood and carnage of the past.\" He hands away the pens. \"These proceedings are closed.\" Then the sun comes out.</string>
+    <string name="story_dow_divided_title">A Line Across Hokkaido</string>
+    <string name="story_dow_divided">A colonel with a ruler and a school atlas has drawn a line across the island. In Wakkanai they are changing the street signs into Russian. The line is only temporary, everyone says. In Berlin they said the same.</string>
     <string name="story_nom_river_title">The River Again</string>
     <string name="story_nom_river">The same river, the same sandhills, and in the grass the wrecks from three summers ago. This time you are on the right side of it.</string>
     <string name="story_nom_trucks_title">Four Thousand Trucks</string>
@@ -853,6 +857,7 @@
     <string name="person_yamashita">Yamashita</string>
     <string name="person_macarthur">MacArthur</string>
     <string name="person_anami">Anami</string>
+    <string name="person_vasilevsky">Vasilevsky</string>
     <string name="person_truman">Truman</string>
 
     <!-- Nations -->

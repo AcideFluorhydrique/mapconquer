@@ -55,6 +55,11 @@ class StoryTest {
                         assertTrue("$where: ${condition.code}", condition.code in codes)
                         assertTrue(where, condition.provinces.isNotEmpty() && condition.provinces.all { it in provinces })
                     }
+                    is StoryCondition.Owned -> {
+                        assertTrue("$where: ${condition.code}", condition.code in codes)
+                        assertTrue(where, condition.provinces.isNotEmpty() && condition.provinces.all { it in provinces })
+                    }
+                    is StoryCondition.OwnsGoal -> assertTrue("$where: ${condition.code}", condition.code in codes)
                     is StoryCondition.Fewer -> assertTrue("$where: ${condition.code}", condition.code in codes)
                     is StoryCondition.Chosen -> assertTrue(
                         "$where: ${condition.event} 不是選擇題",
@@ -268,6 +273,39 @@ class StoryTest {
         s.refreshOutcome()
         assertTrue(s.isHostile(s.id("RUS"), s.id("JPN")))
         assertTrue(s.diplomacy.isAllied(s.id("RUS"), s.id("USA")))
+    }
+
+    /** 二戰接上冷戰：目標城市是蘇聯佔走的，它就不交出來。 */
+    @Test
+    fun `the soviets keep the objective they captured`() {
+        for (difficulty in listOf(Difficulty.RECRUIT, Difficulty.MARSHAL)) {
+            val s = session("campaign_ww2_downfall", difficulty)
+            s.turn = 9
+            s.refreshOutcome()
+            val limit = s.turnLimit
+            s.take("RUS", "sapporo")
+            assertTrue("還有目標沒拿下，盟約還在", s.diplomacy.isAllied(s.id("USA"), s.id("RUS")))
+            s.take("USA", "kagoshima", "tokyo", "nagano")
+            assertEquals("$difficulty: 仗還沒完", SessionStatus.PLAYING, s.status)
+            assertTrue(s.isHostile(s.id("USA"), s.id("RUS")))
+            assertTrue("英國也跟著", s.isHostile(s.id("GBR"), s.id("RUS")))
+            assertTrue(s.turnLimit >= limit + 16)
+            assertFalse("還沒贏，受降要等", "dow_won" in s.firedStory)
+            s.take("USA", "sapporo")
+            assertEquals(SessionStatus.VICTORY, s.status)
+        }
+    }
+
+    @Test
+    fun `the soviets stay friendly if they took no objective`() {
+        val s = session("campaign_ww2_downfall", Difficulty.RECRUIT)
+        s.turn = 9
+        s.refreshOutcome()
+        s.take("RUS", "wakkanai")
+        s.take("USA", "kagoshima", "tokyo", "sapporo")
+        assertEquals(SessionStatus.VICTORY, s.status)
+        assertFalse("dow_curtain" in s.firedStory)
+        assertTrue("北海道還是被劃了一條線", "dow_divided" in s.firedStory)
     }
 
     /** 盟友攻下的目標也算數，盟友的城又不能打 —— 不算的話那一關就再也贏不了。 */

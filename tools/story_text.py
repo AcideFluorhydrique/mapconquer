@@ -202,9 +202,9 @@ STORY_TEXT = {
         "那座基地是我们十年前亲手封起来的。有人从里面把它打开了。南极点与东方站，这一次苏联跟我们并肩。"),
     "scn_campaign_ww2_downfall": ("1945 · Downfall", "1945 · 登陸日本", "1945 · 登陆日本"),
     "scn_campaign_ww2_downfall_desc": (
-        "The last island chain. Take Kagoshima first, then Tokyo. Four thousand ships are behind you, a burning country is in front of you, and there is a sealed envelope from New Mexico.",
-        "最後一串島嶼。先拿下鹿兒島，再打進東京。你背後有四千艘船，前面是一個把自己燒光的國家，手上還有一封新墨西哥州來的密函。",
-        "最后一串岛屿。先拿下鹿儿岛，再打进东京。你背后有四千艘船，前面是一个把自己烧光的国家，手上还有一封新墨西哥州来的密函。"),
+        "The last island chain. Kagoshima first, then Tokyo, and Sapporo before somebody else gets there. Four thousand ships are behind you, a burning country is in front of you, and there is a sealed envelope from New Mexico.",
+        "最後一串島嶼。先拿下鹿兒島，再打進東京，還有札幌 —— 要趕在別人之前。你背後有四千艘船，前面是一個把自己燒光的國家，手上還有一封新墨西哥州來的密函。",
+        "最后一串岛屿。先拿下鹿儿岛，再打进东京，还有札幌 —— 要赶在别人之前。你背后有四千艘船，前面是一个把自己烧光的国家，手上还有一封新墨西哥州来的密函。"),
     "story_poland_bzura_title": ("Counterattack on the Bzura", "布楚拉河反擊", "布祖拉河反击"),
     "story_poland_bzura": (
         "The Polish armies you drove past have turned round and hit your flank. For two days it is their war.",
@@ -812,9 +812,9 @@ STORY_TEXT = {
         "云只开了二十秒。炸弹落在浦上的山谷，底下是远东最大的教堂。那里有些人，是两天前才从广岛搭火车过来的。"),
     "story_dow_soviets_title": ("August Storm", "八月風暴", "八月风暴"),
     "story_dow_soviets": (
-        "Three months after Berlin, to the day, as promised. The Soviet Union has declared war on Japan. Their landing craft are off Hokkaido, and nobody in Washington remembers offering them that.",
-        "柏林之後整整三個月，說到做到。蘇聯對日本宣戰了。他們的登陸艇已經到了北海道外海，而華盛頓沒有人記得答應過這件事。",
-        "柏林之后整整三个月，说到做到。苏联对日本宣战了。他们的登陆艇已经到了北海道外海，而华盛顿没有人记得答应过这件事。"),
+        "Three months after Berlin, to the day, as promised. The Soviet Union has declared war on Japan. Their landing craft are off Hokkaido, and nobody in Washington remembers offering them that. Nor has anyone agreed what happens if they reach one of your objectives first.",
+        "柏林之後整整三個月，說到做到。蘇聯對日本宣戰了。他們的登陸艇已經到了北海道外海，而華盛頓沒有人記得答應過這件事。也沒有人談過，要是你的目標被他們先拿下，該怎麼算。",
+        "柏林之后整整三个月，说到做到。苏联对日本宣战了。他们的登陆艇已经到了北海道外海，而华盛顿没有人记得答应过这件事。也没有人谈过，要是你的目标被他们先拿下，该怎么算。"),
     "story_dow_broadcast_title": ("The Voice on the Radio", "收音機裡的聲音", "收音机里的声音"),
     "story_dow_broadcast": (
         "At noon the whole country stands in front of its radios. Nobody has ever heard this voice before. \"We have resolved to endure the unendurable and suffer what is insufferable.\" Some officers tried to steal the recording last night. Some units are still fighting.",
@@ -835,11 +835,21 @@ STORY_TEXT = {
         "Tokyo is empty. The throne, the general staff and the radio station have gone to Matsushiro, where ten kilometres of tunnels were dug under three mountains. You did not know about it. Take Nagano.",
         "東京是空的。御座、大本營和電臺都搬到了松代，那裡的三座山底下，早就挖好了十公里長的地道。你事前完全不知道。拿下長野。",
         "东京是空的。御座、大本营和电台都搬到了松代，那里的三座山底下，早就挖好了十公里长的地道。你事前完全不知道。拿下长野。"),
+    "story_dow_curtain_title": ("The Iron Curtain", "鐵幕", "铁幕"),
+    "story_dow_curtain": (
+        "Japan is beaten. You ask for the city, and the marshal pours you a glass of vodka first. \"The Red Army paid for it in blood. We do not hand back what we have paid for.\" The road-blocks close behind you. The last war ended this morning. The reserve is already going ashore near Hakodate. Take the city back.",
+        "日本已經戰敗了。你來接收那座城，元帥先替你倒了一杯伏特加。「這座城是紅軍用血換來的。付過帳的東西，我們不會還。」你身後的路障一道一道關上。上一場戰爭，今天早上才結束。預備隊已經在函館附近上岸了。把城搶回來。",
+        "日本已经战败了。你来接收那座城，元帅先替你倒了一杯伏特加。「这座城是红军用血换来的。付过帐的东西，我们不会还。」你身后的路障一道一道关上。上一场战争，今天早上才结束。预备队已经在函馆附近上岸了。把城抢回来。"),
     "story_dow_won_title": ("On the Deck", "甲板上", "甲板上"),
     "story_dow_won": (
         "It takes eighteen minutes to sign. \"It is my earnest hope,\" the general says, \"that a better world shall emerge out of the blood and carnage of the past.\" He hands away the pens. \"These proceedings are closed.\" Then the sun comes out.",
         "簽字只花了十八分鐘。「我衷心希望，」將軍說，「從過去的鮮血與屠殺之中，會誕生一個更好的世界。」他把用過的筆一枝一枝送了出去。「儀式到此結束。」這時候，太陽出來了。",
         "签字只花了十八分钟。「我衷心希望，」将军说，「从过去的鲜血与屠杀之中，会诞生一个更好的世界。」他把用过的笔一枝一枝送了出去。「仪式到此结束。」这时候，太阳出来了。"),
+    "story_dow_divided_title": ("A Line Across Hokkaido", "北海道的一條線", "北海道的一条线"),
+    "story_dow_divided": (
+        "A colonel with a ruler and a school atlas has drawn a line across the island. In Wakkanai they are changing the street signs into Russian. The line is only temporary, everyone says. In Berlin they said the same.",
+        "一位上校拿著尺和一本學生地圖集，在島上畫了一條線。稚內的路牌正在換成俄文。大家都說那條線只是暫時的。在柏林，他們也是這麼說的。",
+        "一位上校拿着尺和一本学生地图集，在岛上画了一条线。稚内的路牌正在换成俄文。大家都说那条线只是暂时的。在柏林，他们也是这么说的。"),
     "story_nom_river_title": ("The River Again", "又是這條河", "又是这条河"),
     "story_nom_river": (
         "The same river, the same sandhills, and in the grass the wrecks from three summers ago. This time you are on the right side of it.",
@@ -1279,6 +1289,7 @@ STORY_TEXT = {
     "person_yamashita": ("Yamashita", "山下奉文", "山下奉文"),
     "person_macarthur": ("MacArthur", "麥克阿瑟", "麦克阿瑟"),
     "person_anami": ("Anami", "阿南惟幾", "阿南惟几"),
+    "person_vasilevsky": ("Vasilevsky", "華西列夫斯基", "华西列夫斯基"),
     "person_truman": ("Truman", "杜魯門", "杜鲁门"),
 }
 
@@ -1304,5 +1315,6 @@ PEOPLE = {
     "yamashita",
     "macarthur",
     "anami",
+    "vasilevsky",
     "truman",
 }

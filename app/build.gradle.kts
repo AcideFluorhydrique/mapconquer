@@ -51,6 +51,10 @@ android {
 // 征服的平衡模擬（ConquestSimulation）平常不跑；要跑時用 -Dmapconquer.simulate=true，
 // 這幾個屬性得轉交給執行測試的那個 JVM，不然它看不到。
 tasks.withType<Test>().configureEach {
+    // 測試直接從原始碼目錄讀地圖、劇本與字串。Gradle 自己看不出來，不宣告的話，
+    // 只改了劇本再跑一次會直接沿用上一次的結果。
+    inputs.dir("src/main/assets").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir("src/main/res").withPathSensitivity(PathSensitivity.RELATIVE)
     for (key in listOf(
         "mapconquer.simulate",
         "mapconquer.simulate.scenarios",

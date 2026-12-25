@@ -226,6 +226,8 @@ object ScenarioLoader {
                 "FROM" -> StoryCondition.FromTurn(number(a[1]))
                 "UNTIL" -> StoryCondition.UntilTurn(number(a[1]))
                 "HELD" -> StoryCondition.Held(a[1], expandRanges(a[2]))
+                "OWNS" -> StoryCondition.Owned(a[1], expandRanges(a[2]))
+                "OWNSGOAL" -> StoryCondition.OwnsGoal(a[1])
                 "FEWER" -> StoryCondition.Fewer(a[1], kind(a[2]), number(a[3]))
                 "CHOSE" -> StoryCondition.Chosen(a[1])
                 "WON" -> StoryCondition.Won

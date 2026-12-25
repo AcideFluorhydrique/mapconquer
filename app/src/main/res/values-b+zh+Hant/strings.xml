@@ -408,7 +408,7 @@
     <string name="scn_campaign_ash_antarctica">1997 · 一切開始的地方</string>
     <string name="scn_campaign_ash_antarctica_desc">那座基地是我們十年前親手封起來的。有人從裡面把它打開了。南極點與東方站，這一次蘇聯跟我們並肩。</string>
     <string name="scn_campaign_ww2_downfall">1945 · 登陸日本</string>
-    <string name="scn_campaign_ww2_downfall_desc">最後一串島嶼。先拿下鹿兒島，再打進東京。你背後有四千艘船，前面是一個把自己燒光的國家，手上還有一封新墨西哥州來的密函。</string>
+    <string name="scn_campaign_ww2_downfall_desc">最後一串島嶼。先拿下鹿兒島，再打進東京，還有札幌 —— 要趕在別人之前。你背後有四千艘船，前面是一個把自己燒光的國家，手上還有一封新墨西哥州來的密函。</string>
     <string name="story_poland_bzura_title">布楚拉河反擊</string>
     <string name="story_poland_bzura">你甩在身後的波蘭部隊掉過頭來，打在你的側翼上。有兩天的時間，這場仗是他們的。</string>
     <string name="story_poland_soviet_title">東邊的國境</string>
@@ -652,7 +652,7 @@
     <string name="story_dow_nagasaki_title">雲縫</string>
     <string name="story_dow_nagasaki">雲只開了二十秒。炸彈落在浦上的山谷，底下是遠東最大的教堂。那裡有些人，是兩天前才從廣島搭火車過來的。</string>
     <string name="story_dow_soviets_title">八月風暴</string>
-    <string name="story_dow_soviets">柏林之後整整三個月，說到做到。蘇聯對日本宣戰了。他們的登陸艇已經到了北海道外海，而華盛頓沒有人記得答應過這件事。</string>
+    <string name="story_dow_soviets">柏林之後整整三個月，說到做到。蘇聯對日本宣戰了。他們的登陸艇已經到了北海道外海，而華盛頓沒有人記得答應過這件事。也沒有人談過，要是你的目標被他們先拿下，該怎麼算。</string>
     <string name="story_dow_broadcast_title">收音機裡的聲音</string>
     <string name="story_dow_broadcast">正午，全國的人站在收音機前面。這個聲音，從來沒有人聽過。「忍其所難忍，耐其所難耐。」昨天晚上，有幾個軍官想把錄音盤搶走。有些部隊還在打。</string>
     <string name="story_dow_cabinet_title">三比三</string>
@@ -661,8 +661,12 @@
     <string name="story_dow_coronet">第二次登陸，在東京東邊那片長長的海灘上。部隊比諾曼第還多，從歐洲一路載過來。其中有些人，本來已經買好了回家的票。</string>
     <string name="story_dow_matsushiro_title">山底下</string>
     <string name="story_dow_matsushiro">東京是空的。御座、大本營和電臺都搬到了松代，那裡的三座山底下，早就挖好了十公里長的地道。你事前完全不知道。拿下長野。</string>
+    <string name="story_dow_curtain_title">鐵幕</string>
+    <string name="story_dow_curtain">日本已經戰敗了。你來接收那座城，元帥先替你倒了一杯伏特加。「這座城是紅軍用血換來的。付過帳的東西，我們不會還。」你身後的路障一道一道關上。上一場戰爭，今天早上才結束。預備隊已經在函館附近上岸了。把城搶回來。</string>
     <string name="story_dow_won_title">甲板上</string>
     <string name="story_dow_won">簽字只花了十八分鐘。「我衷心希望，」將軍說，「從過去的鮮血與屠殺之中，會誕生一個更好的世界。」他把用過的筆一枝一枝送了出去。「儀式到此結束。」這時候，太陽出來了。</string>
+    <string name="story_dow_divided_title">北海道的一條線</string>
+    <string name="story_dow_divided">一位上校拿著尺和一本學生地圖集，在島上畫了一條線。稚內的路牌正在換成俄文。大家都說那條線只是暫時的。在柏林，他們也是這麼說的。</string>
     <string name="story_nom_river_title">又是這條河</string>
     <string name="story_nom_river">同一條河，同一片沙丘，草裡還有三年前夏天的殘骸。這一次你在河的對的那一邊。</string>
     <string name="story_nom_trucks_title">四千輛卡車</string>
@@ -853,6 +857,7 @@
     <string name="person_yamashita">山下奉文</string>
     <string name="person_macarthur">麥克阿瑟</string>
     <string name="person_anami">阿南惟幾</string>
+    <string name="person_vasilevsky">華西列夫斯基</string>
     <string name="person_truman">杜魯門</string>
 
     <!-- Nations -->

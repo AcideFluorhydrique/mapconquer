@@ -454,7 +454,7 @@ mission("ww2_coral_sea", "ww2_pacific", "ALLIES", 213, "coral_sea_1942", 1942, "
             ("cor_track", HARD, "JPN", "FROM:8", "SPAWN:JPN:MTN:3:2:3:lae"),
         ])
 mission("ww2_downfall", "ww2_pacific", "ALLIES", 215, "japan_1945", 1945, "USA",
-        attack(38, "kagoshima", "tokyo"),
+        attack(42, "kagoshima", "tokyo", "sapporo"),
         {"AXIS": ["JPN"], "ALLIES": ["USA", "GBR"]},
         {"USA": "MAR 4 6, INF 3 3 2, SUP 1 1, TRN 3 8, CV 4 3, BB 3 2, CA 3 3, DD 3 4",
          "GBR": "INF 3 2, TRN 2 2, CV 3 1, CA 3 1, DD 3 2",
@@ -475,7 +475,7 @@ mission("ww2_downfall", "ww2_pacific", "ALLIES", 215, "japan_1945", 1945, "USA",
             ("dow_second", EASY, "USA/truman", "CHOSE:dow_bomb&FROM:8", "CHOICE;BLAST:nagasaki;MORALE:JPN:-1:4"),
             ("dow_nagasaki", EASY, "JPN", "CHOSE:dow_second", ""),
             ("dow_soviets", EASY, "RUS", "FROM:9",
-             "JOIN:RUS:ALLIES:AGGRESSIVE;SPAWN:RUS:INF:3:2:3:@141.8/44.2;SPAWN:RUS:ARM:3:1:2:@141.8/44.2;SPAWN:RUS:SUP:1:1:1:@141.8/44.2"),
+             "JOIN:RUS:ALLIES:AGGRESSIVE;SPAWN:RUS:INF:3:2:4:@141.8/44.2;SPAWN:RUS:ARM:3:2:2:@141.8/44.2;SPAWN:RUS:ART:3:1:2:@141.8/44.2;SPAWN:RUS:SUP:1:1:1:@141.8/44.2"),
             ("dow_broadcast", EASY, "JPN", "CHOSE:dow_second&FROM:10", "MORALE:JPN:-2:6;FUNDS:JPN:-800"),
             ("dow_cabinet", EASY, "JPN", "HELD:USA:osaka,fukuoka", "MORALE:JPN:-2:5;FUNDS:JPN:-500"),
             ("dow_coronet", EASY, "USA", "FROM:13&HELD:USA:kagoshima",
@@ -483,7 +483,13 @@ mission("ww2_downfall", "ww2_pacific", "ALLIES", 215, "japan_1945", 1945, "USA",
              "SPAWN:USA:SUP:1:1:1:@140.5/35.4"),
             ("dow_matsushiro", HARD, "JPN/anami", "WON",
              "SPAWN:JPN:INF:3:2:3:nagano;SPAWN:JPN:ART:3:1:2:nagano;GOAL:CAPTURE_PROVINCES:nagano;EXTEND:10"),
+            # 目標城市是蘇聯佔走的：它不交出來。翻臉之後那座城不再算「我方」，原本的目標自己就變回未完成。
+            ("dow_curtain", EASY, "RUS/vasilevsky", "WON&OWNSGOAL:RUS",
+             "JOIN:RUS:EAST:AGGRESSIVE;FUNDS:RUS:600;SPAWN:RUS:ARM:3:1:3:vladivostok;SPAWN:RUS:INF:3:2:2:@141.8/44.2;"
+             "SPAWN:USA:MAR:4:2:4:@140.6/42.0;SPAWN:USA:ARM:3:2:3:@140.6/42.0;SPAWN:USA:ART:3:1:2:@140.6/42.0;"
+             "SPAWN:USA:SUP:1:1:1:@140.6/42.0;EXTEND:16"),
             ("dow_won", EASY, "USA/macarthur", "WON", ""),
+            ("dow_divided", EASY, "RUS", "WON&OWNS:RUS:wakkanai", ""),
         ])
 
 # ---- 冷戰 · 東方 ----
