@@ -35,7 +35,18 @@ trap finish EXIT
 
 shot() { adb exec-out screencap -p > "$shots/$1.png"; }
 tap() { adb shell input tap "$1" "$2"; sleep 2; }
-save() { adb shell run-as "$app" cat files/session.save 2>/dev/null || true; }
+# 舊版模擬器上 adb 偶爾會回傳空的或不完整的內容，所以連讀兩次一樣才算數。
+# 存檔真的不對的話，讀幾次都一樣不對，不會因此漏掉。
+save() {
+    local last="" now
+    for _ in 1 2 3 4 5; do
+        now=$(adb shell run-as "$app" cat files/session.save 2>/dev/null || true)
+        if [ -n "$now" ] && [ "$now" = "$last" ]; then break; fi
+        last=$now
+        sleep 0.3
+    done
+    printf '%s\n' "$now"
+}
 
 # 只算這個 app 的閃退；剛開機的模擬器上，別的系統程序也會自己倒。
 crashed() { adb logcat -b crash -d | grep -q "Process: $app"; }
@@ -89,7 +100,9 @@ alive 讀檔
 shot 6-restored
 adb shell input keyevent KEYCODE_HOME
 sleep 3
-[ "$(save)" = "$before" ] || fail "讀檔再存檔，內容不一樣了"
+printf '%s\n' "$before" > "$shots/before.save"
+save > "$shots/after.save"
+diff "$shots/before.save" "$shots/after.save" || fail "讀檔再存檔，內容不一樣了"
 
 # 結束回合，等 AI 走完。輪回玩家時會自動存檔，存檔裡的回合數就是證據。
 launch
