@@ -47,9 +47,12 @@ save() {
     done
     printf '%s\n' "$now"
 }
+# 存檔裡有沒有這一行。先整份讀完再找：直接接管線的話，grep -q 一找到就關掉管線，
+# 還在寫的那一頭會失敗，pipefail 就把「找到了」當成失敗。
+saved() { grep -q "$1" <<< "$(save)"; }
 
 # 只算這個 app 的閃退；剛開機的模擬器上，別的系統程序也會自己倒。
-crashed() { adb logcat -b crash -d | grep -q "Process: $app"; }
+crashed() { grep -q "Process: $app" <<< "$(adb logcat -b crash -d)"; }
 
 alive() {
     adb shell pidof "$app" > /dev/null || fail "$1：程序不在了"
@@ -86,7 +89,7 @@ shot 4-game
 # 切到背景要存檔，然後模擬系統把背景程序收掉。
 adb shell input keyevent KEYCODE_HOME
 sleep 3
-save | grep -q '^turn 1' || fail "切到背景之後沒有存檔"
+saved '^turn 1' || fail "切到背景之後沒有存檔"
 before=$(save)
 adb shell am kill "$app"
 sleep 2
@@ -108,10 +111,10 @@ diff "$shots/before.save" "$shots/after.save" || fail "讀檔再存檔，內容�
 launch
 tap 1798 54
 for _ in $(seq 1 60); do
-    if save | grep -q '^turn 2'; then break; fi
+    if saved '^turn 2'; then break; fi
     sleep 2
 done
-save | grep -q '^turn 2' || fail "結束回合之後 AI 沒有走完"
+saved '^turn 2' || fail "結束回合之後 AI 沒有走完"
 alive 第二回合
 shot 7-turn-2
 
@@ -121,7 +124,7 @@ adb shell input keyevent KEYCODE_HOME
 sleep 3
 adb shell am force-stop "$app"
 adb shell run-as "$app" sed -i -e "'s/^turn .*/turn 7/'" -e "'s/^difficulty .*/difficulty COMMANDER/'" files/session.save
-save | grep -q '^turn 7' || fail "存檔沒有改成功"
+saved '^turn 7' || fail "存檔沒有改成功"
 launch
 tap 960 356    # 繼續
 sleep 3
@@ -131,8 +134,8 @@ for _ in 1 2 3 4; do tap 960 540; done   # 一則一則看完
 shot 9-after-story
 adb shell input keyevent KEYCODE_HOME
 sleep 3
-save | grep -q '^story .*poland_soviet' || fail "第 7 回合蘇聯沒有參戰"
-! save | grep -q '^unread' || fail "點過的劇情還留在待看清單"
+saved '^story .*poland_soviet' || fail "第 7 回合蘇聯沒有參戰"
+! saved '^unread' || fail "點過的劇情還留在待看清單"
 launch
 
 # 選擇題：載入停在核彈抉擇的存檔（StoryTest 產生的），點旁邊不能跳過，按鈕要有作用。
@@ -151,7 +154,7 @@ adb shell input keyevent KEYCODE_BACK
 sleep 1
 adb shell input keyevent KEYCODE_HOME
 sleep 3
-save | grep -q '^unread dow_bomb' || fail "選擇題沒選就被跳過了"
+saved '^unread dow_bomb' || fail "選擇題沒選就被跳過了"
 launch
 tap 960 356
 sleep 3
@@ -159,7 +162,7 @@ tap 1250 750   # 投下
 shot 11-chosen
 adb shell input keyevent KEYCODE_HOME
 sleep 3
-save | grep -q '^chosen dow_bomb' || fail "按了選擇題的按鈕，沒有反應"
+saved '^chosen dow_bomb' || fail "按了選擇題的按鈕，沒有反應"
 launch
 tap 960 356
 sleep 2
@@ -179,6 +182,6 @@ adb shell < "$shots/taps.txt"
 sleep 2
 shot 12-random
 alive 亂點
-! adb logcat -d | grep -q "ANR in $app" || fail "亂點時沒有回應"
+! grep -q "ANR in $app" <<< "$(adb logcat -d)" || fail "亂點時沒有回應"
 
 echo "devicesmoke: 開局、存檔、讀檔、結束回合、劇情、選擇題與 250 次亂點都沒有問題。"
