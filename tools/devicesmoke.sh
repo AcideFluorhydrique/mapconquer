@@ -61,7 +61,17 @@ alive() {
 
 launch() {
     adb shell am start -W -n "$app/.MainActivity" > /dev/null
-    sleep 4
+    # 等到視窗拿到焦點、而且真的畫出東西。剛開機的模擬器可能要二十秒，這之前點什麼都會
+    # 落空。空白畫面壓縮之後只有十幾 KB，主選單超過 300 KB。
+    for _ in $(seq 1 60); do
+        if grep -q "mCurrentFocus.*$app/" <<< "$(adb shell dumpsys window)" &&
+            [ "$(adb exec-out screencap -p | wc -c)" -gt 100000 ]; then
+            sleep 2
+            return
+        fi
+        sleep 1
+    done
+    fail "等了一分鐘，畫面還沒出來"
 }
 
 # 畫面大小固定，下面的座標才有意義：介面依畫面高度縮放（core/Ui.kt），
