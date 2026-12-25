@@ -33,8 +33,9 @@ ROW_RATIO = math.sqrt(3.0) / 2.0
 
 POLAND_1939 = {
     "id": "poland_1939",
-    "cols": 50,
-    "lon_min": 12.8, "lon_max": 26.0, "lat_min": 48.8, "lat_max": 55.2,
+    # 東邊畫到明斯克：九月十七日越過國境的蘇軍，得有一條國境可以越過。
+    "cols": 48,
+    "lon_min": 12.8, "lon_max": 28.4, "lat_min": 48.8, "lat_max": 55.2,
     # 只畫打這一仗時真的擋路的幹流；每一條支流都畫的話，五分之一的陸地會變成河。
     "rivers": ["Vistula", "Oder", "Warta", "Bug", "Zakhidnyy Buh", "Narew", "San", "Bzura"],
     "cities": [
@@ -53,6 +54,9 @@ POLAND_1939 = {
         ("prov_radom",         21.15, 51.40, 1, "POL", "Radom", "拉多姆", "拉多姆"),
         ("prov_przemysl",      22.77, 49.78, 1, "POL", "Przemysl", "普熱梅希爾", "普热梅希尔"),
         ("prov_grodno",        23.83, 53.68, 1, "POL", "Grodno", "格羅德諾", "格罗德诺"),
+        ("prov_baranowicze",   26.02, 53.13, 1, "POL", "Baranowicze", "巴拉諾維奇", "巴拉诺维奇"),
+        ("prov_pinsk",         26.09, 52.11, 1, "POL", "Pinsk", "平斯克", "平斯克"),
+        ("prov_rovno",         26.25, 50.62, 1, "POL", "Rowne", "羅夫諾", "罗夫诺"),
         # ---- 德國（含波希米亞與摩拉維亞保護國） ----
         ("prov_berlin",         13.40, 52.52, 4, "DEU", "Berlin", "柏林", "柏林"),
         ("prov_breslau",        17.03, 51.11, 3, "DEU", "Breslau", "布雷斯勞", "布雷斯劳"),
@@ -73,6 +77,10 @@ POLAND_1939 = {
         ("prov_kaunas",         23.90, 54.90, 2, "LTU", "Kaunas", "考納斯", "考纳斯"),
         ("prov_zilina",         18.74, 49.22, 1, "SVK", "Zilina", "日利納", "日利纳"),
         ("prov_presov",         21.24, 49.00, 1, "SVK", "Presov", "普雷紹夫", "普雷绍夫"),
+        ("prov_minsk",          27.56, 53.90, 3, "RUS", "Minsk", "明斯克", "明斯克"),
+        ("prov_slutsk",         27.55, 53.02, 1, "RUS", "Slutsk", "斯盧茨克", "斯卢茨克"),
+        ("prov_shepetivka",     27.06, 50.18, 1, "RUS", "Shepetovka", "舍佩托夫卡", "舍佩托夫卡"),
+        ("prov_proskurov",      26.98, 49.42, 1, "RUS", "Proskurov", "普羅斯庫羅夫", "普罗斯库罗夫"),
     ],
     "relief": [
         ("h", [(17.8, 49.9), (19.5, 49.85), (21.0, 49.8), (22.8, 49.6), (23.5, 49.3),
@@ -108,7 +116,8 @@ POLAND_1939 = {
         ("f", [(13.6, 52.1), (14.5, 52.0), (14.4, 51.6), (13.5, 51.7)]),       # 施普雷森林
         ("f", [(23.0, 54.4), (24.6, 54.6), (24.6, 53.8), (23.0, 53.8)]),       # 奧古斯圖夫森林
         ("f", [(21.5, 50.5), (22.4, 50.5), (22.4, 50.1), (21.5, 50.1)]),       # 桑多梅日森林
-        ("s", [(23.9, 52.3), (26.0, 52.4), (26.0, 51.4), (24.2, 51.4)]),       # 普里皮亞季沼澤
+        ("s", [(23.9, 52.3), (28.4, 52.4), (28.4, 51.4), (24.2, 51.4)]),       # 普里皮亞季沼澤
+        ("f", [(26.4, 54.6), (28.4, 54.6), (28.4, 53.4), (26.8, 53.4)]),      # 白俄羅斯
         ("s", [(22.3, 53.7), (23.0, 53.6), (22.9, 53.2), (22.2, 53.3)]),       # 別布扎沼澤
     ],
 }
@@ -116,7 +125,7 @@ POLAND_1939 = {
 
 FRANCE_1940 = {
     "id": "france_1940",
-    "cols": 56,
+    "cols": 46,
     "lon_min": -5.5, "lon_max": 10.5, "lat_min": 42.6, "lat_max": 53.6,
     # 原始檔裡有幾條河的名字掉了重音字母（Rhne、Sane），照原樣列。
     "rivers": ["Seine", "Marne", "Maas", "Somme", "Loire", "Rhône", "Rhne", "Saône", "Sane",
@@ -240,9 +249,10 @@ FRANCE_1940 = {
 # 土耳其只剩真正伸進這個範圍的安塔利亞海岸。
 DESERT_1942 = {
     "id": "desert_1942",
-    "cols": 64,
+    "cols": 50,
     "lon_min": 8.2, "lon_max": 33.0, "lat_min": 29.4, "lat_max": 37.6,
     "rivers": ["Nile", "Damietta Branch", "Rosetta Branch", "Suez Canal"],
+    "islets": [(14.51, 35.9)],   # 馬爾他
     "cities": [
         ("prov_cairo",          31.24, 30.04, 4, "GBR", "Cairo", "開羅", "开罗"),
         ("prov_alexandria",     29.92, 31.20, 3, "GBR", "Alexandria", "亞歷山卓", "亚历山大"),
@@ -289,9 +299,10 @@ DESERT_1942 = {
 # 義大利、希臘、英國、土耳其、黎巴嫩都在這片海上，但這一仗沒有他們。
 SUEZ_1956 = {
     "id": "suez_1956",
-    "cols": 78,
+    "cols": 62,
     "lon_min": -1.0, "lon_max": 36.2, "lat_min": 29.3, "lat_max": 37.6,
     "rivers": ["Nile", "Damietta Branch", "Rosetta Branch", "Suez Canal", "Jordan"],
+    "islets": [(14.51, 35.9)],   # 馬爾他
     "cities": [
         ("prov_algiers",     3.06, 36.75, 3, "FRA", "Algiers", "阿爾及爾", "阿尔及尔"),
         ("prov_oran",        -0.63, 35.70, 2, "FRA", "Oran", "奧蘭", "奥兰"),
@@ -336,7 +347,7 @@ SUEZ_1956 = {
 # 蘇聯從庫爾斯克、伏爾加河與列寧格勒打回來。芬蘭、羅馬尼亞、匈牙利是軸心的側翼。
 EAST_FRONT_1943 = {
     "id": "east_front_1943",
-    "cols": 72,
+    "cols": 50,
     "lon_min": 18.4, "lon_max": 45.8, "lat_min": 43.9, "lat_max": 60.6,
     "rivers": ["Vistula", "Bug", "Narew", "San", "Warta", "Neman", "Daugava", "Neva",
                "Dnipro", "Dnepr", "Dnepre", "Prypyat", "Pripyat", "Desna", "Dniester",
@@ -390,12 +401,13 @@ EAST_FRONT_1943 = {
 # 義大利與挪威在圖邊上，這一仗沒有把它們算進北約。
 EUROPE_1985 = {
     "id": "europe_1985",
-    "cols": 80,
+    "cols": 66,
     "lon_min": -4.8, "lon_max": 38.2, "lat_min": 45.3, "lat_max": 60.3,
     "rivers": ["Rhine", "Rhein", "Rhin", "Elbe", "Weser", "Main", "Mosel", "Danube", "Donau",
                "Oder", "Warta", "Vistula", "Bug", "Narew", "Thames", "Seine", "Loire", "Maas",
                "Waal", "Schelde", "Vltava", "Inn", "Isar", "Morava", "Tisa", "Spree",
                "Dnipro", "Dnepr", "Neva", "Daugava", "Neman"],
+    "islets": [(11.16, 56.04)],   # 西蘭島與日德蘭之間的橋
     "cities": [
         ("prov_cologne",      6.96, 50.94, 3, "DEU", "Cologne", "科隆", "科隆"),
         ("prov_hamburg",      9.99, 53.55, 3, "DEU", "Hamburg", "漢堡", "汉堡"),
@@ -475,7 +487,7 @@ EUROPE_1985 = {
 # 1968 年。北越從河內往南打，美國守西貢。寮國卡在中間：繞海岸，或打過去。
 INDOCHINA_1968 = {
     "id": "indochina_1968",
-    "cols": 48,
+    "cols": 36,
     "lon_min": 97.4, "lon_max": 109.6, "lat_min": 8.4, "lat_max": 23.2,
     "rivers": ["Mekong", "Hong", "Chao Phraya", "Tonle Sap", "Ca", "Da", "Mun", "Ping"],
     "cities": [
@@ -522,7 +534,7 @@ INDOCHINA_1968 = {
 # 仰光、爪哇、香港都在同一片海上，所以留在圖裡。
 SOUTH_SEAS_1942 = {
     "id": "south_seas_1942",
-    "cols": 68,
+    "cols": 50,
     "lon_min": 95.2, "lon_max": 126.2, "lat_min": -8.2, "lat_max": 25.8,
     "rivers": ["Mekong", "Hong", "Chao Phraya", "Ayeyarwady", "Chindwin", "Salween",
                "Kapuas", "Barito", "Mahakam", "Cagayan"],
@@ -575,10 +587,11 @@ SOUTH_SEAS_1942 = {
 # 不是舊地圖上湊過來的望加錫。日本守菲律賓、婆羅洲與蘇拉威西。
 PHILIPPINES_1944 = {
     "id": "philippines_1944",
-    "cols": 70,
+    "cols": 50,
     "lon_min": 115.8, "lon_max": 147.8, "lat_min": -10.4, "lat_max": 18.4,
     # 巴里托河在這張圖的西界以外，裁不進來。
     "rivers": ["Cagayan", "Sepik", "Ramu", "Fly", "Mamberamo", "Digul", "Mahakam", "Kayan"],
+    "islets": [(128.3, 2.32), (122.52, 8.15)],   # 摩羅泰；三寶顏半島的地峽
     "cities": [
         ("prov_hollandia",       140.70, -2.53, 1, "USA", "Hollandia", "荷蘭迪亞", "荷兰迪亚"),
         ("prov_morotai",         128.30,  2.32, 1, "USA", "Morotai", "摩羅泰", "莫罗泰"),

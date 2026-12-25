@@ -30,7 +30,7 @@ def cities(text):
 
 # 1941 年 6 月 22 日的東線。從波蘭總督府到斯摩棱斯克，莫斯科不在圖上。
 BARBAROSSA_1941 = {
-    "id": "barbarossa_1941", "cols": 60,
+    "id": "barbarossa_1941", "cols": 46,
     "lon_min": 18.5, "lon_max": 36.8, "lat_min": 46.0, "lat_max": 58.6,
     "rivers": ["Bug", "Narew", "Neman", "Daugava", "Dnipro", "Dnepr", "Pripyat", "Desna", "Dniester",
                "Southern Bug", "Vistula", "San"],
@@ -70,7 +70,7 @@ BARBAROSSA_1941 = {
 }
 
 LENINGRAD_1941 = {
-    "id": "leningrad_1941", "cols": 58, "detail": "10m",
+    "id": "leningrad_1941", "cols": 46, "detail": "10m",
     "lon_min": 26.4, "lon_max": 35.6, "lat_min": 57.6, "lat_max": 61.8,
     "rivers": ["Neva", "Volkhov", "Svir", "Luga", "Narva", "Msta", "Velikaya"],
     "lakes": ["Lake Ladoga", "Lake Peipus", "Lake Onega", "Lake Il'Men'"],
@@ -102,7 +102,7 @@ LENINGRAD_1941 = {
 }
 
 STALINGRAD_1942 = {
-    "id": "stalingrad_1942", "cols": 60,
+    "id": "stalingrad_1942", "cols": 46,
     "lon_min": 38.4, "lon_max": 48.6, "lat_min": 46.2, "lat_max": 51.8,
     "rivers": ["Don", "Volga", "Khopr", "Donets", "Chyr", "Medveditsa", "Sal"],
     "cities": cities("""
@@ -133,7 +133,7 @@ STALINGRAD_1942 = {
 
 # 莫斯科正面。1942 年的「目標莫斯科」、1986 年的「攻破莫斯科」、灰燼戰爭的「莫斯科不退」共用。
 MOSCOW = {
-    "id": "moscow", "cols": 62,
+    "id": "moscow", "cols": 50,
     "lon_min": 30.6, "lon_max": 44.6, "lat_min": 52.4, "lat_max": 58.4,
     "rivers": ["Volga", "Oka", "Dnipro", "Dnepr", "Dnepre", "Desna", "Klyazma"],
     "cities": cities("""
@@ -166,7 +166,7 @@ MOSCOW = {
 
 # 英吉利海峽兩岸。敦克爾克、倫敦、強渡英吉利、諾曼第四關共用。
 CHANNEL = {
-    "id": "channel", "cols": 70, "detail": "10m",
+    "id": "channel", "cols": 56, "detail": "10m",
     "lon_min": -5.4, "lon_max": 5.2, "lat_min": 48.0, "lat_max": 52.9,
     "rivers": ["Thames", "Seine", "Somme", "Marne", "Schelde", "Maas", "Severn"],
     "cities": cities("""
@@ -212,9 +212,10 @@ CHANNEL = {
 }
 
 ITALY_1943 = {
-    "id": "italy_1943", "cols": 56, "detail": "10m",
+    "id": "italy_1943", "cols": 46, "detail": "10m",
     "lon_min": 7.2, "lon_max": 19.2, "lat_min": 35.6, "lat_max": 46.2,
     "rivers": ["Po", "Adige", "Arno", "Tevere", "Volturno"],
+    "islets": [(14.51, 35.9)],   # 馬爾他
     "cities": cities("""
         valletta 14.51 35.90 2 GBR
         tunis 10.18 36.81 3 USA
@@ -254,7 +255,7 @@ ITALY_1943 = {
 }
 
 RHINE_1945 = {
-    "id": "rhine_1945", "cols": 56,
+    "id": "rhine_1945", "cols": 44,
     "lon_min": 3.6, "lon_max": 11.4, "lat_min": 48.2, "lat_max": 53.4,
     "rivers": ["Rhine", "Rhin", "Mosel", "Main", "Maas", "Waal", "Weser", "Ruhr", "Schelde"],
     "cities": cities("""
@@ -298,7 +299,7 @@ RHINE_1945 = {
 }
 
 BERLIN_1945 = {
-    "id": "berlin_1945", "cols": 58,
+    "id": "berlin_1945", "cols": 50,
     "lon_min": 9.8, "lon_max": 16.4, "lat_min": 50.6, "lat_max": 54.0,
     "rivers": ["Elbe", "Oder", "Spree", "Luzicka Nisa", "Saale", "Warta"],
     "cities": cities("""
@@ -338,30 +339,32 @@ BERLIN_1945 = {
                ("h", [(9.8, 51.2), (13.2, 50.9), (16.4, 51.0), (16.4, 50.6), (9.8, 50.6)])],
 }
 
+# 只畫主群島與它北邊的海：機動部隊就是從那裡放飛機的。中途島太遠，畫進來的話
+# 日本艦隊開局要先趕三四個回合的路。日本在圖上的據點是法國軍艦暗沙 ——
+# 1942 年日本的飛行艇真的在那裡由潛艇加過油，再去炸檀香山（K 作戰）。尼華島是架空的前進據點。
 HAWAII_1941 = {
-    "id": "hawaii_1941", "cols": 66, "detail": "10m",
-    "lon_min": -178.6, "lon_max": -153.6, "lat_min": 17.6, "lat_max": 30.4,
+    "id": "hawaii_1941", "cols": 46, "detail": "10m",
+    "lon_min": -167.2, "lon_max": -154.0, "lat_min": 18.4, "lat_max": 25.6,
     "rivers": [],
-    # 環礁與它的礁盤：一格站不下一支登陸部隊，所以中途島與法國軍艦暗沙各給幾格。
-    "islets": [(-177.37, 28.21), (-176.99, 28.21), (-177.75, 28.21), (-177.18, 27.88), (-177.56, 27.88),
-               (-166.28, 23.87), (-165.90, 23.87), (-166.09, 23.54), (-161.92, 23.06),
-               (-170.70, 25.70), (-170.32, 25.70)],
+    # 環礁：一格站不下一支登陸部隊，所以給幾格。
+    "islets": [(-166.28, 23.87), (-165.95, 23.87), (-166.10, 23.62), (-166.40, 23.62), (-166.10, 24.10),
+               (-165.80, 24.10), (-165.80, 23.62),
+               (-161.92, 23.06), (-161.63, 23.06), (-162.20, 23.06), (-161.78, 22.80)],
     "cities": cities("""
         honolulu -157.86 21.31 4 USA
         hilo -155.09 19.72 1 USA; Hilo; 希洛; 希洛
         kahului -156.47 20.89 1 USA; Kahului; 卡胡盧伊; 卡胡卢伊
         lihue -159.37 21.98 1 USA; Lihue; 利胡埃; 利胡埃
-        french_frigate -166.28 23.87 1 USA; French Frigate Shoals; 法國軍艦暗沙; 法国军舰暗沙
-        midway -177.37 28.21 3 JPN
-        laysan -170.70 25.70 1 JPN; Laysan; 萊桑島; 莱桑岛
+        nihoa -161.92 23.06 1 JPN; Nihoa; 尼華島; 尼华岛
+        french_frigate -166.28 23.87 2 JPN; French Frigate Shoals; 法國軍艦暗沙; 法国军舰暗沙
     """),
-    "cover": [("j", [(-160.6, 22.4), (-154.6, 22.4), (-154.6, 18.8), (-160.6, 18.8)]),
-              (".", [(-158.3, 21.6), (-157.6, 21.6), (-157.6, 21.2), (-158.3, 21.2)])],
+    "cover": [("j", [(-160.6, 22.4), (-154.0, 22.4), (-154.0, 18.4), (-160.6, 18.4)]),
+              (".", [(-158.3, 21.7), (-157.6, 21.7), (-157.6, 21.2), (-158.3, 21.2)])],
     "relief": [("h", [(-155.9, 20.2), (-155.2, 20.1), (-155.3, 19.2), (-155.8, 19.2)])],
 }
 
 PHILIPPINES_1941 = {
-    "id": "philippines_1941", "cols": 48, "detail": "10m",
+    "id": "philippines_1941", "cols": 38, "detail": "10m",
     "lon_min": 116.4, "lon_max": 127.6, "lat_min": 5.2, "lat_max": 25.6,
     "rivers": ["Cagayan"],
     "cities": cities("""
@@ -390,7 +393,7 @@ PHILIPPINES_1941 = {
 }
 
 CORAL_SEA_1942 = {
-    "id": "coral_sea_1942", "cols": 66,
+    "id": "coral_sea_1942", "cols": 50,
     "lon_min": 140.6, "lon_max": 163.2, "lat_min": -24.4, "lat_max": -1.0,
     "rivers": ["Sepik", "Fly", "Ramu", "Burdekin"],
     "cities": cities("""
@@ -410,7 +413,7 @@ CORAL_SEA_1942 = {
         rockhampton 150.51 -23.38 2 AUS; Rockhampton; 洛坎普頓; 罗克汉普顿
         new_caledonia 163.0 -20.1 1 USA; New Caledonia; 新喀里多尼亞; 新喀里多尼亚
     """),
-    "islets": [(163.0, -20.1), (162.66, -20.1), (162.8, -20.4)],
+    "islets": [(150.8, -2.57), (151.2, -2.9), (163.0, -20.1), (162.66, -20.1), (162.8, -20.4)],
     "cover": [("j", [(140.0, 0.0), (163.5, 0.0), (163.5, -12.0), (140.0, -12.0)]),
               ("j", [(142.0, -10.4), (146.4, -15.0), (146.2, -18.6), (145.0, -18.0), (142.4, -13.0)]),
               ("d", [(140.0, -19.0), (144.0, -19.0), (144.0, -24.6), (140.0, -24.6)]),
@@ -421,7 +424,7 @@ CORAL_SEA_1942 = {
 }
 
 NOMONHAN = {
-    "id": "nomonhan", "cols": 60,
+    "id": "nomonhan", "cols": 48,
     "lon_min": 111.6, "lon_max": 126.0, "lat_min": 44.0, "lat_max": 52.8,
     "rivers": ["Argun’", "Hailar", "Herlen", "Onon", "Shilka", "Nen", "Songhua", "Heilong Jiang"],
     "lakes": ["Hulun Nuur"],
@@ -451,7 +454,7 @@ NOMONHAN = {
 }
 
 WEST_COAST = {
-    "id": "west_coast", "cols": 58,
+    "id": "west_coast", "cols": 44,
     "lon_min": -128.4, "lon_max": -110.8, "lat_min": 31.0, "lat_max": 50.4,
     "rivers": ["Columbia", "Sacramento", "San Joaquin", "Snake", "Colorado", "Willamette"],
     "lakes": ["Great Salt Lake"],
@@ -487,7 +490,7 @@ WEST_COAST = {
 
 # 從洛磯山到大西洋。「高堡」與「紅色帝國」共用。
 NORTH_AMERICA = {
-    "id": "north_america", "cols": 84,
+    "id": "north_america", "cols": 68,
     "lon_min": -108.6, "lon_max": -62.6, "lat_min": 22.6, "lat_max": 50.4,
     "rivers": ["Mississippi", "Missouri", "Ohio", "Arkansas", "Rio Grande", "St. Lawrence", "Hudson",
                "Red", "Platte", "Tennessee"],
@@ -538,7 +541,7 @@ NORTH_AMERICA = {
 
 # 廈門灣。一格兩公里，是所有戰區裡最小的一張。
 KINMEN_1949 = {
-    "id": "kinmen_1949", "cols": 58, "detail": "10m",
+    "id": "kinmen_1949", "cols": 48, "detail": "10m",
     "lon_min": 117.86, "lon_max": 118.84, "lat_min": 24.22, "lat_max": 24.82,
     "rivers": [],
     "cities": cities("""
@@ -565,7 +568,7 @@ KINMEN_1949 = {
 }
 
 KOREA_1950 = {
-    "id": "korea_1950", "cols": 50, "detail": "10m",
+    "id": "korea_1950", "cols": 40, "detail": "10m",
     "lon_min": 123.6, "lon_max": 131.6, "lat_min": 33.0, "lat_max": 42.8,
     "rivers": ["Yalu", "Han", "Namhan", "Nakdong", "Tumen"],
     "cities": cities("""
@@ -605,7 +608,7 @@ KOREA_1950 = {
 
 # 柏林市區與近郊，一格不到一公里半。柏林圍牆兩邊各一關。
 BERLIN_1961 = {
-    "id": "berlin_1961", "cols": 58,
+    "id": "berlin_1961", "cols": 48,
     "lon_min": 12.80, "lon_max": 14.00, "lat_min": 52.24, "lat_max": 52.80,
     "rivers": ["Spree"],
     "cities": cities("""
@@ -639,7 +642,7 @@ BERLIN_1961 = {
 }
 
 MIDDLE_EAST = {
-    "id": "middle_east", "cols": 62,
+    "id": "middle_east", "cols": 52,
     "lon_min": 29.4, "lon_max": 52.4, "lat_min": 27.0, "lat_max": 38.4,
     "rivers": ["Euphrates", "Tigris", "Nile", "Suez Canal", "Damietta Branch", "Rosetta Branch", "Jordan"],
     "cities": cities("""
@@ -681,7 +684,7 @@ MIDDLE_EAST = {
 }
 
 SIBERIA = {
-    "id": "siberia", "cols": 72,
+    "id": "siberia", "cols": 54,
     "lon_min": 98.0, "lon_max": 143.4, "lat_min": 42.4, "lat_max": 64.0,
     "rivers": ["Lena", "Amur", "Aldan", "Angara", "Shilka", "Zeya", "Vitim", "Ussuri", "Songhua", "Selenga"],
     "lakes": ["Lake Baikal"],
@@ -720,7 +723,7 @@ SIBERIA = {
 }
 
 GREENLAND = {
-    "id": "greenland", "cols": 62,
+    "id": "greenland", "cols": 50,
     "lon_min": -74.0, "lon_max": -11.6, "lat_min": 58.8, "lat_max": 79.4,
     "rivers": [],
     "cities": cities("""
@@ -749,10 +752,11 @@ GREENLAND = {
 }
 
 SOUTH_AMERICA = {
-    "id": "south_america", "cols": 62,
+    "id": "south_america", "cols": 48,
     "lon_min": -82.0, "lon_max": -34.0, "lat_min": -36.0, "lat_max": 12.6,
     "rivers": ["Amazonas", "Paraná", "Orinoco", "Madeira", "Negro", "São  Francisco",
                "Tocantins", "Magdalena", "Xingu", "Tapajós"],
+    "islets": [(-79.5, 8.76)],   # 巴拿馬地峽
     "cities": cities("""
         rio -43.17 -22.91 4 BRA
         sao_paulo -46.63 -23.55 3 BRA
@@ -792,7 +796,7 @@ SOUTH_AMERICA = {
 }
 
 ANTARCTICA = {
-    "id": "antarctica", "cols": 66, "polar": True, "islets": [(-68.13, -67.57)],
+    "id": "antarctica", "cols": 54, "polar": True, "islets": [(-59.5, -64.97), (-68.13, -67.57)],
     # 投影平面上的範圍：以極點為原點，單位是緯度的度數，0 度經線朝上。
     "lon_min": -35.0, "lon_max": 31.0, "lat_min": -28.0, "lat_max": 27.0,
     "rivers": [],
@@ -829,7 +833,7 @@ ANTARCTICA = {
 
 # 沒落行動。美軍從奄美大島出發；朝鮮與滿洲的一角還在日本手上，海參崴是蘇聯的。
 JAPAN_1945 = {
-    "id": "japan_1945", "cols": 58, "detail": "10m",
+    "id": "japan_1945", "cols": 46, "detail": "10m",
     "lon_min": 128.0, "lon_max": 146.0, "lat_min": 28.0, "lat_max": 46.0,
     "rivers": ["Ishikari", "Tone", "Mogami", "Nakdong", "Ussuri"],
     "cities": cities("""

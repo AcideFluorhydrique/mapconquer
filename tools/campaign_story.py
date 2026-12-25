@@ -41,18 +41,18 @@ EASY, OFFICER, HARD, MARSHAL = "RECRUIT", "OFFICER", "COMMANDER", "MARSHAL"
 # 原有關卡的劇情。鍵是 scenarios.py 裡的關卡代號。
 # ----------------------------------------------------------------------
 _SOVIET_PINCER = ("poland_soviet", HARD, "RUS", "FROM:7",
-                  "JOIN:RUS:AXIS:AGGRESSIVE;SPAWN:RUS:ARM:2:1:3:@26.2/52.6;SPAWN:RUS:INF:2:2:4:@26.2/50.4;"
-                  "SPAWN:RUS:INF:2:2:2:@26.2/54.4;SPAWN:RUS:SUP:1:1:1:@26.2/52.2;FUNDS:RUS:600;MORALE:POL:-1:4")
+                  "JOIN:RUS:AXIS:AGGRESSIVE;SPAWN:RUS:ARM:2:1:3:slutsk;SPAWN:RUS:INF:2:2:4:shepetivka;"
+                  "SPAWN:RUS:INF:2:2:2:minsk;SPAWN:RUS:SUP:1:1:1:slutsk;FUNDS:RUS:600;MORALE:POL:-1:4")
 _SEDAN = ("france_sedan", EASY, "FRA/reynaud", "HELD:DEU:sedan", "MORALE:FRA:-2:4")
 _TORCH = "JOIN:USA:ALLIES:AGGRESSIVE;SPAWN:USA:ARM:2:1:3:@8.6/35.6;SPAWN:USA:INF:2:2:3:@8.6/36.6;SPAWN:USA:SUP:1:1:1:@8.6/36.0;FUNDS:USA:600"
 
 EXISTING = {
-    "campaign_ww2_01_poland_axis": {"reserve": ["RUS"], "events": [
+    "campaign_ww2_01_poland_axis": {"events": [
         ("poland_bzura", HARD, "POL", "FROM:4", "SPAWN:POL:INF:2:2:2:lodz;MORALE:POL:1:2"),
         _SOVIET_PINCER,
         ("poland_warsaw", EASY, "POL", "HELD:DEU:warsaw", "MORALE:POL:-1:5"),
     ]},
-    "campaign_ww2_01_poland": {"reserve": ["RUS"], "events": [
+    "campaign_ww2_01_poland": {"events": [
         ("poland_promise", EASY, "POL", "FROM:3", "FUNDS:POL:250;MORALE:POL:1:2"),
         _SOVIET_PINCER,
     ]},
@@ -210,8 +210,8 @@ mission("ww2_moscow", "ww2_europe", "AXIS", 107, "moscow", 1942, "DEU",
 mission("ww2_sealion", "ww2_europe", "AXIS", 108, "channel", 1943, "DEU",
         attack(38, "london"),
         {"AXIS": ["DEU"], "ALLIES": ["GBR"]},
-        {"DEU": "HQ 2 1, MAR 3 6, INF 3 6 2, ARM 3 5, ART 2 3, SUP 1 2, TRN 2 7, DD 3 4, CA 3 3, BB 3 2, SS 3 4",
-         "GBR": "HQ 2 1, INF 2 7 2, ARM 2 3, AT 2 3, ART 2 3, AA 3 3, DD 3 3, CA 2 2, BB 3 1"},
+        {"DEU": "HQ 2 1, MAR 3 8, INF 3 7 2, ARM 3 6, ART 2 3, SUP 1 2, TRN 2 9, DD 3 5, CA 3 3, BB 3 2, SS 3 4",
+         "GBR": "HQ 2 1, INF 2 5 2, ARM 2 2, AT 2 2, ART 2 2, AA 3 2, DD 3 3, CA 2 2, BB 3 1"},
         owners={k: "DEU" for k in ("dunkirk calais lille amiens paris rouen le_havre caen cherbourg saint_lo "
                                    "rennes brest chartres reims brussels ostend antwerp").split()},
         funds={"DEU": 2600, "GBR": 1300}, tech={"DEU": "332332", "GBR": "222332"}, ai={"GBR": "TURTLE"},
@@ -335,22 +335,22 @@ mission("ww2_berlin", "ww2_europe", "ALLIES", 120, "berlin_1945", 1945, "RUS",
 
 # ---- 二戰 · 太平洋 · 軸心 ----
 mission("ww2_pearl", "ww2_pacific", "AXIS", 201, "hawaii_1941", 1941, "JPN",
-        attack(34, "honolulu"),
+        attack(26, "honolulu"),
         {"AXIS": ["JPN"], "ALLIES": ["USA"]},
-        {"JPN": "MAR 3 5, TRN 2 5, CV 4 4, BB 3 2, CA 3 2, DD 3 4, SS 2 3",
+        {"JPN": "MAR 3 6, INF 3 2 2, AA 2 1, TRN 2 3, CV 4 6, BB 3 2, CA 3 2, DD 3 5, SS 2 3",
          "USA": "INF 2 4 2, AA 2 1, ART 2 1, BB 2 4, CA 2 1, DD 2 3"},
-        owners={"french_frigate": "JPN"},
-        funds={"JPN": 2400, "USA": 900}, tech={"JPN": "322432", "USA": "221222"}, ai={"USA": "BALANCED"},
+        fleet={"JPN": (-158.4, 23.6)},
+        funds={"JPN": 2400, "USA": 900}, tech={"JPN": "322432", "USA": "221222"}, ai={"USA": "TURTLE"},
         events=[
             ("pearl_tora", EASY, "JPN/fuchida", "FROM:1", "HURT:USA:BB:50;HURT:USA:DD:30;HURT:USA:AA:40;MORALE:JPN:1:3"),
             ("pearl_arizona", EASY, "USA", "FEWER:USA:BATTLESHIP:3", "MORALE:USA:-2:4"),
-            ("pearl_carriers", HARD, "USA", "FROM:7", "SPAWN:USA:CV:3:1:2:@-159.0/19.0;SPAWN:USA:CA:3:1:2:@-159.0/19.0"),
+            ("pearl_carriers", HARD, "USA", "FROM:7", "SPAWN:USA:CV:3:1:2:@-159.0/19.2;SPAWN:USA:CA:3:1:2:@-159.0/19.2"),
             ("pearl_won", EASY, "JPN/yamamoto", "WON", ""),
         ])
 mission("ww2_philippines_1941", "ww2_pacific", "AXIS", 202, "philippines_1941", 1941, "JPN",
         attack(32, "manila", "bataan"),
         {"AXIS": ["JPN"], "ALLIES": ["USA"]},
-        {"JPN": "HQ 2 1, MAR 3 4, INF 3 5 2, ARM 2 2, ART 2 2, TRN 2 6, DD 3 3, CA 3 2, CV 3 1",
+        {"JPN": "HQ 2 1, MAR 3 6, INF 3 5 2, ARM 2 3, ART 2 2, TRN 2 7, DD 3 3, CA 3 2, CV 3 2",
          "USA": "HQ 2 1, INF 2 6, INF 1 6, ARM 1 2, ART 2 2, AA 1 2, DD 1 2, SS 2 2"},
         funds={"JPN": 1900, "USA": 700}, tech={"JPN": "322332", "USA": "111111"}, ai={"USA": "TURTLE"},
         events=[
@@ -430,19 +430,19 @@ mission("ww2_pearl_allies", "ww2_pacific", "ALLIES", 211, "hawaii_1941", 1941, "
         {"AXIS": ["JPN"], "ALLIES": ["USA"]},
         {"USA": "INF 2 4 2, AA 2 1, ART 2 1, BB 2 4, CA 2 2, DD 2 4, SS 2 2",
          "JPN": "MAR 3 5, TRN 2 5, CV 3 3, BB 3 1, CA 3 2, DD 3 3, SS 2 2"},
-        funds={"JPN": 1800, "USA": 1100}, tech={"JPN": "322432", "USA": "221222"}, ai={"JPN": "AGGRESSIVE"},
+        funds={"JPN": 1800, "USA": 1100}, tech={"JPN": "322432", "USA": "221222"}, ai={"JPN": "AGGRESSIVE"}, fleet={"JPN": (-158.4, 23.6)},
         events=[
             ("pearl_dawn", EASY, "JPN", "FROM:1", "HURT:USA:BB:50;HURT:USA:DD:30;HURT:USA:AA:40"),
             ("pearl_arizona", EASY, "USA", "FEWER:USA:BATTLESHIP:3", "MORALE:USA:-1:3"),
             ("pearl_infamy", EASY, "USA/roosevelt", "FROM:2", "MORALE:USA:1:2"),
-            ("pearl_carriers", EASY, "USA", "FROM:7", "SPAWN:USA:CV:3:1:2:@-159.0/19.0"),
-            ("pearl_second", HARD, "JPN", "FROM:9", "SPAWN:JPN:CV:4:1:1:@-161.0/25.0;SPAWN:JPN:DD:3:1:2:@-161.0/25.0"),
+            ("pearl_carriers", EASY, "USA", "FROM:7", "SPAWN:USA:CV:3:1:2:@-159.0/19.2"),
+            ("pearl_second", HARD, "JPN", "FROM:9", "SPAWN:JPN:CV:4:1:1:@-160.5/24.8;SPAWN:JPN:DD:3:1:2:@-160.5/24.8"),
         ])
 mission("ww2_coral_sea", "ww2_pacific", "ALLIES", 213, "coral_sea_1942", 1942, "USA",
         hold(20, "port_moresby", "townsville"),
         {"AXIS": ["JPN"], "ALLIES": ["USA", "AUS"]},
         {"USA": "MAR 3 3, INF 2 2, TRN 2 2, CV 3 2, CA 3 2, DD 3 4, SS 2 2",
-         "AUS": "INF 2 6, INF 1 3, ART 2 2, AA 2 2, MTN 2 1, DD 2 1",
+         "AUS": "INF 2 8, INF 1 3, ART 2 3, AA 2 2, MTN 2 2, DD 2 1",
          "JPN": "HQ 2 1, MAR 3 5, INF 3 4, MTN 2 2, TRN 2 5, CV 4 2, CA 3 3, DD 3 4, SS 3 2"},
         funds={"JPN": 1900, "USA": 1300, "AUS": 800}, tech={"JPN": "322432", "USA": "222332"},
         ai={"JPN": "AGGRESSIVE", "AUS": "TURTLE"},
@@ -497,8 +497,8 @@ _KINMEN = {"funds": {"CHN": 1300, "TWN": 900}, "tech": {"CHN": "221001", "TWN": 
 mission("cw_kinmen", "cold_war", "EAST", 301, "kinmen_1949", 1949, "CHN",
         attack(28, "kinmen", "taiwushan"),
         {"EAST": ["CHN"], "WEST": ["TWN"]},
-        {"CHN": "HQ 2 1, INF 3 10 2, MAR 2 3, ART 3 5, SUP 1 2, TRN 2 7",
-         "TWN": "HQ 2 1, INF 2 6 2, ARM 1 2, ART 2 2, AA 1 1, DD 2 1"},
+        {"CHN": "HQ 2 1, INF 3 10 2, MAR 3 6, ART 3 5, SUP 1 2, TRN 2 8",
+         "TWN": "HQ 2 1, INF 2 4 2, ARM 1 2, ART 2 2, AA 1 1, DD 2 1"},
         ai={"TWN": "TURTLE"},
         events=[
             ("kin_tide", EASY, "CHN", "FROM:4", "HURT:CHN:TRN:40"),
@@ -592,9 +592,9 @@ mission("cw_kinmen_west", "cold_war", "WEST", 311, "kinmen_1949", 1949, "TWN",
 mission("cw_korea_west", "cold_war", "WEST", 312, "korea_1950", 1950, "USA",
         attack(38, "seoul", "pyongyang"),
         {"EAST": ["PRK"], "WEST": ["USA", "KOR"]},
-        {"USA": "HQ 3 1, INF 3 6 2, MAR 3 3, ARM 3 4, ART 3 3, SUP 1 3, TRN 2 3, DD 3 3, CV 3 1",
+        {"USA": "HQ 3 1, INF 3 7 2, MAR 3 5, ARM 3 6, ART 3 4, SUP 1 3, TRN 2 3, DD 3 3, CV 3 2",
          "KOR": "INF 2 5 2, ART 1 1",
-         "PRK": "HQ 2 1, INF 2 9 2, ARM 2 3 2, AT 2 3, ART 2 3, AA 2 2"},
+         "PRK": "HQ 2 1, INF 2 6 2, ARM 2 2 2, AT 2 2, ART 2 2, AA 2 2"},
         owners=dict({k: "PRK" for k in "seoul incheon chuncheon gangneung wonju".split()},
                     busan="USA", fukuoka="USA", daejeon="USA"),
         funds={"USA": 2800, "KOR": 900, "PRK": 700}, tech={"USA": "333323", "PRK": "222102"},
@@ -697,7 +697,7 @@ ashen("europe", 402, "europe_1985", 1994, "DEU",
       ])
 ashen("moscow", 403, "moscow", 1994, "RUS",
       hold(22, "moscow"), ["RUS"],
-      {"RUS": "HQ 3 1, INF 3 8 2, ARM 3 5, AT 3 5, ART 3 4, ROC 3 2, AA 3 2, SUP 1 2",
+      {"RUS": "HQ 3 1, INF 3 9 2, ARM 3 6, AT 3 6, ART 3 4, ROC 3 2, AA 3 2, SUP 1 2",
        "LGN": "HQ 4 1, INF 4 10 2, ARM 4 8 2, ART 3 5, ROC 3 3, REC 3 2, SUP 1 3"},
       owners=dict({k: "LGN" for k in "smolensk vyazma bryansk velikiye_luki orel rzhev roslavl kaluga".split()}),
       reserve=["USA"], funds={"RUS": 1500, "LGN": 2400}, tech={"RUS": "333303", "LGN": "443303", "USA": "443403"},

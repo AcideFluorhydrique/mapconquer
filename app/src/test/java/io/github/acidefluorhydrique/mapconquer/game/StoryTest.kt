@@ -120,12 +120,13 @@ class StoryTest {
             val easy = session(id, Difficulty.OFFICER)
             easy.turn = 10
             easy.refreshOutcome()
-            assertTrue("$id: 低難度不該出現蘇聯", easy.nationByCode("RUS")!!.eliminated)
+            assertTrue("$id: 蘇聯在圖上有領土", easy.unitsOf(easy.id("RUS")).isNotEmpty())
+            assertFalse("$id: 低難度蘇聯只在國境上看", easy.isHostile(easy.id("RUS"), easy.id("POL")))
 
             val hard = session(id, Difficulty.COMMANDER)
             hard.turn = 6
             hard.refreshOutcome()
-            assertTrue("$id: 第 6 回合還早", hard.nationByCode("RUS")!!.eliminated)
+            assertFalse("$id: 第 6 回合還早", hard.isHostile(hard.id("RUS"), hard.id("POL")))
             hard.turn = 7
             hard.refreshOutcome()
             assertTrue("$id: 蘇聯與波蘭開戰", hard.isHostile(hard.id("RUS"), hard.id("POL")))
@@ -136,6 +137,21 @@ class StoryTest {
             val count = hard.units.size
             hard.refreshOutcome()
             assertEquals("$id: 只發生一次", count, hard.units.size)
+        }
+    }
+
+    /** 突襲就要第一回合打得到。原本艦隊得先開三四個回合的船。 */
+    @Test
+    fun `the pearl harbor carriers can strike on the first turn, for free`() {
+        val s = session("campaign_ww2_pearl", Difficulty.OFFICER)
+        val jpn = s.id("JPN")
+        s.playerNation.funds = 0
+        val carriers = s.unitsOf(jpn).filter { it.kind.isAirbase }
+        assertEquals("六艘航艦", 6, carriers.size)
+        for (carrier in carriers) {
+            val targets = ArrayList<Int>()
+            AirOps.collectTargets(s, jpn, AirMission.BOMBER, targets, AirOps.baseAt(s, jpn, carrier.tile))
+            assertTrue("每艘都要搆得到目標", targets.isNotEmpty())
         }
     }
 

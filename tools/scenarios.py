@@ -531,3 +531,37 @@ _SEAS["objectives"] = [("CAPTURE_PROVINCES", ["prov_singapore", "prov_jakarta"])
 for _mission in CAMPAIGN:
     _mission.update(campaign_story.EXISTING.get(_mission["id"], {}))
 CAMPAIGN += [campaign_story.expand(spec, theatres.THEATRE_BY_ID[spec["map"]]) for spec in campaign_story.NEW]
+
+
+# ----------------------------------------------------------------------
+# 兵力。上面的編制表定的是雙方的比例；有些關的地方大、部隊少，走上半天遇不到人，
+# 所以雙方一起乘上同一個倍數。司令部與補給車不乘：它們是配給一支軍隊的，不是配給一塊地的。
+# ----------------------------------------------------------------------
+REINFORCE = {
+    "campaign_ww2_03_desert": 1.7, "campaign_ww2_03_desert_axis": 1.7,
+    "campaign_ww2_04_south_seas": 2.0, "campaign_ww2_04_south_seas_allies": 1.7,
+    "campaign_ww2_05_east_front": 2.0, "campaign_ww2_06_philippines": 1.8,
+    "campaign_ww2_philippines_1941": 1.3, "campaign_ww2_coral_sea": 1.2, "campaign_ww2_coral_sea_axis": 1.2,
+    "campaign_ww2_barbarossa": 1.3, "campaign_ww2_leningrad": 1.3, "campaign_ww2_stalingrad": 1.2,
+    "campaign_ww2_dunkirk": 1.2, "campaign_ww2_london": 1.2,
+    "campaign_cw_02_indochina": 1.8, "campaign_cw_02_indochina_west": 1.8,
+    "campaign_cw_03_central_front": 1.3, "campaign_cw_03_central_front_pact": 1.3,
+    "campaign_cw_korea": 1.6, "campaign_cw_korea_west": 1.4, "campaign_cw_red_empire": 1.2,
+    "campaign_cw_kinmen": 1.2, "campaign_cw_kinmen_west": 1.3, "campaign_ash_siberia": 1.2,
+}
+_ONE_PER_ARMY = {"HEADQUARTERS", "SUPPLY_TRUCK"}
+
+
+def _reinforced(entry, factor):
+    kind, level, count, *size = entry
+    if kind in _ONE_PER_ARMY:
+        return entry
+    return (kind, level, int(count * factor + 0.5), *size)
+
+
+for _mission in CAMPAIGN:
+    _factor = REINFORCE.get(_mission["id"])
+    if _factor:
+        _mission["roster"] = {code: [_reinforced(e, _factor) for e in entries]
+                              for code, entries in _mission["roster"].items()}
+
