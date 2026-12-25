@@ -644,7 +644,7 @@
     <string name="story_dow_ike_title">A Dissent</string>
     <string name="story_dow_ike">A letter from Europe. \"I have told the Secretary of my grave misgivings. Japan is already defeated, and is looking for some way to surrender. It is not necessary to hit them with that awful thing.\"</string>
     <string name="story_dow_bomb_title">The Decision</string>
-    <string name="story_dow_bomb">A cable from New Mexico: the test worked. One aircraft, one bomb, one city. The target on the first line is Hiroshima, headquarters of the Second Army, and home to three hundred thousand people. Anything within two hexes will be hit, your own troops included. It is your decision.</string>
+    <string name="story_dow_bomb">A cable from New Mexico: the test worked. One aircraft, one bomb, one city. The target on the first line is Hiroshima, headquarters of the Second General Army, and home to three hundred thousand people. Anything within two hexes will be hit, your own troops included. It is your decision.</string>
     <string name="story_dow_hiroshima_title">8:15</string>
     <string name="story_dow_hiroshima">Every watch found in the city has stopped at the same minute. A man\'s shadow is still on the steps of the bank. In the aircraft, the co-pilot writes in his log: \"My God, what have we done?\"</string>
     <string name="story_dow_second_title">The Second Bomb</string>

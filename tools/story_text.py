@@ -792,7 +792,7 @@ STORY_TEXT = {
         "欧洲来了一封信。「我已经向部长表达了我深深的疑虑。日本其实已经战败，正在找一个可以投降的办法。没有必要用那个可怕的东西去打他们。」"),
     "story_dow_bomb_title": ("The Decision", "決定", "决定"),
     "story_dow_bomb": (
-        "A cable from New Mexico: the test worked. One aircraft, one bomb, one city. The target on the first line is Hiroshima, headquarters of the Second Army, and home to three hundred thousand people. Anything within two hexes will be hit, your own troops included. It is your decision.",
+        "A cable from New Mexico: the test worked. One aircraft, one bomb, one city. The target on the first line is Hiroshima, headquarters of the Second General Army, and home to three hundred thousand people. Anything within two hexes will be hit, your own troops included. It is your decision.",
         "新墨西哥州來了電報：試爆成功。一架飛機，一枚炸彈，一座城市。目標的第一行寫著廣島：第二總軍司令部所在地，也住著三十萬人。兩格之內的部隊都會被波及，包括你自己的。由你決定。",
         "新墨西哥州来了电报：试爆成功。一架飞机，一枚炸弹，一座城市。目标的第一行写着广岛：第二总军司令部所在地，也住着三十万人。两格之内的部队都会被波及，包括你自己的。由你决定。"),
     "story_dow_hiroshima_title": ("8:15", "八點十五分", "八点十五分"),
