@@ -41,6 +41,7 @@
     <string name="hud_air_pick_target">%1$s: tap a target, or elsewhere to cancel</string>
     <string name="panel_air">Air missions</string>
     <string name="panel_air_subtitle">Funds %1$d · sorties left here this turn %2$d/%3$d</string>
+    <string name="air_free">Free</string>
     <string name="air_drop_detail">Drops infantry: level %1$d, formation ×%2$d</string>
     <string name="air_drop_detail_ready">Drops infantry: level %1$d, formation ×%2$d, can attack on landing</string>
     <string name="air_blocked_base">No sorties left this turn, or the airfield is too small</string>
@@ -194,7 +195,7 @@
     <string name="help_cities">Cities and sieges</string>
     <string name="help_cities_body">A city has defence points as well as income. While they stand, a unit inside the city takes only half the damage of an attack and the city absorbs a further share on top, so a defended capital costs several times what the same unit costs in the open. A city whose defence still stands is shut like an enemy unit: you cannot walk into it or through it. Attack its defence from next to it or from range; once it reaches zero and nobody is inside, the first land unit to walk in takes the whole province.\n\nThe relationship runs both ways. A city repairs the garrison standing in it far faster than open ground does, and that garrison is what rebuilds the city\'s defence — an empty city never recovers on its own, and neither recovers while an enemy is adjacent. A captured city keeps only a third of its defence, so whether you leave someone behind to restore it is the difference between holding a place and passing through it. Only land units that can capture may stop in an enemy city; guns, trucks and ships cannot park there. An ally\'s city you may march through but not normally stop in: a city builds its units on its own hex, so a guest standing there would shut its factories. The exception is an ally\'s city whose defence has been knocked to zero. A land unit that can capture may step in — or be airdropped in, when no relief can reach it on foot — and hold it: the city stays your ally\'s, the enemy cannot walk in while you stand there, and your unit rebuilds its defence — but your ally cannot build there until you leave.</string>
     <string name="help_air">Air power</string>
-    <string name="help_air_body">Aircraft are not units on the map. Tap one of your larger cities, or a carrier, and the Air button appears beside Build: pick a mission, pay for it and tap a target. Targets that base can reach are marked — a flashing crosshair for a strike, a flashing parachute on every hex an airdrop can land on. The planes take off from that base, do their job and go home. A fighter strike tears into infantry, a bomber strike smashes tanks and ships, either can hit an empty city\'s walls (a bomber does it twice as well), and an airdrop puts a fresh infantry unit on any open land hex in range. A bigger airfield flies more often: two sorties a turn from a mid-sized city, three from a large one, four from a metropolis — and one from a carrier. Researching Air also improves what an airdrop delivers: a higher level, then a formation of two, and at the top troops that can attack as they land. Enemy anti-air, cruisers and destroyers within two hexes of the target blunt every strike — clear the flak first, or send the planes somewhere else.</string>
+    <string name="help_air_body">Aircraft are not units on the map. Tap one of your larger cities, or a carrier, and the Air button appears beside Build: pick a mission, pay for it and tap a target. A strike from a carrier is free: one per carrier, every turn. Targets that base can reach are marked — a flashing crosshair for a strike, a flashing parachute on every hex an airdrop can land on. The planes take off from that base, do their job and go home. A fighter strike tears into infantry, a bomber strike smashes tanks and ships, either can hit an empty city\'s walls (a bomber does it twice as well), and an airdrop puts a fresh infantry unit on any open land hex in range. A bigger airfield flies more often: two sorties a turn from a mid-sized city, three from a large one, four from a metropolis — and one from a carrier. Researching Air also improves what an airdrop delivers: a higher level, then a formation of two, and at the top troops that can attack as they land. Enemy anti-air, cruisers and destroyers within two hexes of the target blunt every strike — clear the flak first, or send the planes somewhere else.</string>
     <string name="help_sea">Crossing the sea</string>
     <string name="help_sea_body">A land unit can cross water two ways. It can simply walk in and float across: free, but slow, with no supply and no defence — it cannot even fire back. That is for a strait, not an ocean. Or it can ride a transport ship. Select the unit next to one of your transports and tap the amber hex to board; next turn, sail, then select the ship and tap an amber hex on the shore to land. A transport carries three units, moves seven hexes a turn and keeps its passengers in supply. If it is sunk, everyone aboard goes down with it, so escort it. Only marines can attack on the turn they land.</string>
     <string name="help_victory">Winning</string>
@@ -240,7 +241,7 @@
     <string name="unit_submarine">Submarine</string>
     <string name="unit_submarine_desc">Invisible until something gets close or a destroyer sweeps for it. Murders transports.</string>
     <string name="unit_carrier">Carrier</string>
-    <string name="unit_carrier_desc">A moving airfield: flies one air mission a turn from wherever it is.</string>
+    <string name="unit_carrier_desc">A moving airfield: one free air strike a turn from wherever it is.</string>
 
     <!-- Commander skills -->
     <string name="skill_offensive">Offensive</string>
@@ -1259,6 +1260,7 @@
     <string name="prov_ayan">Ayan</string>
     <string name="prov_baicheng">Paicheng</string>
     <string name="prov_balikpapan">Balikpapan</string>
+    <string name="prov_baranowicze">Baranowicze</string>
     <string name="prov_bari">Bari</string>
     <string name="prov_baruun_urt">Baruun-Urt</string>
     <string name="prov_bastogne">Bastogne</string>
@@ -1443,7 +1445,6 @@
     <string name="prov_lae">Lae</string>
     <string name="prov_landsberg">Landsberg</string>
     <string name="prov_las_vegas">Las Vegas</string>
-    <string name="prov_laysan">Laysan</string>
     <string name="prov_le_havre">Le Havre</string>
     <string name="prov_legazpi">Legazpi</string>
     <string name="prov_leipzig">Leipzig</string>
@@ -1508,6 +1509,7 @@
     <string name="prov_new_orleans">New Orleans</string>
     <string name="prov_nha_trang">Nha Trang</string>
     <string name="prov_nicosia">Nicosia</string>
+    <string name="prov_nihoa">Nihoa</string>
     <string name="prov_niigata">Niigata</string>
     <string name="prov_nijmegen">Nijmegen</string>
     <string name="prov_nomonhan">Nomonhan</string>
@@ -1538,6 +1540,7 @@
     <string name="prov_perpignan">Perpignan</string>
     <string name="prov_pescara">Pescara</string>
     <string name="prov_philadelphia">Philadelphia</string>
+    <string name="prov_pinsk">Pinsk</string>
     <string name="prov_pittsburgh">Pittsburgh</string>
     <string name="prov_plymouth">Plymouth</string>
     <string name="prov_pohang">Pohang</string>
@@ -1550,6 +1553,7 @@
     <string name="prov_potsdam">Potsdam</string>
     <string name="prov_poznan">Poznan</string>
     <string name="prov_presov">Presov</string>
+    <string name="prov_proskurov">Proskurov</string>
     <string name="prov_przemysl">Przemysl</string>
     <string name="prov_pskov">Pskov</string>
     <string name="prov_puerto_princesa">Puerto Princesa</string>
@@ -1568,7 +1572,7 @@
     <string name="prov_rothera">Rothera Station</string>
     <string name="prov_rotterdam">Rotterdam</string>
     <string name="prov_rouen">Rouen</string>
-    <string name="prov_rovno">Rovno</string>
+    <string name="prov_rovno">Rowne</string>
     <string name="prov_russkaya">Russkaya</string>
     <string name="prov_rutba">Rutba</string>
     <string name="prov_ryazan">Ryazan</string>
@@ -1593,12 +1597,14 @@
     <string name="prov_serafimovich">Serafimovich</string>
     <string name="prov_shamei">Shamei</string>
     <string name="prov_shenhu">Shenhu</string>
+    <string name="prov_shepetivka">Shepetovka</string>
     <string name="prov_shijing">Shijing</string>
     <string name="prov_shizuoka">Shizuoka</string>
     <string name="prov_shlisselburg">Shlisselburg</string>
     <string name="prov_sinuiju">Sinuiju</string>
     <string name="prov_siple">Siple Dome</string>
     <string name="prov_sirte">Sirte</string>
+    <string name="prov_slutsk">Slutsk</string>
     <string name="prov_smolensk">Smolensk</string>
     <string name="prov_sortavala">Sortavala</string>
     <string name="prov_southampton">Southampton</string>

@@ -41,6 +41,7 @@
     <string name="hud_air_pick_target">%1$s：点选目标，点别处取消</string>
     <string name="panel_air">空中任务</string>
     <string name="panel_air_subtitle">资金 %1$d · 这里本回合还能出击 %2$d/%3$d 次</string>
+    <string name="air_free">免费</string>
     <string name="air_drop_detail">空降步兵：等级 %1$d、编制 ×%2$d</string>
     <string name="air_drop_detail_ready">空降步兵：等级 %1$d、编制 ×%2$d，落地当回合可攻击</string>
     <string name="air_blocked_base">这回合的架次用完了，或机场等级不够</string>
@@ -194,7 +195,7 @@
     <string name="help_cities">城市与攻城</string>
     <string name="help_cities_body">城市除了收入之外还有城防。城防还在的时候，城里的部队只吃一半伤害，城市再替它多挡一层，所以攻下一座有守军的首都，代价是野战的好几倍。城防还在的城市跟一支敌军一样挡路：走不进去、也穿不过去。从旁边或远处把城防打光，城里没有守军时，第一支走进去的陆军就拿下整省。\n\n这个关系是双向的。城市替驻军回血的速度远高于野外，而城防也正是靠那支驻军补回来的 —— 空城永远不会自己长回来，而且只要旁边有敌人，两边都停。打下来的城市只剩三分之一的城防，所以要不要留一支部队把它补起来，就是「占领」与「路过」的差别。只有能占领的陆军可以停进敌方城市；火炮、补给车与军舰都不行。盟友的城可以路过，平常不能停在里面：部队是直接造在城市格上的，客人站在那里，那座城就造不了兵。例外是城防已经被打到零的盟友城市：能占领的陆军可以走进去代守，援军走不到的时候也可以直接空降进去。城仍然是盟友的，你站在里面敌人就进不来，你的部队还会替它修城防 —— 只是你离开之前，盟友不能在那里造兵。</string>
     <string name="help_air">空军</string>
-    <string name="help_air_body">飞机不是地图上的部队。点你的一座大城或一艘航舰，「生产」旁边就会出现「空军」按钮：选一种任务、付钱、点目标。那个起飞点够得到的目标会标出来 —— 打击是闪烁的准星，空降则在每一格能落的地方闪一顶降落伞。飞机从那个起飞点起飞，打完就回去。战斗机出击专打步兵，轰炸机出击专打战车与军舰，两者都能炸空城的城墙（轰炸机的效果是两倍），空降则在航程内任一空着的陆地格放下一支新的步兵。机场越大，一回合飞得越多次：中型城市两次、大城三次、都会四次，航舰只有一次。研发空军还会让空降兵变强：先是等级，再来是两个编制，满级时落地当回合就能攻击。目标两格内的敌方防空炮、巡洋舰与驱逐舰会削弱每一次空袭 —— 先拔掉防空，或者换个地方炸。</string>
+    <string name="help_air_body">飞机不是地图上的部队。点你的一座大城或一艘航舰，「生产」旁边就会出现「空军」按钮：选一种任务、付钱、点目标。从航舰起飞的打击不用钱：每艘航舰每回合一次。那个起飞点够得到的目标会标出来 —— 打击是闪烁的准星，空降则在每一格能落的地方闪一顶降落伞。飞机从那个起飞点起飞，打完就回去。战斗机出击专打步兵，轰炸机出击专打战车与军舰，两者都能炸空城的城墙（轰炸机的效果是两倍），空降则在航程内任一空着的陆地格放下一支新的步兵。机场越大，一回合飞得越多次：中型城市两次、大城三次、都会四次，航舰只有一次。研发空军还会让空降兵变强：先是等级，再来是两个编制，满级时落地当回合就能攻击。目标两格内的敌方防空炮、巡洋舰与驱逐舰会削弱每一次空袭 —— 先拔掉防空，或者换个地方炸。</string>
     <string name="help_sea">渡海</string>
     <string name="help_sea_body">陆军有两种渡海的方法。一种是直接走进水里浮渡：不花钱，但很慢、没有补给、也没有防御，连还手都不行。那是用来过海峡的，不是用来跨海的。另一种是搭运输舰：选取站在运输舰旁边的部队，点琥珀色的那一格就上船；下一回合开船，再选取那艘船、点岸上琥珀色的格子就下船。一艘运输舰载三支部队，一回合走七格，船上的人算有补给。船被击沉，船上的人一起沉，所以要护航。只有海军陆战队能在下船的那一回合攻击。</string>
     <string name="help_victory">胜利条件</string>
@@ -240,7 +241,7 @@
     <string name="unit_submarine">潜艇</string>
     <string name="unit_submarine_desc">除非有东西靠得够近或驱逐舰来扫，否则看不见。专门猎杀运输舰。</string>
     <string name="unit_carrier">航空母舰</string>
-    <string name="unit_carrier_desc">移动的机场：每回合可以从所在位置出击一次空中任务。</string>
+    <string name="unit_carrier_desc">移动的机场：每回合可以从所在位置免费空袭一次。</string>
 
     <!-- Commander skills -->
     <string name="skill_offensive">攻势</string>
@@ -1259,6 +1260,7 @@
     <string name="prov_ayan">阿扬</string>
     <string name="prov_baicheng">白城</string>
     <string name="prov_balikpapan">巴厘巴板</string>
+    <string name="prov_baranowicze">巴拉诺维奇</string>
     <string name="prov_bari">巴里</string>
     <string name="prov_baruun_urt">西乌尔特</string>
     <string name="prov_bastogne">巴斯托涅</string>
@@ -1443,7 +1445,6 @@
     <string name="prov_lae">莱城</string>
     <string name="prov_landsberg">兰茨贝格</string>
     <string name="prov_las_vegas">拉斯维加斯</string>
-    <string name="prov_laysan">莱桑岛</string>
     <string name="prov_le_havre">勒阿弗尔</string>
     <string name="prov_legazpi">黎牙实比</string>
     <string name="prov_leipzig">莱比锡</string>
@@ -1508,6 +1509,7 @@
     <string name="prov_new_orleans">新奥尔良</string>
     <string name="prov_nha_trang">芽庄</string>
     <string name="prov_nicosia">尼科西亚</string>
+    <string name="prov_nihoa">尼华岛</string>
     <string name="prov_niigata">新潟</string>
     <string name="prov_nijmegen">奈梅亨</string>
     <string name="prov_nomonhan">诺门罕</string>
@@ -1538,6 +1540,7 @@
     <string name="prov_perpignan">佩皮尼昂</string>
     <string name="prov_pescara">佩斯卡拉</string>
     <string name="prov_philadelphia">费城</string>
+    <string name="prov_pinsk">平斯克</string>
     <string name="prov_pittsburgh">匹兹堡</string>
     <string name="prov_plymouth">普利茅斯</string>
     <string name="prov_pohang">浦项</string>
@@ -1550,6 +1553,7 @@
     <string name="prov_potsdam">波茨坦</string>
     <string name="prov_poznan">波兹南</string>
     <string name="prov_presov">普雷绍夫</string>
+    <string name="prov_proskurov">普罗斯库罗夫</string>
     <string name="prov_przemysl">普热梅希尔</string>
     <string name="prov_pskov">普斯科夫</string>
     <string name="prov_puerto_princesa">普林塞萨港</string>
@@ -1593,12 +1597,14 @@
     <string name="prov_serafimovich">绥拉菲莫维奇</string>
     <string name="prov_shamei">沙美</string>
     <string name="prov_shenhu">深沪</string>
+    <string name="prov_shepetivka">舍佩托夫卡</string>
     <string name="prov_shijing">石井</string>
     <string name="prov_shizuoka">静冈</string>
     <string name="prov_shlisselburg">施吕瑟尔堡</string>
     <string name="prov_sinuiju">新义州</string>
     <string name="prov_siple">赛普尔冰穹</string>
     <string name="prov_sirte">苏尔特</string>
+    <string name="prov_slutsk">斯卢茨克</string>
     <string name="prov_smolensk">斯摩棱斯克</string>
     <string name="prov_sortavala">索尔塔瓦拉</string>
     <string name="prov_southampton">南安普敦</string>

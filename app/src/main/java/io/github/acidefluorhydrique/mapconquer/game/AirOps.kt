@@ -43,7 +43,7 @@ enum class AirMission(
 
     val isStrike: Boolean get() = this != AIRDROP
 
-    /** 這個任務實際要付的錢。 */
+    /** 從城市起飛要付的錢。從航艦起飛的打擊不用錢，見 [AirOps.costFrom]。 */
     val totalCost: Int get() = if (this == AIRDROP) cost + AirOps.PARATROOPER.cost else cost
 
     fun versus(target: TargetClass): Int =
@@ -77,8 +77,11 @@ class AirResult(
 /**
  * 空中任務的規則。玩家與 AI 共用，跟 [Orders] 一樣「先驗證、再執行」。
  *
- * 限制只有兩條，而且都看得見：錢，以及每個起飛點每回合只飛一次。
+ * 限制只有兩條，而且都看得見：錢，以及每個起飛點每回合的架次。
  * 後者讓機場本身變成值得爭的東西 —— 多一座大城就多一個出擊架次。
+ *
+ * 航艦的那一次打擊不用錢：造艦時已經付過了，艦載機是它的主砲。原本照樣收費，
+ * 結果一支航艦特遣隊只是一堆很貴、自己又不太會打的船。
  */
 object AirOps {
 
@@ -119,6 +122,16 @@ object AirOps {
     /** 起飛點 [key] 這回合還能飛幾次。 */
     fun sortiesLeft(session: Session, key: Int): Int =
         (sortieCapacity(session, key) - session.sortieBases.count { it == key }).coerceAtLeast(0)
+
+    /**
+     * 從起飛點 [key] 飛一次 [mission] 要多少錢。航艦的打擊免費；空降照付 ——
+     * 那是一支新的步兵，免費的話每艘航艦每回合都會生出一支部隊。
+     */
+    fun costFrom(session: Session, mission: AirMission, key: Int): Int =
+        if (mission.isStrike && key >= session.map.provinces.size) 0 else mission.totalCost
+
+    private fun canAfford(session: Session, nationId: Int, mission: AirMission, key: Int): Boolean =
+        session.nations[nationId].funds >= costFrom(session, mission, key)
 
     /** 空降下來的那支步兵的等級、編制，以及能不能落地當回合就打。跟著空軍科技走。 */
     class DropQuality(val level: Int, val size: Int, val readyOnLanding: Boolean)
@@ -168,11 +181,17 @@ object AirOps {
     }
 
     /**
-     * 找一個還沒飛過、而且搆得到 [target] 的起飛點，回傳它的鍵；沒有就回 -1。
+     * 找一個還沒飛過、付得起、而且搆得到 [target] 的起飛點，回傳它的鍵；沒有就回 -1。
+     * 有好幾個時先用不必付錢的航艦，再挑最近的。
      * [target] 傳 -1 代表不看距離，只問「這回合還有沒有能飛的」。
      * [only] 指定起飛點時只考慮那一個：玩家是先點城市（或航艦）才派飛機的。
      */
-    fun launchBase(session: Session, nationId: Int, mission: AirMission, target: Int, only: Int = ANY_BASE): Int {
+    fun launchBase(session: Session, nationId: Int, mission: AirMission, target: Int, only: Int = ANY_BASE): Int =
+        findBase(session, nationId, mission, target, only, ignoreFunds = false)
+
+    private fun findBase(
+        session: Session, nationId: Int, mission: AirMission, target: Int, only: Int, ignoreFunds: Boolean
+    ): Int {
         val map = session.map
         var best = -1
         var bestDistance = Int.MAX_VALUE
@@ -182,16 +201,20 @@ object AirOps {
             val key = cityBaseKey(province.id)
             if (only != ANY_BASE && key != only) continue
             if (sortiesLeft(session, key) <= 0) continue
+            if (!ignoreFunds && !canAfford(session, nationId, mission, key)) continue
             val d = if (target < 0) 0 else map.distance(province.capitalTile, target)
             if (d > mission.range || d >= bestDistance) continue
             best = key
             bestDistance = d
         }
+        // 免費的甲板一找到就蓋過付錢的機場，之後只跟其他甲板比遠近。
+        if (mission.isStrike) bestDistance = Int.MAX_VALUE
         for (unit in session.units) {
             if (unit.nationId != nationId || !unit.isAlive || !unit.kind.isAirbase) continue
             val key = carrierBaseKey(session, unit)
             if (only != ANY_BASE && key != only) continue
             if (sortiesLeft(session, key) <= 0) continue
+            if (!ignoreFunds && !canAfford(session, nationId, mission, key)) continue
             val d = if (target < 0) 0 else map.distance(unit.tile, target)
             if (d > mission.range || d >= bestDistance) continue
             best = key
@@ -201,9 +224,9 @@ object AirOps {
     }
 
     fun blocker(session: Session, nationId: Int, mission: AirMission, only: Int = ANY_BASE): Blocker {
-        if (session.nations[nationId].funds < mission.totalCost) return Blocker.NO_FUNDS
-        if (launchBase(session, nationId, mission, -1, only) < 0) return Blocker.NO_BASE
-        return Blocker.NONE
+        if (launchBase(session, nationId, mission, -1, only) >= 0) return Blocker.NONE
+        val any = findBase(session, nationId, mission, -1, only, ignoreFunds = true)
+        return if (any < 0) Blocker.NO_BASE else Blocker.NO_FUNDS
     }
 
     /** 這一格上 [nationId] 的飛機打得到的敵軍；沒有就回 null。 */
@@ -259,7 +282,6 @@ object AirOps {
 
     fun canFly(session: Session, nationId: Int, mission: AirMission, tile: Int, only: Int = ANY_BASE): Boolean {
         if (tile !in 0 until session.map.tileCount) return false
-        if (session.nations[nationId].funds < mission.totalCost) return false
         if (!isValidTarget(session, nationId, mission, tile)) return false
         return launchBase(session, nationId, mission, tile, only) >= 0
     }
@@ -292,12 +314,14 @@ object AirOps {
             if (session.provinceOwner[province.id] != nationId) continue
             if (only != ANY_BASE && cityBaseKey(province.id) != only) continue
             if (sortiesLeft(session, cityBaseKey(province.id)) <= 0) continue
+            if (!canAfford(session, nationId, mission, cityBaseKey(province.id))) continue
             origins.add(province.capitalTile)
         }
         for (unit in session.units) {
             if (unit.nationId != nationId || !unit.isAlive || !unit.kind.isAirbase) continue
             if (only != ANY_BASE && carrierBaseKey(session, unit) != only) continue
             if (sortiesLeft(session, carrierBaseKey(session, unit)) <= 0) continue
+            if (!canAfford(session, nationId, mission, carrierBaseKey(session, unit))) continue
             origins.add(unit.tile)
         }
         for (origin in origins) {
@@ -364,7 +388,7 @@ object AirOps {
         val base = launchBase(session, nationId, mission, tile, only)
         if (base < 0) return null
         val nation = session.nations[nationId]
-        nation.funds -= mission.totalCost
+        nation.funds -= costFrom(session, mission, base)
         session.sortieBases.add(base)
 
         val result = if (mission == AirMission.AIRDROP) {

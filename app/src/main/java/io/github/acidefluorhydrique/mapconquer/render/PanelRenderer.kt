@@ -307,8 +307,9 @@ class PanelRenderer(private val session: Session) {
             canvas, detail, textX, row.centerY() + Ui.dp(12f),
             Ui.dp(9.5f), textWidth, dim
         )
+        val cost = AirOps.costFrom(session, mission, airBase)
         Widgets.right(
-            canvas, mission.totalCost.toString(), row.right - Ui.dp(10f), row.centerY() + Ui.dp(4f),
+            canvas, if (cost == 0) Strings.get(R.string.air_free) else cost.toString(), row.right - Ui.dp(10f), row.centerY() + Ui.dp(4f),
             Ui.dp(13f), if (enabled) Colors.of("#F2D08A") else Colors.of("#7A6B54"), bold = true
         )
     }

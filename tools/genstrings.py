@@ -78,6 +78,7 @@ UI = {
     "panel_air_subtitle": ("Funds %1$d · sorties left here this turn %2$d/%3$d",
                            "資金 %1$d · 這裡本回合還能出擊 %2$d/%3$d 次",
                            "资金 %1$d · 这里本回合还能出击 %2$d/%3$d 次"),
+    "air_free": ("Free", "免費", "免费"),
     "air_drop_detail": ("Drops infantry: level %1$d, formation ×%2$d",
                         "空降步兵：等級 %1$d、編制 ×%2$d",
                         "空降步兵：等级 %1$d、编制 ×%2$d"),
@@ -409,7 +410,7 @@ UI = {
     "help_air": ("Air power", "空軍", "空军"),
     "help_air_body": (
         "Aircraft are not units on the map. Tap one of your larger cities, or a carrier, and the Air button appears "
-        "beside Build: pick a mission, pay for it and tap a target. Targets that base can reach are marked — a "
+        "beside Build: pick a mission, pay for it and tap a target. A strike from a carrier is free: one per carrier, every turn. Targets that base can reach are marked — a "
         "flashing crosshair for a strike, a flashing parachute on every hex an airdrop can land on. "
         "The planes take off from that base, do their job and go home. "
         "A fighter strike tears into infantry, a bomber strike smashes tanks and ships, either can hit an empty "
@@ -420,7 +421,7 @@ UI = {
         "Enemy anti-air, cruisers and destroyers within two hexes of the target blunt every strike — "
         "clear the flak first, or send the planes somewhere else.",
         "飛機不是地圖上的部隊。點你的一座大城或一艘航艦，「生產」旁邊就會出現「空軍」按鈕："
-        "選一種任務、付錢、點目標。那個起飛點搆得到的目標會標出來 —— 打擊是閃爍的準星，"
+        "選一種任務、付錢、點目標。從航艦起飛的打擊不用錢：每艘航艦每回合一次。那個起飛點搆得到的目標會標出來 —— 打擊是閃爍的準星，"
         "空降則在每一格能落的地方閃一頂降落傘。飛機從那個起飛點起飛，"
         "打完就回去。戰鬥機出擊專打步兵，轟炸機出擊專打戰車與軍艦，兩者都能炸空城的城牆（轟炸機的效果是兩倍），"
         "空降則在航程內任一空著的陸地格放下一支新的步兵。機場越大，一回合飛得越多次："
@@ -428,7 +429,7 @@ UI = {
         "先是等級，再來是兩個編制，滿級時落地當回合就能攻擊。目標兩格內的敵方防空炮、巡洋艦與驅逐艦會削弱每一次空襲 —— "
         "先拔掉防空，或者換個地方炸。",
         "飞机不是地图上的部队。点你的一座大城或一艘航舰，「生产」旁边就会出现「空军」按钮："
-        "选一种任务、付钱、点目标。那个起飞点够得到的目标会标出来 —— 打击是闪烁的准星，"
+        "选一种任务、付钱、点目标。从航舰起飞的打击不用钱：每艘航舰每回合一次。那个起飞点够得到的目标会标出来 —— 打击是闪烁的准星，"
         "空降则在每一格能落的地方闪一顶降落伞。飞机从那个起飞点起飞，"
         "打完就回去。战斗机出击专打步兵，轰炸机出击专打战车与军舰，两者都能炸空城的城墙（轰炸机的效果是两倍），"
         "空降则在航程内任一空着的陆地格放下一支新的步兵。机场越大，一回合飞得越多次："
@@ -549,9 +550,9 @@ UNITS = {
         "除非有東西靠得夠近或驅逐艦來掃，否則看不見。專門獵殺運輸艦。",
         "除非有东西靠得够近或驱逐舰来扫，否则看不见。专门猎杀运输舰。"),
     "unit_carrier": ("Carrier", "航空母艦", "航空母舰",
-        "A moving airfield: flies one air mission a turn from wherever it is.",
-        "移動的機場：每回合可以從所在位置出擊一次空中任務。",
-        "移动的机场：每回合可以从所在位置出击一次空中任务。"),
+        "A moving airfield: one free air strike a turn from wherever it is.",
+        "移動的機場：每回合可以從所在位置免費空襲一次。",
+        "移动的机场：每回合可以从所在位置免费空袭一次。"),
 }
 
 SKILLS = {

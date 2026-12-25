@@ -144,34 +144,40 @@ class AiPlayer(private val session: Session, private val nationId: Int) {
      * 先轟再走：空襲排在生產與部隊行動之前，讓地面部隊去收打殘的目標。
      *
      * 只在「打下去的價值」接近任務價錢時才飛 —— 拿一百多塊的轟炸去刮一支
-     * 九十塊的步兵是虧本生意。每回合架次設上限，錢才不會全燒在天上。
+     * 九十塊的步兵是虧本生意。每回合付錢的架次設上限，錢才不會全燒在天上。
      * 空降不給 AI 用：它挑落點的眼光不夠，只會把傘兵丟進包圍圈送死。
      */
     private fun flyOneMission(): Boolean {
-        if (sortiesFlown >= MAX_SORTIES_PER_TURN) return false
         var bestMission: AirMission? = null
         var bestTile = -1
         var bestRatio = MIN_SORTIE_VALUE_RATIO
+        var bestFree = false
         for (mission in AirMission.ALL) {
             if (!mission.isStrike) continue
-            if (nation.funds < mission.totalCost + AIR_RESERVE) continue
             AirOps.collectTargets(session, nationId, mission, airTargets)
             for (tile in airTargets) {
                 val defender = AirOps.strikeTarget(session, nationId, mission, tile) ?: continue
                 val dealt = AirOps.previewDamage(session, nationId, mission, defender)
                 var value = worth(defender, dealt)
                 if (dealt >= defender.hp) value += defender.kind.cost * defender.size * 0.5f
-                val ratio = value / mission.totalCost
+                // 艦載機不用錢，打得到就該飛，而且先飛；付錢的才要算划不划算。
+                val free = AirOps.costFrom(session, mission, AirOps.launchBase(session, nationId, mission, tile)) == 0
+                if (!free) {
+                    if (sortiesFlown >= MAX_SORTIES_PER_TURN) continue
+                    if (nation.funds < mission.totalCost + AIR_RESERVE) continue
+                }
+                val ratio = value / mission.totalCost + if (free) FREE_SORTIE_BONUS else 0f
                 if (ratio > bestRatio) {
                     bestRatio = ratio
                     bestMission = mission
                     bestTile = tile
+                    bestFree = free
                 }
             }
         }
         val mission = bestMission ?: return false
         if (AirOps.fly(session, nationId, mission, bestTile) == null) return false
-        sortiesFlown++
+        if (!bestFree) sortiesFlown++
         return true
     }
 
@@ -945,6 +951,9 @@ class AiPlayer(private val session: Session, private val nationId: Int) {
 
         /** 預期戰果至少要值任務價錢的這個比例才飛。 */
         const val MIN_SORTIE_VALUE_RATIO = 0.75f
+
+        /** 免費的出擊排在所有付錢的前面。 */
+        const val FREE_SORTIE_BONUS = 100f
         /**
          * 這個國家受不受造兵上限：固守性格的國家，或地盤超過 [HUGE_NATION_CITIES] 座城的勢力。
          *

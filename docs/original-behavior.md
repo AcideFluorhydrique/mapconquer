@@ -380,6 +380,7 @@ enemies(P) = 與玩家 P 分屬敵對陣營的國家 ∪ 目前與 P 交戰中�
 - 價錢不隨科技變（一律 150），所以高科技的空降比造同樣的部隊便宜。這跟原版一致，
   是刻意保留的：本專案的科技很貴，便宜的空降就是研發的回報。
 - 機場一回合的架次等於城市的工業等級（2–4 次），航艦 1 次（`AirOps.sortieCapacity`）。
+- 航艦的那一次打擊不用錢，空降照付（`AirOps.costFrom`）。本專案的規則。
   這是本專案的規則；原版的架次限制未研究。
 - 測試：`SessionTest` 的 ``air research makes paratroopers better, at the same price``、
   ``a carrier flies once a turn, however big the cities are``。

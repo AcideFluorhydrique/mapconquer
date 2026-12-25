@@ -616,6 +616,32 @@ class SessionTest {
         assertTrue("城裡的機場還能飛", AirOps.canFly(s, 0, AirMission.FIGHTER, target))
     }
 
+    /** 艦載機是航艦的主砲，不該另外收費；空降會生出一支部隊，照付。 */
+    @Test
+    fun `a carrier strikes for free, but an airdrop still costs money`() {
+        val s = session(
+            listOf(
+                ScenarioUnit("AAA", 2, 5, "CARRIER", 1, ""),
+                ScenarioUnit("BBB", 4, 4, "INFANTRY", 1, "", size = 4)
+            )
+        )
+        val target = s.units.first { it.kind == UnitKind.INFANTRY }.tile
+        val deck = AirOps.baseAt(s, 0, s.units.first { it.kind == UnitKind.CARRIER }.tile)
+        s.nations[0].funds = 0
+        assertEquals(AirOps.Blocker.NONE, AirOps.blocker(s, 0, AirMission.BOMBER, deck))
+        assertEquals(AirOps.Blocker.NO_FUNDS, AirOps.blocker(s, 0, AirMission.AIRDROP, deck))
+        val targets = ArrayList<Int>()
+        AirOps.collectTargets(s, 0, AirMission.FIGHTER, targets, deck)
+        assertTrue(target in targets)
+
+        s.nations[0].funds = 1_000
+        assertNotNull("不指定起飛點時先用免費的甲板", AirOps.fly(s, 0, AirMission.FIGHTER, target))
+        assertEquals(1_000, s.nations[0].funds)
+        assertEquals("一回合只有一次", AirOps.Blocker.NO_BASE, AirOps.blocker(s, 0, AirMission.FIGHTER, deck))
+        assertNotNull(AirOps.fly(s, 0, AirMission.FIGHTER, target))
+        assertEquals("城裡的機場照樣收費", 1_000 - AirMission.FIGHTER.totalCost, s.nations[0].funds)
+    }
+
     @Test
     fun `air research makes paratroopers better, at the same price`() {
         fun dropWith(tech: Int): ArmyUnit {
