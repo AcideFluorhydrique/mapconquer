@@ -9,18 +9,18 @@ rows 19
 [terrain]
 ~~~------------------~--dcc--~~~~~~~--dd--~~~--ddddd^^^^dddddd
 ~-----------dc--dd---~---d--~~~~~~~--ddd--~~~---ddddc^^ddddddd
-----ddchhdhhdddddddd--~-----~~~~~~~~------~~~~----ddd--dddd---
+----ddchhdhhddddddcd--~-----~~~~~~~~------~~~~----ddd--dddd---
 --ddddhhhhhhddddddd--~~--c--~~~~~~~~----------~--------------d
 chdddddddddhdddddddd--~~----~~~~~~~~~~~~-------~~------------d
 hhdddddddddddddddddd--~~---~~~~~~~~~~~~--dhch--~~~~~~~--cd---d
-dddddddddddddddddddd--~~~~~~~~~~~~~~~~~~-------~~~~~~~--d-----
+dddddddddddddddddddc--~~~~~~~~~~~~~~~~~~-------~~~~~~~--d-----
 dddddddddddddddddd---~~~~~~~~~~~~~~~~~~~------~~~~~~~~-------d
 ddddddddddddddddddd----~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~---~--c
 dddddddddddddddddddd------~~~~~~~~~------~~~~~~~~~~~~~~~~~--rd
 dddddddddddddddddddddd------~~~~~~--------~~~~~~~~~~~~~~~~--rd
-ddddddddddddddddddddddddd---~~~~~---dddd----~~~~~~~~~~~~~--crd
-ddddddddddddddddddddddddddd---~~~--dddddd-------~~~-----~---cd
-ddddddddddddddddddddddddddd-------ddddddddd----------------crd
+dddddddddddddddddddddddcd---~~~~~---dddd----~~~~~~~~~~~~~--crd
+ddddddddddddddddddddddddddd---~~~--cddddd-------~~~-----~---cc
+ddddddddddddddddddddddddddd-------dddddddcd----------------crd
 ddddddddddddddddddddddddddddd------dddddddddddd-----rrr---ccrd
 ddddddddddddddddddddddddddddddd----ddddddddddddddddcrrcrdddddd
 ddddddddddddddddddddddddddddddddd-dddddddddddddddddd:r:cdddddd
@@ -29,24 +29,24 @@ dddddddddddddddddddddddddddddddddddddddddddddddddddddrddd^^ddd
 
 [provinces]
 24:-1 2:14 1:13 11:-1 2:15 7:-1 15:18
-12:-1 2:2 2:-1 2:2 7:-1 1:13 11:-1 3:15 8:-1 14:18
-4:-1 7:0 9:2 30:-1 3:18 2:-1 4:18 3:-1
-2:-1 1:1 7:0 9:2 6:-1 1:16 35:-1 1:19
-4:1 7:0 9:2 41:-1 1:19
-3:1 7:0 10:2 21:-1 4:15 11:-1 2:17 3:-1 1:19
-4:1 7:0 9:2 36:-1 1:17 5:-1
-3:1 7:0 8:2 43:-1 1:19
-4:1 7:0 8:2 42:-1 1:19
-4:1 7:0 9:2 40:-1 2:19
-5:1 7:0 10:2 38:-1 1:5 1:4
-5:1 7:0 13:2 11:-1 4:8 19:-1 1:5 2:4
-6:1 7:0 14:2 8:-1 6:8 19:-1 2:4
-6:1 7:0 14:2 7:-1 9:8 16:-1 3:3
-7:1 7:0 15:2 6:-1 12:8 5:-1 2:8 1:9 3:-1 1:12 1:6 2:3
-7:1 7:0 16:2 1:8 4:-1 18:8 4:9 1:12 2:6 2:3
-8:1 7:0 15:2 3:8 1:-1 19:8 2:7 3:10 3:6 1:3
-8:1 7:0 14:2 22:8 4:7 3:11 3:6 1:3
-9:1 7:0 14:2 21:8 4:7 4:11 3:6
+12:-1 2:2 2:-1 2:20 7:-1 1:13 11:-1 3:15 8:-1 14:18
+4:-1 7:0 5:2 4:20 30:-1 3:18 2:-1 4:18 3:-1
+2:-1 1:1 7:0 6:2 3:20 6:-1 1:16 35:-1 1:19
+4:1 7:0 5:2 4:20 41:-1 1:19
+3:1 7:0 6:2 1:20 3:21 21:-1 4:15 11:-1 2:17 3:-1 1:19
+4:1 7:0 4:2 5:21 36:-1 1:17 5:-1
+3:1 7:0 4:2 4:21 43:-1 1:19
+4:1 7:0 3:2 5:21 42:-1 1:19
+4:1 7:0 2:2 7:21 40:-1 2:19
+5:1 7:0 1:2 7:21 2:22 38:-1 1:5 1:4
+5:1 7:0 6:21 7:22 11:-1 3:23 1:24 19:-1 1:5 1:4 1:25
+6:1 6:0 6:21 9:22 8:-1 4:23 2:24 19:-1 1:4 1:25
+6:1 6:0 5:21 10:22 7:-1 4:23 5:24 16:-1 2:3 1:25
+7:1 5:0 5:21 12:22 6:-1 4:23 8:24 5:-1 2:8 1:9 3:-1 1:12 1:6 2:3
+7:1 4:0 5:21 15:22 4:-1 3:23 8:24 7:8 4:9 1:12 2:6 2:3
+8:1 3:0 5:21 15:22 2:23 1:-1 5:23 7:24 7:8 2:7 3:10 3:6 1:3
+8:1 2:0 5:21 15:22 8:23 8:24 5:8 4:7 3:11 3:6 1:3
+9:1 1:0 5:21 16:22 8:23 7:24 5:8 4:7 4:11 3:6
 
 [meta]
 0|prov_algiers|3|6,2
@@ -69,3 +69,9 @@ dddddddddddddddddddddddddddddddddddddddddddddddddddddrddd^^ddd
 17|prov_nicosia|1|56,5
 18|prov_antalya|1|52,1
 19|prov_beirut|2|61,8
+20|prov_tunis|2|18,2
+21|prov_sfax|1|19,6
+22|prov_tripoli|2|23,11
+23|prov_benghazi|1|35,12
+24|prov_tobruk|1|41,13
+25|prov_amman|1|61,12

@@ -2,7 +2,7 @@ A turn-based grand-strategy game on a hex grid. Move armies, hold supply lines, 
 cities, and decide who the next war is with.
 
 CAMPAIGN
-Four chapters and 54 missions: World War II in Europe, World War II in the Pacific, the
+Four chapters and 58 missions: World War II in Europe, World War II in the Pacific, the
 Cold War, and the Ashen War that follows it. They open on real battles and turn into
 alternate history, with story events in the middle of the fighting: allies join, lines
 collapse, friends turn on you. Every mission has its own goal: take the named cities, or hold them

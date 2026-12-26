@@ -281,6 +281,28 @@ class StoryTest {
         assertTrue("第二枚要接得下去", "dow_second" in answered.firedStory)
     }
 
+    /** 船團就停在日本外海，部隊已經在船上，第一回合就能下船或繼續前進。 */
+    @Test
+    fun `the invasion fleet waits off japan with troops aboard`() {
+        val s = session("campaign_ww2_downfall", Difficulty.OFFICER)
+        val usa = s.id("USA")
+        val ships = s.unitsOf(usa).filter { it.kind == UnitKind.TRANSPORT_SHIP }
+        assertTrue("每艘船都有人", ships.isNotEmpty() && ships.all { it.cargo.isNotEmpty() })
+        for (ship in ships) for (id in ship.cargo) {
+            val passenger = s.unitById(id)!!
+            assertTrue("還在船上", passenger.isLoaded)
+            assertEquals(ship.id, passenger.transportId)
+            assertEquals(ship.tile, passenger.tile)
+        }
+        // 關東以東有航艦，日本的軍艦貼著海岸。
+        assertTrue(s.unitsOf(usa).any { it.kind == UnitKind.CARRIER && s.map.colOf(it.tile) > s.map.colOf(s.map.provinces[s.province("tokyo")].capitalTile) })
+        val around = IntArray(6)
+        for (ship in s.unitsOf(s.id("JPN")).filter { it.kind == UnitKind.DESTROYER }) {
+            val n = s.map.neighbours(ship.tile, around)
+            assertTrue((0 until n).any { s.map.isLand(around[it]) })
+        }
+    }
+
     @Test
     fun `the soviets land in hokkaido as allies`() {
         val s = session("campaign_ww2_downfall", Difficulty.RECRUIT)

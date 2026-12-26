@@ -1291,6 +1291,262 @@ STORY_TEXT = {
     "person_anami": ("Anami", "阿南惟幾", "阿南惟几"),
     "person_vasilevsky": ("Vasilevsky", "華西列夫斯基", "华西列夫斯基"),
     "person_truman": ("Truman", "杜魯門", "杜鲁门"),
+    "scn_campaign_ww2_norway": (
+        "1940 · Weser Exercise",
+        "1940 · 威瑟演習",
+        "1940 · 威瑟演习"),
+    "scn_campaign_ww2_norway_desc": (
+        "The landing force is already at sea, in three groups along two thousand kilometres of coast. Take Oslo, Trondheim and Narvik before the Royal Navy finds you.",
+        "登陸部隊已經在海上，分成三群，散在兩千公里的海岸線外。在皇家海軍找到你之前，拿下奧斯陸、特隆赫姆與納爾維克。",
+        "登陆部队已经在海上，分成三群，散在两千公里的海岸线外。在皇家海军找到你之前，拿下奥斯陆、特隆赫姆与纳尔维克。"),
+    "scn_campaign_ww2_balkans": (
+        "1941 · Balkans and Crete",
+        "1941 · 巴爾幹與克里特",
+        "1941 · 巴尔干与克里特"),
+    "scn_campaign_ww2_balkans_desc": (
+        "Belgrade has changed its mind, and the timetable for the east has to wait. Strike from four borders at once, take Belgrade and Athens, then cross to Crete.",
+        "貝爾格勒反悔了，東線的時間表只好延後。從四面國境同時出擊，拿下貝爾格勒與雅典，再渡海去克里特。",
+        "贝尔格莱德反悔了，东线的时间表只好延后。从四面国境同时出击，拿下贝尔格莱德与雅典，再渡海去克里特。"),
+    "scn_campaign_ww2_guadalcanal": (
+        "1942 · Guadalcanal",
+        "1942 · 瓜達康納爾",
+        "1942 · 瓜达尔卡纳尔"),
+    "scn_campaign_ww2_guadalcanal_desc": (
+        "The first step back. The marines are in the boats off an island nobody had heard of last month. Take its airfield, then climb the Solomons to Bougainville while the Australians push on Lae.",
+        "反攻的第一步。陸戰隊已經在船上，外面是一座上個月還沒人聽過的島。先拿下島上的機場，再沿著所羅門群島打上布干維爾；澳軍會往萊城推進。",
+        "反攻的第一步。陆战队已经在船上，外面是一座上个月还没人听过的岛。先拿下岛上的机场，再沿着所罗门群岛打上布干维尔；澳军会往莱城推进。"),
+    "scn_campaign_ww2_okinawa": (
+        "1945 · Okinawa",
+        "1945 · 沖繩",
+        "1945 · 冲绳"),
+    "scn_campaign_ww2_okinawa_desc": (
+        "The last island before Japan. Nobody will stop you on the beach. They are waiting in the hills around Naha, and at an airfield you cannot see.",
+        "日本本土前面的最後一座島。海灘上不會有人攔你，他們在那霸周圍的山裡等著，還有一些在你看不見的機場上等著。",
+        "日本本土前面的最后一座岛。海滩上不会有人拦你，他们在那霸周围的山里等着，还有一些在你看不见的机场上等着。"),
+    "story_nor_oscarsborg_title": (
+        "Moses and Aaron",
+        "摩西與亞倫",
+        "摩西与亚伦"),
+    "story_nor_oscarsborg": (
+        "The guns at Oscarsborg were made in 1893, and somebody named them Moses and Aaron. \"Either I will be decorated or I will be court-martialled. Fire!\" Germany's newest cruiser is at the bottom of the fjord.",
+        "奧斯卡堡的大砲是 1893 年造的，有人替它們取名叫摩西與亞倫。「我不是受勳，就是上軍事法庭。開火！」德國最新的巡洋艦沉到了峽灣底下。",
+        "奥斯卡堡的大炮是 1893 年造的，有人替它们取名叫摩西与亚伦。「我不是受勋，就是上军事法庭。开火！」德国最新的巡洋舰沉到了峡湾底下。"),
+    "story_nor_denmark_title": (
+        "Before Breakfast",
+        "早餐之前",
+        "早餐之前"),
+    "story_nor_denmark": (
+        "Denmark's war lasted about six hours. Most of the country learned of it from leaflets, in very bad Danish.",
+        "丹麥的戰爭打了大約六個小時。大多數人是從傳單上知道的，上面的丹麥文寫得很糟。",
+        "丹麦的战争打了大约六个小时。大多数人是从传单上知道的，上面的丹麦文写得很糟。"),
+    "story_nor_king_title": (
+        "The King Says No",
+        "國王說不",
+        "国王说不"),
+    "story_nor_king": (
+        "The envoy wants a new government. The king tells his ministers he cannot appoint it, and that he will abdicate if they disagree. Nobody disagrees. The gold reserve has already left by fish lorry.",
+        "特使要求換一個政府。國王告訴大臣們，他不能任命那個人；如果他們不同意，他就退位。沒有人不同意。國庫的黃金已經用運魚的卡車載走了。",
+        "特使要求换一个政府。国王告诉大臣们，他不能任命那个人；如果他们不同意，他就退位。没有人不同意。国库的黄金已经用运鱼的卡车载走了。"),
+    "story_nor_narvik_title": (
+        "Warspite in the Fjord",
+        "厭戰號進峽灣",
+        "厌战号进峡湾"),
+    "story_nor_narvik": (
+        "A battleship has no business inside a fjord. Warspite went in anyway, behind nine destroyers, and the British are ashore near Narvik.",
+        "戰艦沒有道理開進峽灣。厭戰號還是跟在九艘驅逐艦後面開進去了，英軍在納爾維克附近上了岸。",
+        "战列舰没有道理开进峡湾。厌战号还是跟在九艘驱逐舰后面开进去了，英军在纳尔维克附近上了岸。"),
+    "story_nor_aandalsnes_title": (
+        "A Landing with No Skis",
+        "沒帶雪板的登陸",
+        "没带滑雪板的登陆"),
+    "story_nor_aandalsnes": (
+        "Another British brigade has landed at Andalsnes. They have brought no skis, no maps, and a school geography book.",
+        "又有一個英國旅在翁達爾斯內斯上岸。他們沒帶雪板，沒帶地圖，帶了一本學校的地理課本。",
+        "又有一个英国旅在翁达尔斯内斯上岸。他们没带滑雪板，没带地图，带了一本学校的地理课本。"),
+    "story_nor_leave_title": (
+        "Called Home",
+        "被叫回去了",
+        "被叫回去了"),
+    "story_nor_leave": (
+        "France is falling, and London wants its men back. The Norwegians are told after the ships are loaded.",
+        "法國快撐不住了，倫敦要把部隊叫回去。挪威人是在船都裝好之後才被通知的。",
+        "法国快撑不住了，伦敦要把部队叫回去。挪威人是在船都装好之后才被通知的。"),
+    "story_nor_won_title": (
+        "Iron and Heavy Water",
+        "鐵礦與重水",
+        "铁矿与重水"),
+    "story_nor_won": (
+        "The ore trains run again. So does a small factory at Rjukan that makes nothing but water. Somebody in London has just asked for its floor plan.",
+        "運礦砂的火車又開動了。尤坎有一座只生產水的小工廠，也重新開工。倫敦有人剛剛要了它的平面圖。",
+        "运矿砂的火车又开动了。尤坎有一座只生产水的小工厂，也重新开工。伦敦有人刚刚要了它的平面图。"),
+    "story_bal_coup_title": (
+        "Better War than the Pact",
+        "寧要戰爭，不要條約",
+        "宁要战争，不要条约"),
+    "story_bal_coup": (
+        "Yugoslavia signed on Tuesday. On Thursday there was a new government, a seventeen-year-old king, and the whole of Belgrade in the street shouting: \"Better war than the pact!\"",
+        "南斯拉夫星期二簽了約。星期四換了政府，國王十七歲，整個貝爾格勒都在街上喊：「寧要戰爭，不要條約！」",
+        "南斯拉夫星期二签了约。星期四换了政府，国王十七岁，整个贝尔格莱德都在街上喊：「宁要战争，不要条约！」"),
+    "story_bal_zagreb_title": (
+        "Flowers in Zagreb",
+        "札格雷布的花",
+        "萨格勒布的花"),
+    "story_bal_zagreb": (
+        "Part of the crowd in Zagreb is throwing flowers at the tanks. The army that was supposed to stop them is coming apart along its own borders.",
+        "札格雷布有一部分人在向戰車丟花。本來該擋住它們的那支軍隊，正沿著自己內部的界線裂開。",
+        "萨格勒布有一部分人在向坦克丢花。本来该挡住它们的那支军队，正沿着自己内部的界线裂开。"),
+    "story_bal_metaxas_title": (
+        "The Metaxas Line",
+        "梅塔克薩斯防線",
+        "梅塔克萨斯防线"),
+    "story_bal_metaxas": (
+        "One fort on the line held to the end. When its garrison finally walked out, the Germans presented arms.",
+        "防線上有一座要塞守到最後。守軍終於走出來的時候，德軍向他們舉槍致敬。",
+        "防线上有一座要塞守到最后。守军终于走出来的时候，德军向他们举枪致敬。"),
+    "story_bal_acropolis_title": (
+        "The Flag on the Acropolis",
+        "衛城上的旗",
+        "卫城上的旗"),
+    "story_bal_acropolis": (
+        "The flag went up over the Acropolis in April. One night in May two students climbed a crack in the rock and took it down again. It has not been found.",
+        "旗子四月升上了衛城。五月的一個晚上，兩個學生從岩縫爬上去，又把它拿了下來。到現在還沒找到。",
+        "旗子四月升上了卫城。五月的一个晚上，两个学生从岩缝爬上去，又把它拿了下来。到现在还没找到。"),
+    "story_bal_crete_title": (
+        "The Graveyard of the Parachutists",
+        "傘兵的墳場",
+        "伞兵的坟场"),
+    "story_bal_crete": (
+        "The islanders came out with kitchen knives and their grandfathers' rifles. Crete is yours, and there will never be another airborne operation like it.",
+        "島民拿著菜刀和祖父的步槍出來了。克里特是你的，可是再也不會有第二次這樣的空降了。",
+        "岛民拿着菜刀和祖父的步枪出来了。克里特是你的，可是再也不会有第二次这样的空降了。"),
+    "story_bal_won_title": (
+        "Five Weeks",
+        "五個星期",
+        "五个星期"),
+    "story_bal_won": (
+        "The south is quiet. The tanks are going back to Poland by rail, five weeks behind schedule. In Russia, five weeks is the distance between dust and mud.",
+        "南邊安靜了。戰車正搭火車回波蘭，比時間表晚了五個星期。在俄國，五個星期就是塵土與泥漿之間的距離。",
+        "南边安静了。坦克正搭火车回波兰，比时间表晚了五个星期。在俄国，五个星期就是尘土与泥浆之间的距离。"),
+    "story_gua_airfield_title": (
+        "Henderson Field",
+        "韓德森機場",
+        "亨德森机场"),
+    "story_gua_airfield": (
+        "They left a runway almost finished, a refrigeration plant and a great deal of rice. The marines have put up a sign: \"Tojo Ice Factory, under new management.\"",
+        "他們留下一條快鋪好的跑道、一座製冰廠和很多米。陸戰隊掛了一塊牌子：「東條製冰廠，換人經營。」",
+        "他们留下一条快铺好的跑道、一座制冰厂和很多米。陆战队挂了一块牌子：「东条制冰厂，换人经营。」"),
+    "story_gua_savo_title": (
+        "Savo Island",
+        "薩沃島",
+        "萨沃岛"),
+    "story_gua_savo": (
+        "It took thirty-two minutes, in the dark. Four cruisers are gone, and sailors have started calling this stretch of water Ironbottom Sound.",
+        "只花了三十二分鐘，而且是在黑夜裡。四艘巡洋艦沒了，水兵開始把這片海叫做「鐵底灣」。",
+        "只花了三十二分钟，而且是在黑夜里。四艘巡洋舰没了，水兵开始把这片海叫做「铁底湾」。"),
+    "story_gua_express_title": (
+        "The Tokyo Express",
+        "東京快車",
+        "东京快车"),
+    "story_gua_express": (
+        "Every night the destroyers come down the Slot, put soldiers on the beach, and are gone before the aircraft wake up. The marines set their watches by it.",
+        "每天晚上，驅逐艦沿著「槽海」下來，把士兵放上海灘，在飛機起床之前就走了。陸戰隊拿它來對錶。",
+        "每天晚上，驱逐舰沿着「槽海」下来，把士兵放上海滩，在飞机起床之前就走了。陆战队拿它来对表。"),
+    "story_gua_kokoda_title": (
+        "The Kokoda Track",
+        "科科達小徑",
+        "科科达小径"),
+    "story_gua_kokoda": (
+        "One man wide, and up or down all the way. The wounded are carried out by Papuan bearers, who have not dropped a single stretcher.",
+        "路只有一個人寬，不是上坡就是下坡。傷兵由巴布亞的挑夫抬出來，他們一副擔架都沒有掉過。",
+        "路只有一个人宽，不是上坡就是下坡。伤兵由巴布亚的挑夫抬出来，他们一副担架都没有掉过。"),
+    "story_gua_battleships_title": (
+        "Two Battleships by Night",
+        "夜裡的兩艘戰艦",
+        "夜里的两艘战列舰"),
+    "story_gua_battleships": (
+        "Fourteen-inch shells are falling on the runway. Those are not destroyers.",
+        "十四吋砲彈正落在跑道上。那不是驅逐艦。",
+        "十四英寸炮弹正落在跑道上。那不是驱逐舰。"),
+    "story_gua_yamamoto_title": (
+        "On Schedule",
+        "準時",
+        "准时"),
+    "story_gua_yamamoto": (
+        "The admiral was famous for being punctual. Somebody had read his timetable. His aircraft is in the jungle on Bougainville, and he is still holding his sword.",
+        "那位司令官出了名的準時，而有人讀到了他的行程表。他的座機掉在布干維爾的叢林裡，他手上還握著軍刀。",
+        "那位司令官出了名的准时，而有人读到了他的行程表。他的座机掉在布干维尔的丛林里，他手上还握着军刀。"),
+    "story_gua_won_title": (
+        "The Way North",
+        "往北的路",
+        "往北的路"),
+    "story_gua_won": (
+        "\"Guadalcanal is no longer merely the name of an island,\" a Japanese officer writes. \"It is the name of the graveyard of the army.\"",
+        "一位日本軍官寫道：「瓜達康納爾不再只是一座島的名字，它是陸軍墳場的名字。」",
+        "一位日本军官写道：「瓜达尔卡纳尔不再只是一座岛的名字，它是陆军坟场的名字。」"),
+    "story_oki_easter_title": (
+        "Love Day",
+        "L 日",
+        "L 日"),
+    "story_oki_easter": (
+        "Easter Sunday, and April Fools' Day. Sixty thousand men walk ashore and nobody shoots. The veterans like it less than anything they have ever seen.",
+        "今天是復活節，也是愚人節。六萬人走上岸，沒有人開槍。老兵們從來沒有這麼不安過。",
+        "今天是复活节，也是愚人节。六万人走上岸，没有人开枪。老兵们从来没有这么不安过。"),
+    "story_oki_kamikaze_title": (
+        "Floating Chrysanthemums",
+        "菊水",
+        "菊水"),
+    "story_oki_kamikaze": (
+        "They come in low out of the sun, hundreds of them. One destroyer has put up a sign with a huge arrow: \"Carriers this way.\"",
+        "他們從太陽的方向低空飛來，一來就是幾百架。有一艘驅逐艦掛了一塊牌子，上面畫著大箭頭：「航空母艦往這邊。」",
+        "他们从太阳的方向低空飞来，一来就是几百架。有一艘驱逐舰挂了一块牌子，上面画着大箭头：「航空母舰往这边。」"),
+    "story_oki_yamato_title": (
+        "A One-Way Ticket",
+        "單程票",
+        "单程票"),
+    "story_oki_yamato": (
+        "The largest battleship ever built has left the Inland Sea with no air cover. Her orders are to run aground on Okinawa and fight as a fort until nothing is left.",
+        "史上最大的戰艦駛出了瀨戶內海，沒有任何飛機掩護。它的命令是衝上沖繩的海灘擱淺，當一座要塞打到什麼都不剩。",
+        "史上最大的战列舰驶出了濑户内海，没有任何飞机掩护。它的命令是冲上冲绳的海滩搁浅，当一座要塞打到什么都不剩。"),
+    "story_oki_yamato_sunk_title": (
+        "The Cloud over Yamato",
+        "大和上空的雲",
+        "大和上空的云"),
+    "story_oki_yamato_sunk": (
+        "The smoke could be seen from Kyushu. The age of the battleship is over, and everybody who saw it knew.",
+        "那道煙在九州都看得見。戰艦的時代結束了，看到的人都知道。",
+        "那道烟在九州都看得见。战列舰的时代结束了，看到的人都知道。"),
+    "story_oki_ridge_title": (
+        "The Far Side of the Ridge",
+        "山脊的另一面",
+        "山脊的另一面"),
+    "story_oki_ridge": (
+        "The guns were never on this side of the hill. The whole garrison is dug into the back slope, and now it is coming over the top.",
+        "大砲從來不在山的這一面。整支守軍都挖在反斜面裡，現在他們翻過來了。",
+        "大炮从来不在山的这一面。整支守军都挖在反斜面里，现在他们翻过来了。"),
+    "story_oki_doss_title": (
+        "One More",
+        "再救一個",
+        "再救一个"),
+    "story_oki_doss": (
+        "A medic who refuses to carry a rifle stayed on the escarpment all night, lowering wounded men on a rope. He says he prayed for one more each time. There were about seventy-five.",
+        "有個不肯拿槍的醫護兵整晚留在懸崖上，用繩子把傷兵一個個放下來。他說他每次都祈禱再救一個。總共大約七十五個。",
+        "有个不肯拿枪的医护兵整晚留在悬崖上，用绳子把伤兵一个个放下来。他说他每次都祈祷再救一个。总共大约七十五个。"),
+    "story_oki_won_title": (
+        "Five Hundred and Fifty Kilometres",
+        "五百五十公里",
+        "五百五十公里"),
+    "story_oki_won": (
+        "The guns have stopped. A quarter of the island's people are dead. Kyushu is five hundred and fifty kilometres away, and the planners are reading the casualty lists again.",
+        "砲聲停了。島上四分之一的居民死了。九州在五百五十公里外，參謀們又把傷亡名單讀了一遍。",
+        "炮声停了。岛上四分之一的居民死了。九州在五百五十公里外，参谋们又把伤亡名单读了一遍。"),
+    "story_indo_cuchi_title": (
+        "Under Cu Chi",
+        "古芝地下",
+        "古芝地下"),
+    "story_indo_cuchi": (
+        "The Americans built their base at Cu Chi and could not work out who was shooting at them from inside it. There are two hundred kilometres of tunnel under the mess hall.",
+        "美軍把基地蓋在古芝，卻想不通是誰在基地裡面朝他們開槍。餐廳底下有兩百公里的地道。",
+        "美军把基地盖在古芝，却想不通是谁在基地里面朝他们开枪。餐厅底下有两百公里的地道。"),
 }
 
 # 有臺詞的歷史人物。事件的說話者寫成「國家/代號」，字串是 `person_<代號>`。

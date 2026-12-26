@@ -132,7 +132,7 @@ python3 tools/genstrings.py   # → app/src/main/res/values*/strings.xml
   世界地圖與舊的區域地圖用它。這些是原創的簡化輪廓，不是從任何資料庫轉出來的。
   這裡也列出哪些陸塊之間絕對不能相連（各個島嶼，以及阿拉伯半島對非洲這類配對）。
 - `tools/theatres.py` —— 戰區地圖：每一張的範圍、自己的城市清單（歸屬是開戰當天的歸屬）、
-  要畫哪些河，以及手繪的地勢與植被多邊形。劇情關卡的 23 張在 `tools/theatres_story.py`。
+  要畫哪些河，以及手繪的地勢與植被多邊形。劇情關卡的 26 張在 `tools/theatres_story.py`。
 - `tools/naturalearth.py` 與 `tools/data/` —— 戰區地圖的海岸線與河流取自
   [Natural Earth](https://www.naturalearthdata.com)，屬於公有領域。版本庫裡只放每個
   戰區用得到的那一小塊裁切檔，所以產生地圖不需要網路。
@@ -141,7 +141,9 @@ python3 tools/genstrings.py   # → app/src/main/res/values*/strings.xml
 - `tools/places.py` —— 省份與國家的唯一資料來源：一列一座城市，帶座標、城市等級、
   歸屬國，以及三種語言的名字；還有各年份國家怎麼合併、分裂、結盟。地圖檔與翻譯都由
   這張表產生，所以兩邊永遠不會走鐘。
-- `tools/scenarios.py` —— 戰役關卡的定義。
+- `tools/scenarios.py` —— 戰役關卡的定義，以及逐關的兵力倍數（`REINFORCE`）與部署例外
+  （`SECTOR`、`FLEET`）。部隊開局站在哪裡由 `genworld.py` 的 `Deployment` 決定：進攻方集結在
+  離目標最近的邊界上、有幾支已經越境，或是裝在目標外海的運輸艦上；防守方守防線、目標與自己的海岸。
 - `tools/campaign_story.py` 與 `tools/story_text.py` —— 劇情關卡、所有關卡的劇情事件，
   以及它們三種語言的文字。一則事件是「什麼難度以上、誰在說話、條件、效果」，條件要全部
   成立才發生，而且只發生一次；選擇題要玩家按了「是」才有效果。寫法見 `campaign_story.py` 開頭，遊戲裡的規則見 `game/Story.kt`。

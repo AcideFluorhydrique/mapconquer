@@ -948,7 +948,7 @@ def write_campaign(built, mission):
             mission.get("renames", places.WW2_RENAMES).get(code, "nation_" + code.lower()),
             colour, capital, profile, funds,
             ",".join(str(v) for v in mission.get("tech", {}).get(code, [1, 1, 1, 0, 0, 1])),
-            mission.get("flags", {}).get(code) or places.flag_for(code, mission["year"]),
+            mission.get("flags", {}).get(code) or places.flag_for(code, mission["year"], bloc_of(code, mission["blocs"])),
             bloc_of(code, mission["blocs"]),
             mission.get("entry", {}).get(code, 1),
         ))
@@ -963,7 +963,7 @@ def write_campaign(built, mission):
     lines.append("")
     lines.append("[units]")
     taken = set()
-    lines.extend(campaign_units(built, deploy, mission, taken))
+    lines.extend(campaign_units(built, deploy, owners, mission, taken))
     lines.extend(garrison_only(built, owners, bystanders, taken))
     lines.append("")
     lines.append("[playable]")
@@ -994,29 +994,6 @@ def write_campaign(built, mission):
 
 NAVAL_KINDS = ("DESTROYER", "CRUISER", "TRANSPORT_SHIP", "SUBMARINE",
                "CARRIER", "BATTLESHIP")
-
-
-def spread_from(built, seeds, rings, enter, keep):
-    """從 [seeds] 同時往外展開 [rings] 圈，回傳 [keep] 收下的格子，近的在前。"""
-    grid = built.grid
-    seen = set(seeds)
-    frontier = list(dict.fromkeys(seeds))
-    order = [t for t in frontier if keep(t)]
-    for _ring in range(rings):
-        nxt = []
-        for tile in frontier:
-            for c, r in grid.neighbours(tile % grid.cols, tile // grid.cols):
-                j = grid.index(c, r)
-                if j in seen:
-                    continue
-                seen.add(j)
-                if not enter(j):
-                    continue
-                nxt.append(j)
-                if keep(j):
-                    order.append(j)
-        frontier = nxt
-    return order
 
 
 def open_sea(built, minimum=60):
@@ -1066,121 +1043,377 @@ def garrison_only(built, owners, codes, taken):
 
 
 # 站在後排的兵種：打得遠的、不能打的。其餘的面對敵人。
-REAR_KINDS = {"ARTILLERY", "ROCKET", "ANTI_AIR", "SUPPLY_TRUCK", "HEADQUARTERS", "TRANSPORT_SHIP", "CARRIER"}
+REAR_KINDS = {"ARTILLERY", "ROCKET", "ANTI_AIR", "SUPPLY_TRUCK", "HEADQUARTERS"}
+FAST_KINDS = ("ARMOUR", "RECON")
+FOOT_KINDS = {"INFANTRY", "MARINE", "MOUNTAIN_INFANTRY", "PARATROOPER"}
+# 上船的先後：陸戰隊先，其次步兵、戰車。司令部與補給車留在岸上。
+BOARDING = ("MARINE", "INFANTRY", "ARMOUR", "MOUNTAIN_INFANTRY", "ANTI_TANK", "ARTILLERY")
+TRANSPORT_CAPACITY = 3
+FAR = 10 ** 6
 
-# 前線最多算進幾座城。
-FRONT_CITIES = 5
 
+class Deployment:
+    """關卡的開局部署。
 
-def campaign_units(built, owners, mission, taken):
-    """關卡的開局部隊由 mission 的編制表決定，好讓每一關教一件事。
+    原本每個國家都把部隊一圈一圈排在城市四周，攻守雙方長得一樣，於是每一關都從
+    枯燥的調兵開始。現在先分攻守：攻佔關是玩家在攻，守城關是對手在攻。
 
-    原本是平均撒在全國每一座城的四周，大後方跟前線一樣多，於是每一關開局都是
-    稀稀落落的，前幾回合只是在趕路。現在：
+    進攻方
+      - 每個目標在邊界上找一個最近的發起點，主力在那裡沿著邊界展開三排，裝甲在前、
+        火炮與補給在後，幾支快速部隊已經越過邊界。
+      - 其餘的步兵沿著整條邊界均勻警戒。
+      - 隔著海的目標：部隊開局就在運輸艦上，停在目標外海；裝不下的在離目標最近的岸邊待命。
+    防守方
+      - 目標城市有守軍，邊界後面拉一條線，優先站在城市與難打的地形上，裝甲留在後面當預備隊。
+      - 沒有陸地邊界的守海岸；軍艦貼著自己的海岸。
 
-    - 後方的城各留一支步兵守備（最多用掉三分之一的部隊）。
-    - 其餘集中在前線：離敵人最近的幾座城，加上自己要守的目標城市。
-    - 前線的格子依離敵人的遠近排，步兵與裝甲在前，火炮、補給、司令部在後。
-    - `fleet` 指定艦隊的位置（經緯度）：突襲珍珠港的艦隊不是從自己的港口出發的。
+    「自己的地方」以陣營計：蘇軍的出發陣地在東德，不在白俄羅斯。
 
-    放不下的部隊會讓產生器直接失敗，不會默默消失 —— 這件事發生過：
-    只有一座城的國家在舊的放置法下丟掉了整批空軍，關卡因此少了一半戰力，
-    而產出的檔案看起來完全正常。
+    關卡可以指定：
+      sector = {國家: [城]}            部隊放在這幾座城附近的前線（隔著海的盟軍要靠它）。
+      fleet  = {國家: (經, 緯) 或 {兵種: (經, 緯)}}  艦隊的位置，"*" 是其餘的艦種。
+      placed = [(國家, 兵種, 等級, 支數, 編制, 經, 緯)]  另外多給的部隊，例如敵後的游擊隊。
+
+    放不下的部隊會讓產生器直接失敗，不會默默消失 —— 這件事發生過。
     """
-    grid = built.grid
-    lines = []
-    missing = []
-    sea = open_sea(built)
-    is_land = lambda t: built.terrain[t] not in "~-"
-    is_sea = lambda t: t in sea
-    capital = lambda pid: built.provinces[pid][3]
-    key_ids = {row[0]: pid for pid, row in enumerate(built.provinces)}
-    goals = {}
-    for kind, keys, *_rest in mission["objectives"]:
-        goals.setdefault(kind, []).extend(key_ids[k] for k in keys)
 
-    def side(code):
-        return next((m for m in mission["blocs"].values() if code in m), [code])
+    def __init__(self, built, owners, everyone, mission, taken):
+        self.built, self.grid, self.owners, self.mission, self.taken = built, built.grid, owners, mission, taken
+        self.lines, self.missing = [], []
+        self.sea = open_sea(built)
+        self.city = {row[3]: pid for pid, row in enumerate(built.provinces)}
+        self.owner_of = {pid: code for code, ids in everyone.items() for pid in ids}
+        self.keys = {row[0]: pid for pid, row in enumerate(built.provinces)}
+        kinds = [o for o in mission["objectives"] if o[0] in ("CAPTURE_PROVINCES", "HOLD_PROVINCES")]
+        self.goals = [self.tile(self.keys[k]) for o in kinds for k in o[1]]
+        ours = self.side(mission["player"])
+        capture = any(o[0] == "CAPTURE_PROVINCES" for o in kinds)
+        aligned = {c for members in mission["blocs"].values() for c in members}
+        self.attackers = {c for c in mission["roster"] if c in aligned and (c in ours) == capture}
 
-    def place(code, unit, tile):
+    # ---- 查詢 ----
+    def tile(self, pid):
+        return self.built.provinces[pid][3]
+
+    def side(self, code):
+        return next((m for m in self.mission["blocs"].values() if code in m), [code])
+
+    def land(self, t):
+        return self.built.terrain[t] not in "~-"
+
+    def holder(self, t):
+        return self.owner_of.get(self.built.province_of[t]) if self.land(t) else None
+
+    def around(self, t):
+        return [self.grid.index(c, r) for c, r in self.grid.neighbours(t % self.grid.cols, t // self.grid.cols)]
+
+    def gap(self, a, b):
+        return hexes_between(self.grid, a, b)
+
+    def nearest(self, tiles, spot):
+        """[tiles] 裡離經緯度最近的排前面。"""
+        lon, lat = spot
+        scale = math.cos(math.radians(lat)) if not getattr(self.built, "polar", False) else 1.0
+
+        def key(t):
+            x, y = self.grid.lonlat(t % self.grid.cols, t // self.grid.cols)
+            return ((x - lon) * scale) ** 2 + (y - lat) ** 2, t
+        return sorted(tiles, key=key)
+
+    def field(self, seeds, enter):
+        """從 [seeds] 出發、只走 [enter] 收下的格子的步數。"""
+        dist = {t: 0 for t in seeds}
+        queue = list(dist)
+        for t in queue:
+            for j in self.around(t):
+                if j not in dist and enter(j):
+                    dist[j] = dist[t] + 1
+                    queue.append(j)
+        return dist
+
+    def fits(self, unit, t):
+        """車開不進去的地形不放車。"""
+        return unit[0] in FOOT_KINDS or t in self.city or self.built.terrain[t] not in PASS_THROUGH
+
+    # ---- 放置 ----
+    def put(self, code, unit, t, aboard=False):
         kind, level, size = unit
-        taken.add(tile)
-        line = "%s|%d,%d|%s|%d|-" % (code, tile % grid.cols, tile // grid.cols, kind, level)
-        lines.append(line + "|%d" % size if size > 1 else line)
+        if not aboard:
+            self.taken.add(t)
+        line = "%s|%d,%d|%s|%d|-" % (code, t % self.grid.cols, t // self.grid.cols, kind, level)
+        self.lines.append(line + "|%d" % size if size > 1 else line)
 
-    # 一格只容得下一支部隊，所以配置要跨國家共用同一份已佔用清單 ——
-    # 各國的近岸海格會重疊，兩支艦隊擠進同一格的話劇本根本載不起來。
-    for code, roster in mission["roster"].items():
-        ids = owners.get(code, [])
-        if not ids:
-            continue
-        friends = side(code)
-        enemy = [capital(pid) for other in mission["roster"] if other not in friends
-                 for pid in owners.get(other, [])]
-        # 自己要守住的城，或對方要來拿的城：不管離敵人多遠都是重點。
-        attacker = mission["player"] in friends
-        vital = [pid for pid in goals.get("HOLD_PROVINCES" if attacker else "CAPTURE_PROVINCES", ())
-                 if pid in ids]
-        threat = lambda t: min([hexes_between(grid, t, e) for e in enemy] or [0])
-        by_threat = sorted(ids, key=lambda pid: (threat(capital(pid)), pid))
-        front = by_threat[:max(1, min(FRONT_CITIES, (len(ids) + 2) // 3))]
-        front = vital + [pid for pid in front if pid not in vital]
-        rear = [pid for pid in ids if pid not in front]
+    def fill(self, code, units, tiles):
+        """照順序把部隊放進照順序的格子，回傳放不下的。"""
+        left = []
+        pool = [t for t in tiles if t not in self.taken]
+        for unit in units:
+            spot = next((t for t in pool if self.fits(unit, t)), None)
+            if spot is None:
+                left.append(unit)
+                continue
+            pool.remove(spot)
+            self.put(code, unit, spot)
+        return left
 
+    def spaced(self, tiles, count, start):
+        """從 [tiles] 挑 [count] 格，彼此盡量離得遠：一條均勻的線，不是一團。"""
+        pool = [t for t in tiles if t not in self.taken]
+        if not pool or count <= 0:
+            return []
+        chosen = [min(pool, key=lambda t: (self.gap(t, start), t))]
+        space = {t: self.gap(t, chosen[0]) for t in pool}
+        while len(chosen) < min(count, len(pool)):
+            pick = max(pool, key=lambda t: (space[t], -t))
+            chosen.append(pick)
+            for t in pool:
+                space[t] = min(space[t], self.gap(t, pick))
+        return chosen
+
+    # ---- 一個國家 ----
+    def run(self):
+        for code, kind, level, count, size, lon, lat in self.mission.get("placed", ()):
+            spots = [t for t in range(len(self.built.terrain)) if self.land(t) and t not in self.city]
+            units = [(kind, level, size)] * count
+            if self.fill(code, units, self.nearest(spots, (lon, lat))):
+                self.missing.append("%s 的 placed" % code)
+        # 防守方先放：城市與難打的地形歸他們。
+        order = sorted(self.mission["roster"], key=lambda c: c in self.attackers)
+        for code in order:
+            if self.owners.get(code):
+                self.nation(code)
+        if self.missing:
+            raise SystemExit("%s：以下部隊放不下，請縮小編制或多給幾座城 ——\n  %s"
+                             % (self.mission["id"], "\n  ".join(self.missing)))
+        return self.lines
+
+    def nation(self, code):
         # (兵種, 等級, 支數) 或 (兵種, 等級, 支數, 編制)；編制省略就是一個編制。
-        units = [(e[0], e[1], e[3] if len(e) > 3 else 1) for e in roster for _ in range(e[2])]
+        units = [(e[0], e[1], e[3] if len(e) > 3 else 1) for e in self.mission["roster"][code] for _ in range(e[2])]
         army = [u for u in units if u[0] not in NAVAL_KINDS]
         navy = [u for u in units if u[0] in NAVAL_KINDS]
+        friends = set(self.side(code))
+        # 名單裡沒有陣營的是中立國（瑞士、土耳其），不是敵人。
+        foes = {c for members in self.mission["blocs"].values() if code in friends for c in members if c not in friends} \
+            if any(code in m for m in self.mission["blocs"].values()) else set()
+        ids = self.owners[code]
+        cities = [self.tile(p) for p in ids]
+        mine = lambda t: self.holder(t) == code
+        ours = lambda t: self.holder(t) in friends
+        hostile = [t for t in range(len(self.built.terrain)) if self.holder(t) in foes]
 
-        # 守備用最弱的步兵。
-        guards = sorted((u for u in army if u[0] == "INFANTRY"), key=lambda u: (u[1], u[2]))
-        guards = guards[:min(len(rear), len(army) // 3)]
-        rear.sort(key=lambda pid: (-built.provinces[pid][1], pid))
-        for unit, pid in zip(guards, rear):
-            if capital(pid) in taken:
-                continue
-            army.remove(unit)
-            place(code, unit, capital(pid))
+        # 離敵境幾格（只走我方的土地）；走不到的陸塊不在裡面。
+        threat = self.field(hostile, ours)
+        for t in hostile:
+            threat.pop(t, None)
+        home = self.field(cities, ours)
+        sector = [self.tile(self.keys["prov_" + k]) for k in self.mission.get("sector", {}).get(code, ())]
+        if sector:
+            home = self.field(sector, ours)
+        reach = [t for t in threat if t in home]
+        own_front = [t for t in reach if mine(t) and threat[t] <= 2]
+        if own_front and not sector:
+            reach = [t for t in reach if mine(t) or home[t] <= 2]
 
-        # 自己的地方擺不下時，往同陣營的領土擺。非洲軍本來就是駐在
-        # 義屬利比亞的 —— 盟友的港口對開局部署來說就是自己的港口。
-        own = set(ids)
-        shared = {pid for mate in friends for pid in owners.get(mate, [])}
-        allied = sorted(shared - own, key=lambda pid: (threat(capital(pid)), pid))
-
-        def tiles(rings, keep):
-            """由近到遠的候選格：前線、全部國土、盟友的土地。"""
-            out = []
-            for group, reach in ((front, rings), (by_threat, rings), (allied, rings + 2)):
-                enter = (lambda t: is_sea(t) or built.province_of[t] in shared) if keep is is_sea else \
-                        (lambda t: is_land(t) and built.province_of[t] in shared)
-                out.extend(spread_from(built, [capital(p) for p in group], reach, enter, keep))
-            return [t for t in dict.fromkeys(out) if t not in taken]
-
-        def deploy(group, pool, what):
-            if len(pool) < len(group):
-                missing.append("%s 的%s只有 %d 格，要放 %d 支" % (code, what, len(pool), len(group)))
-                return
-            chosen = sorted(pool[:len(group)], key=lambda t: (threat(t), t))
-            ordered = sorted(group, key=lambda u: u[0] in REAR_KINDS)
-            for unit, tile in zip(ordered, chosen):
-                place(code, unit, tile)
-
-        deploy(army, tiles(5, is_land), "陸地")
-        station = mission.get("fleet", {}).get(code)
-        if station:
-            pool = sorted((t for t in sea if t not in taken),
-                          key=lambda t: (sum((a - b) ** 2 for a, b in zip(
-                              grid.lonlat(t % grid.cols, t // grid.cols), station)), t))
+        attacking = code in self.attackers
+        if attacking:
+            army = self.attack(code, army, navy, cities, threat, home, reach, hostile, friends, foes)
         else:
-            pool = tiles(4, is_sea)
-        deploy(navy, pool, "近海")
-    if missing:
-        raise SystemExit(
-            "%s：以下部隊放不下，請縮小編制或多給幾座城 ——\n  %s"
-            % (mission["id"], "\n  ".join(missing))
-        )
-    return lines
+            army = self.defend(code, army, cities, threat, home, reach, hostile, sector)
+        # 還沒放完的：從前線往後找，再不行就放在自己的城市附近。
+        rest = sorted(reach, key=lambda t: (threat[t], t)) + sorted(home, key=lambda t: (home[t], t))
+        army = self.fill(code, army, rest)
+        if army:
+            # 自己的島擺滿了：借駐盟友的地方。
+            near = [self.tile(p) for c in friends for p in self.owners.get(c, ())]
+            near = self.field(sorted(near, key=lambda t: min(self.gap(t, c) for c in cities)), ours)
+            army = self.fill(code, army, sorted(near, key=lambda t: (min(self.gap(t, c) for c in cities), t)))
+        if army:
+            self.missing.append("%s 還有 %d 支陸軍" % (code, len(army)))
+        self.navy(code, navy, cities, hostile, attacking)
+
+    def guards(self, code, army, cities, near, share):
+        """後方的城各留一支最弱的步兵。"""
+        rear = [t for t in cities if t not in near and t not in self.taken]
+        rear.sort(key=lambda t: (-self.built.provinces[self.city[t]][1], t))
+        weak = sorted((u for u in army if u[0] == "INFANTRY"), key=lambda u: (u[1], u[2]))
+        for unit, t in list(zip(weak, rear))[:int(len(army) * share)]:
+            army.remove(unit)
+            self.put(code, unit, t)
+
+    def attack(self, code, army, navy, cities, threat, home, reach, hostile, friends, foes):
+        army = list(army)
+        goals = [g for g in self.goals if self.holder(g) in foes] or \
+                sorted((t for t in self.city if self.holder(t) in foes), key=lambda t: min(self.gap(t, c) for c in cities))[:2]
+        self.guards(code, army, cities, [t for t in cities if threat.get(t, FAR) <= 3], 0.2)
+
+        # 上船。船的位置由 [navy] 決定，這裡只先挑好誰上船。
+        ships = sum(1 for u in navy if u[0] == "TRANSPORT_SHIP")
+        room = min(ships * TRANSPORT_CAPACITY, int(len(army) * (0.4 if reach else 0.7) + 0.5))
+        boarding = sorted((u for u in army if u[0] in BOARDING), key=lambda u: BOARDING.index(u[0]))
+        if reach:
+            boarding = [u for u in boarding if u[0] == "MARINE"]
+        self.aboard = boarding[:room]
+        for unit in self.aboard:
+            army.remove(unit)
+
+        if not reach:
+            # 對岸待命：離目標最近的岸邊。
+            shore = sorted(home, key=lambda t: (min(self.gap(t, g) for g in goals) + 0.5 * home[t], t))
+            return self.fill(code, sorted(army, key=lambda u: u[0] in REAR_KINDS), shore)
+
+        # 發起點：每個目標在我方邊界上最近的一格（走陸路，不經過中立國）。
+        closest = min(threat[t] for t in reach)
+        edge = [t for t in reach if threat[t] == closest]
+        passable = lambda t: self.holder(t) in friends or self.holder(t) in foes
+        axes = []
+        for goal in goals:
+            way = self.field([goal], passable)
+            start = min(edge, key=lambda t: (way.get(t, FAR), self.gap(t, goal), t))
+            if way.get(start, FAR) < FAR and all(self.gap(start, a[0]) > 3 for a in axes):
+                axes.append((start, way))
+        if not axes:
+            axes = [(min(edge, key=lambda t: (min(self.gap(t, g) for g in goals), t)), {})]
+
+        picket = [u for u in army if u[0] == "INFANTRY"]
+        picket = sorted(picket, key=lambda u: (u[1], u[2]))[:int(len(army) * 0.3)]
+        for unit in picket:
+            army.remove(unit)
+        army.sort(key=lambda u: (u[0] in REAR_KINDS, u[0] not in FAST_KINDS, -u[1], -u[2]))
+        groups = [army[i::len(axes)] for i in range(len(axes))]
+        left = []
+        for (start, way), group in zip(axes, groups):
+            # 已經越過邊界的：目標方向上、敵境一兩格深的地方，不貼著敵人的城。
+            deep = self.field([start], lambda t: self.holder(t) in foes)
+            ahead = sorted((t for t in deep if 1 <= deep[t] <= 2 and t not in self.city and self.holder(t) in foes),
+                           key=lambda t: (way.get(t, FAR), deep[t], t))
+            vanguard = [u for u in group if u[0] in FAST_KINDS][:max(1, len(group) // 5)]
+            stay = self.fill(code, vanguard, ahead)
+            for unit in vanguard:
+                group.remove(unit)
+            group = stay + group
+            # 其餘沿著邊界展開三排。
+            band = sorted((t for t in reach if threat[t] <= 3),
+                          key=lambda t: (self.gap(t, start) + 0.4 * threat[t], t))
+            band = [t for t in band if t not in self.taken][:len(group) + 2]
+            band.sort(key=lambda t: (threat[t], self.gap(t, start), t))
+            left += self.fill(code, group, band)
+        left += self.fill(code, picket, self.spaced(edge, len(picket), axes[0][0]))
+        return left
+
+    def defend(self, code, army, cities, threat, home, reach, hostile, sector):
+        army = list(army)
+        vital = [g for g in self.goals if self.holder(g) in self.side(code) and (g in cities or g in home)]
+        line = [t for t in reach if threat[t] <= 3]
+        if not line:
+            # 沒有陸地邊界：防線就是海岸，重點在目標附近。
+            focus = vital or sector or sorted(cities, key=lambda t: (min([self.gap(t, h) for h in hostile] or [0]), t))[:2]
+            line = [t for t in home if any(j in self.sea for j in self.around(t))
+                    ]
+            nearest = min([self.gap(t, f) for t in line for f in focus] or [0])
+            line = [t for t in line if min(self.gap(t, f) for f in focus) <= max(7, nearest + 5)] or list(home)
+        elif not any(self.holder(t) == code for t in line):
+            # 在盟友的土地上協防：守離自己最近的那一段。
+            line = sorted(line, key=lambda t: (home[t], t))[:max(8, 3 * len(army))]
+        near = set(line)
+        self.guards(code, army, cities, near | set(vital), 0.25)
+
+        # 目標城市：城裡一支步兵，外圍是司令部、防空與兩三支能打的。
+        infantry = sorted((u for u in army if u[0] == "INFANTRY"), key=lambda u: (-u[1], -u[2]))
+        others = [u for u in army if u[0] in ("HEADQUARTERS", "ANTI_AIR")]
+        for i, goal in enumerate(vital):
+            ring = [goal] + sorted((t for t in self.around(goal) if t in home), key=lambda t: (threat.get(t, FAR), t))
+            quota = max(1, int(len(army) * 0.28 / len(vital)))
+            group = infantry[i::len(vital)][:quota] + others[i::len(vital)][:2]
+            for unit in group:
+                army.remove(unit)
+            army += self.fill(code, group, ring)
+        front = [u for u in army if u[0] not in REAR_KINDS and u[0] not in FAST_KINDS]
+        rear = [u for u in army if u not in front]
+
+        # 防線：均勻分佈，每個點再往旁邊挪到最好守的那一格。
+        def worth(t):
+            return (3 if t in self.city else 0) + {"h": 2, "^": 2, "f": 1, "j": 1}.get(self.built.terrain[t], 0)
+        middle = min(line, key=lambda t: (min([self.gap(t, g) for g in vital or cities]), t))
+        second = [t for t in line if threat.get(t, 2) == 2] or line
+        posts = []
+        for post in self.spaced(second, len(front), middle):
+            options = [t for t in [post] + self.around(post) if t in near and t not in self.taken and t not in posts]
+            if options:
+                posts.append(max(options, key=lambda t: (worth(t), t == post, -t)))
+        left = self.fill(code, front, posts)
+        # 火炮在防線後面一格，裝甲是防線與目標之間的預備隊。
+        behind = [t for t in home if t not in near or threat.get(t, 0) == 3]
+        anchor = posts[:] or [middle]
+        close = lambda t: min(self.gap(t, p) for p in anchor)
+        guns = [u for u in rear if u[0] not in FAST_KINDS]
+        spots = self.spaced([t for t in behind if close(t) <= 2] or behind, len(guns), middle)
+        left += self.fill(code, guns, spots)
+        fast = [u for u in rear if u[0] in FAST_KINDS]
+        focus = vital or [middle]
+        reserve = sorted(behind, key=lambda t: (min(self.gap(t, middle) + self.gap(t, f) for f in focus), close(t), t))
+        left += self.fill(code, fast, reserve[::2] + reserve[1::2])
+        return left
+
+    # ---- 海軍 ----
+    def navy(self, code, navy, cities, hostile, attacking):
+        if not navy:
+            return
+        shore = [t for t in self.sea if any(self.holder(j) == code for j in self.around(t))]
+        water = self.field(shore, lambda t: t in self.sea)
+        fleet = self.mission.get("fleet", {}).get(code)
+        if fleet and not isinstance(fleet, dict):
+            fleet = {"*": fleet}
+        free = lambda: [t for t in self.sea if t not in self.taken]
+        if attacking or fleet:
+            coast = self.field([t for t in hostile if any(j in self.sea for j in self.around(t))], lambda t: t in self.sea)
+            targets = [g for g in self.goals if self.holder(g) not in self.side(code)] or self.goals
+            stations = []
+            for goal in targets:
+                spots = [t for t in water if coast.get(t, FAR) >= 4]
+                if spots:
+                    spot = min(spots, key=lambda t: (self.gap(t, goal) + 0.3 * min(water[t], 40), t))
+                    if all(self.gap(spot, s) > 5 for s in stations):
+                        stations.append(spot)
+            stations = stations or shore[:1]
+        # 運輸艦先放，讓船上的部隊跟著它。
+        groups = {}
+        for unit in navy:
+            groups.setdefault(unit[0], []).append(unit)
+        passengers = list(getattr(self, "aboard", ())) if attacking else []
+        for kind in sorted(groups, key=lambda k: (k != "TRANSPORT_SHIP", k != "CARRIER", k)):
+            for i, unit in enumerate(groups[kind]):
+                pool = free()
+                if not pool:
+                    self.missing.append("%s 的%s沒有海可以放" % (code, kind))
+                    return
+                if fleet:
+                    where = fleet.get(kind) or fleet.get("*")
+                    where = where if isinstance(where, list) else [where]
+                    spot = self.nearest(pool, where[i % len(where)])[0]
+                elif attacking:
+                    base = stations[i % len(stations)]
+                    depth = {"CARRIER": 5, "TRANSPORT_SHIP": 4}.get(kind, 3)
+                    good = [t for t in pool if t in water and coast.get(t, FAR) >= depth] or pool
+                    spot = min(good, key=lambda t: (self.gap(t, base), t))
+                else:
+                    # 守方的船貼著自己的海岸，從目標與大港開始輪流停。
+                    ports = [c for c in self.goals if self.holder(c) in self.side(code)] + \
+                        sorted((c for c in cities if any(j in self.sea for j in self.around(c))),
+                               key=lambda c: (-self.built.provinces[self.city[c]][1], c))
+                    port = (ports or cities)[i % len(ports or cities)]
+                    good = [t for t in pool if t in water and water[t] <= (3 if kind == "SUBMARINE" else 1)] or pool
+                    spot = min(good, key=lambda t: (self.gap(t, port), t))
+                self.put(code, unit, spot)
+                if kind == "TRANSPORT_SHIP":
+                    # 平均分到每一艘。
+                    ships = len(groups[kind])
+                    for passenger in passengers[i::ships][:TRANSPORT_CAPACITY]:
+                        self.put(code, passenger, spot, aboard=True)
+
+
+def campaign_units(built, owners, everyone, mission, taken):
+    return Deployment(built, owners, everyone, mission, taken).run()
 
 
 def _write_theatre(theatre):

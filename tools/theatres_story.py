@@ -58,6 +58,7 @@ BARBAROSSA_1941 = {
         kharkiv 36.23 49.99 3 RUS
         iasi 27.59 47.16 2 ROU; Iasi; 雅西; 雅西
         debrecen 21.63 47.53 1 HUN
+        chisinau 28.86 47.01 1 RUS; Chisinau; 基希涅夫; 基希讷乌
     """),
     "cover": [
         (":", [(23.5, 51.0), (32.0, 51.6), (37.0, 50.5), (37.0, 46.0), (29.0, 46.0), (24.0, 48.8)]),
@@ -383,6 +384,7 @@ PHILIPPINES_1941 = {
         puerto_princesa 118.74 9.74 1 USA
         davao 125.50 7.15 2 USA
         zamboanga 122.07 6.92 1 USA
+        sandakan 118.12 5.84 1 GBR; Sandakan; 山打根; 山打根
     """),
     "cover": [("j", [(116.0, 26.0), (128.0, 26.0), (128.0, 5.0), (116.0, 5.0)]),
               (":", [(120.4, 15.9), (121.8, 15.9), (121.6, 14.2), (120.6, 14.4)]),
@@ -444,6 +446,10 @@ NOMONHAN = {
         chita 113.50 52.03 3 RUS; Chita; 赤塔; 赤塔
         nerchinsk 116.58 51.98 1 RUS; Nerchinsk; 尼布楚; 尼布楚
         mogocha 119.77 52.73 1 RUS; Mogocha; 莫戈恰; 莫戈恰
+        nenjiang 125.20 49.18 1 JPN; Nunkiang; 嫩江; 嫩江
+        genhe 121.50 50.78 1 JPN; Genhe; 根河; 根河
+        xilinhot 116.07 44.10 1 JPN; Silinhot; 錫林浩特; 锡林浩特
+        dashbalbar 114.40 49.55 1 MNG; Dashbalbar; 達希巴勒巴爾; 达希巴勒巴尔
     """),
     "cover": [("d", [(111.0, 46.4), (116.4, 46.6), (116.4, 43.8), (111.0, 43.8)]),
               (":", [(122.4, 48.6), (126.4, 48.6), (126.4, 43.8), (122.0, 43.8)]),
@@ -477,6 +483,9 @@ WEST_COAST = {
         salt_lake -111.89 40.76 2 USA; Salt Lake City; 鹽湖城; 盐湖城
         phoenix -112.07 33.45 2 USA
         kamloops -120.33 50.30 1 CAN; Kamloops; 坎盧普斯; 坎卢普斯
+        lethbridge -112.84 49.70 1 CAN; Lethbridge; 萊斯布里奇; 莱斯布里奇
+        nogales -111.00 31.10 1 MEX; Nogales; 諾加萊斯; 诺加莱斯
+        great_falls -111.30 47.50 1 USA; Great Falls; 大瀑布城; 大瀑布城
     """),
     "cover": [("f", [(-125.0, 50.6), (-117.0, 50.6), (-121.4, 42.0), (-124.6, 39.4)]),
               (":", [(-122.4, 40.4), (-121.2, 40.2), (-118.8, 35.2), (-119.8, 35.2)]),
@@ -527,6 +536,8 @@ NORTH_AMERICA = {
         sudbury -80.99 46.49 1 CAN; Sudbury; 薩德伯里; 萨德伯里
         havana -82.37 23.11 2 CUB
         monterrey -100.32 25.67 1 MEX
+        fargo -96.79 46.88 1 USA; Fargo; 法戈; 法戈
+        san_antonio -98.49 29.42 2 USA; San Antonio; 聖安東尼奧; 圣安东尼奥
     """),
     "cover": [(":", [(-102.0, 49.0), (-82.0, 43.0), (-81.0, 39.0), (-90.0, 36.0), (-101.0, 36.0)]),
               ("f", [(-96.0, 50.6), (-62.0, 50.6), (-66.0, 43.0), (-80.0, 45.2)]),
@@ -595,6 +606,9 @@ KOREA_1950 = {
         dandong 124.35 40.16 1 CHN; Andong; 安東; 安东
         fukuoka 130.40 33.59 2 JPN
         tonghua 125.94 41.73 1 CHN; Tonghua; 通化; 通化
+        linjiang 126.92 41.95 1 CHN; Linjiang; 臨江; 临江
+        yanji 129.51 42.80 1 CHN; Yanji; 延吉; 延吉
+        fushun 123.95 41.88 1 CHN; Fushun; 撫順; 抚顺
     """),
     "cover": [(":", [(126.0, 37.8), (127.4, 37.6), (127.2, 34.8), (126.0, 34.8)]),
               (":", [(124.6, 40.0), (126.0, 39.6), (126.0, 38.4), (124.8, 38.4)]),
@@ -671,7 +685,10 @@ MIDDLE_EAST = {
         adana 35.32 37.00 2 TUR; Adana; 阿達納; 阿达纳
         diyarbakir 40.23 37.91 1 TUR; Diyarbakir; 迪亞巴克爾; 迪亚巴克尔
         ahvaz 48.67 31.32 1 IRN; Ahvaz; 阿瓦士; 阿瓦士
-        kermanshah 47.07 34.31 1 IRN; Kermanshah; 克爾曼沙赫; 克尔曼沙赫
+        arar 41.02 30.98 1 SAU; Arar; 阿拉爾; 阿尔阿尔
+        hafar 45.96 28.43 1 SAU; Hafar al-Batin; 哈費爾巴廷; 哈费尔巴廷
+        kermanshah 47.07 34.31 2 IRN; Kermanshah; 克爾曼沙赫; 克尔曼沙赫
+        gaziantep 37.38 37.07 1 TUR; Gaziantep; 加濟安泰普; 加济安泰普
     """),
     "cover": [("d", [(29.0, 34.8), (36.0, 33.6), (40.0, 35.2), (48.8, 30.6), (52.6, 30.0), (52.6, 26.8), (29.0, 26.8)]),
               (":", [(43.0, 34.6), (45.4, 34.2), (48.4, 30.8), (47.0, 30.6), (44.0, 32.4)]),
@@ -711,6 +728,11 @@ SIBERIA = {
         hailar 119.73 49.21 1 CHN; Hailar; 海拉爾; 海拉尔
         ulaanbaatar 106.91 47.92 2 MNG
         sapporo 141.35 43.06 2 JPN
+        nenjiang 125.20 49.18 1 CHN; Nenjiang; 嫩江; 嫩江
+        mudanjiang 129.60 44.58 1 CHN; Mudanjiang; 牡丹江; 牡丹江
+        jiamusi 130.32 46.80 1 CHN; Jiamusi; 佳木斯; 佳木斯
+        moron 100.16 49.64 1 MNG; Moron; 木倫; 木伦
+        choibalsan 114.53 48.07 1 MNG; Choibalsan; 喬巴山; 乔巴山
     """),
     "cover": [("f", [(98.0, 64.0), (143.6, 64.0), (143.6, 46.0), (130.0, 43.0), (126.0, 50.0), (98.0, 50.6)]),
               ("t", [(98.0, 64.2), (143.6, 64.2), (143.6, 61.4), (98.0, 62.6)]),
@@ -784,6 +806,8 @@ SOUTH_AMERICA = {
         panama -79.52 8.98 2 USA
         santiago -70.67 -33.45 2 CHL
         antofagasta -70.40 -23.65 1 CHL
+        salta -65.41 -24.79 1 ARG; Salta; 薩爾塔; 萨尔塔
+        montevideo -56.16 -34.90 2 URY; Montevideo; 蒙特維多; 蒙得维的亚
     """),
     "cover": [("j", [(-79.0, 8.0), (-60.0, 7.0), (-50.0, 3.0), (-46.0, -3.0), (-52.0, -11.0), (-64.0, -13.0), (-76.0, -10.0)]),
               (":", [(-55.0, -20.0), (-44.0, -20.0), (-50.0, -31.0), (-64.0, -36.0), (-65.0, -30.0)]),
@@ -891,9 +915,123 @@ JAPAN_1945 = {
                ("h", [(128.0, 38.6), (128.8, 37.4), (128.8, 36.2), (128.0, 36.2)])],
 }
 
+# 1940 年 4 月 9 日的威瑟演習：丹麥、挪威與它們旁邊的瑞典。
+NORWAY_1940 = {
+    "id": "norway_1940", "cols": 40,
+    "lon_min": 3.4, "lon_max": 22.0, "lat_min": 53.6, "lat_max": 69.8,
+    "rivers": ["Elbe", "Glomma"],
+    "cities": cities("""
+        kiel 10.13 54.32 2 DEU; Kiel; 基爾; 基尔
+        rostock 12.13 54.09 1 DEU
+        flensburg 9.43 54.78 1 DEU; Flensburg; 弗倫斯堡; 弗伦斯堡
+        copenhagen 12.57 55.68 2 DNK
+        aarhus 10.20 56.16 1 DNK
+        aalborg 9.92 57.05 1 DNK; Aalborg; 奧爾堡; 奥尔堡
+        oslo 10.75 59.91 3 NOR
+        kristiansand 8.00 58.15 1 NOR; Kristiansand; 克里斯蒂安桑; 克里斯蒂安桑
+        stavanger 5.73 58.97 1 NOR; Stavanger; 斯塔萬格; 斯塔万格
+        bergen 5.32 60.39 2 NOR; Bergen; 卑爾根; 卑尔根
+        lillehammer 10.47 61.12 1 NOR; Lillehammer; 利勒哈默爾; 利勒哈默尔
+        andalsnes 7.69 62.57 1 NOR; Andalsnes; 翁達爾斯內斯; 翁达尔斯内斯
+        trondheim 10.40 63.43 2 NOR
+        namsos 11.50 64.47 1 NOR; Namsos; 納姆索斯; 纳姆索斯
+        mosjoen 13.19 65.84 1 NOR; Mosjoen; 莫舍恩; 莫舍恩
+        bodo 14.40 67.28 1 NOR; Bodo; 博德; 博德
+        narvik 17.43 68.44 2 NOR
+        gothenburg 11.97 57.71 2 SWE
+        malmo 13.00 55.60 1 SWE; Malmo; 馬爾默; 马尔默
+        stockholm 18.07 59.33 3 SWE
+        ostersund 14.64 63.18 1 SWE; Ostersund; 厄斯特松德; 厄斯特松德
+        sundsvall 17.31 62.39 1 SWE; Sundsvall; 松茲瓦爾; 松兹瓦尔
+        kiruna 20.23 67.86 1 SWE; Kiruna; 基律納; 基律纳
+    """),
+    "cover": [("f", [(9.5, 58.4), (19.0, 58.4), (22.0, 66.0), (16.0, 66.0), (12.5, 61.5)]),
+              ("t", [(14.0, 67.0), (22.0, 66.0), (22.0, 69.9), (15.0, 69.9)])],
+    "relief": [("^", [(6.6, 59.4), (8.6, 59.6), (9.2, 61.4), (9.0, 62.4), (7.4, 62.0), (6.4, 61.0)]),
+               ("^", [(13.4, 64.2), (14.6, 64.4), (17.4, 67.4), (18.6, 68.2), (17.2, 68.0), (15.0, 66.4)]),
+               ("h", [(9.2, 61.6), (12.6, 61.6), (13.6, 64.4), (11.6, 64.0), (9.8, 62.8)])],
+}
+
+# 1941 年 4 月：南斯拉夫政變之後十天。希臘北邊是保加利亞，西邊的阿爾巴尼亞在義大利手上。
+BALKANS_1941 = {
+    "id": "balkans_1941", "cols": 48,
+    "lon_min": 14.2, "lon_max": 29.4, "lat_min": 34.6, "lat_max": 47.6,
+    "rivers": ["Danube", "Sava", "Maritsa", "Drina"],
+    "cities": cities("""
+        graz 15.44 47.07 1 DEU; Graz; 格拉茨; 格拉茨
+        timisoara 21.23 45.75 2 DEU; Timisoara; 蒂米什瓦拉; 蒂米什瓦拉
+        craiova 23.80 44.32 1 DEU; Craiova; 克拉約瓦; 克拉约瓦
+        blagoevgrad 23.10 42.02 1 DEU; Gorna Dzhumaya; 上朱馬亞; 上朱马亚
+        sofia 23.32 42.70 2 BGR
+        plovdiv 24.75 42.14 1 BGR; Plovdiv; 普羅夫迪夫; 普罗夫迪夫
+        varna 27.91 43.21 1 BGR; Varna; 瓦爾納; 瓦尔纳
+        pecs 18.23 46.07 1 HUN; Pecs; 佩奇; 佩奇
+        szeged 20.15 46.25 1 HUN; Szeged; 塞格德; 塞格德
+        bucharest 26.10 44.43 2 ROU
+        tirana 19.82 41.33 1 ITA; Tirana; 地拉那; 地拉那
+        gjirokaster 20.14 40.08 1 ITA; Gjirokaster; 吉諾卡斯特; 吉诺卡斯特
+        taranto 17.24 40.47 1 ITA
+        rhodes 28.20 36.40 1 ITA; Rhodes; 羅得島; 罗得岛
+        zagreb 15.98 45.81 2 SRB; Zagreb; 札格雷布; 萨格勒布
+        split 16.44 43.51 1 SRB
+        banja_luka 17.19 44.77 1 SRB; Banja Luka; 巴尼亞盧卡; 巴尼亚卢卡
+        sarajevo 18.41 43.86 2 SRB; Sarajevo; 塞拉耶佛; 萨拉热窝
+        novi_sad 19.84 45.25 1 SRB; Novi Sad; 諾維薩德; 诺维萨德
+        belgrade 20.46 44.80 3 SRB
+        nis 21.90 43.32 1 SRB; Nis; 尼什; 尼什
+        podgorica 19.26 42.44 1 SRB; Podgorica; 波德戈里察; 波德戈里察
+        skopje 21.43 42.00 1 SRB; Skopje; 斯科普里; 斯科普里
+        thessaloniki 22.94 40.64 2 GRC; Thessaloniki; 塞薩洛尼基; 塞萨洛尼基
+        kavala 24.40 40.94 1 GRC; Kavala; 卡瓦拉; 卡瓦拉
+        ioannina 20.85 39.66 1 GRC; Ioannina; 約阿尼納; 约阿尼纳
+        larissa 22.42 39.64 1 GRC; Larissa; 拉里薩; 拉里萨
+        athens 23.73 37.98 3 GRC
+        patras 21.73 38.25 1 GRC; Patras; 帕特雷; 帕特雷
+        kalamata 22.11 37.04 1 GRC
+        chania 24.02 35.51 2 GBR
+        heraklion 25.13 35.34 1 GBR
+        istanbul 28.98 41.01 3 TUR
+        izmir 27.14 38.42 2 TUR
+    """),
+    "islets": [(28.1, 36.3), (23.9, 35.45), (24.3, 35.35), (24.7, 35.3), (25.1, 35.25), (25.5, 35.15)],
+    "cover": [("f", [(16.0, 45.2), (19.0, 45.0), (20.2, 43.4), (18.6, 43.0), (16.6, 44.2)])],
+    "relief": [("^", [(15.4, 44.6), (16.4, 44.4), (19.0, 42.9), (20.4, 42.2), (19.6, 42.3), (17.4, 43.4)]),
+               ("^", [(20.7, 40.6), (21.5, 40.0), (21.8, 38.9), (21.3, 38.9), (20.9, 39.7)]),
+               ("^", [(23.2, 41.6), (24.8, 41.6), (24.8, 41.9), (23.2, 41.9)]),
+               ("h", [(20.4, 43.8), (23.0, 43.6), (23.0, 41.4), (20.8, 41.0)]),
+               ("h", [(21.6, 38.0), (22.6, 38.0), (22.6, 37.2), (21.8, 37.2)])],
+}
+
+# 1945 年 4 月 1 日的沖繩。美軍前一週先拿下了慶良間群島，奄美群島還在日本手上。
+OKINAWA_1945 = {
+    "id": "okinawa_1945", "cols": 48, "detail": "10m",
+    "lon_min": 126.5, "lon_max": 130.3, "lat_min": 25.7, "lat_max": 28.7,
+    "cities": cities("""
+        kerama 127.31 26.19 1 USA; Kerama Islands; 慶良間群島; 庆良间群岛
+        kumejima 126.78 26.34 1 GBR; Kumejima; 久米島; 久米岛
+        naha 127.70 26.21 3 JPN; Naha; 那霸; 那霸
+        itoman 127.67 26.10 1 JPN; Itoman; 絲滿; 丝满
+        kadena 127.77 26.36 1 JPN; Kadena; 嘉手納; 嘉手纳
+        ishikawa 127.83 26.44 1 JPN; Ishikawa; 石川; 石川
+        nago 127.98 26.59 2 JPN; Nago; 名護; 名护
+        kunigami 128.20 26.77 1 JPN; Kunigami; 國頭; 国头
+        ie_shima 127.79 26.72 1 JPN; Ie Shima; 伊江島; 伊江岛
+        okinoerabu 128.60 27.37 1 JPN; Okinoerabu; 沖永良部島; 冲永良部岛
+        tokunoshima 128.95 27.78 1 JPN; Tokunoshima; 德之島; 德之岛
+        amami 129.50 28.38 2 JPN; Amami Oshima; 奄美大島; 奄美大岛
+    """),
+    # 慶良間要停得下一支軍隊的後勤。
+    "islets": [(127.31, 26.19), (127.23, 26.19), (127.39, 26.19), (127.27, 26.25), (127.35, 26.25), (127.27, 26.12),
+               (127.35, 26.12), (127.19, 26.12), (127.19, 26.25), (127.23, 26.05), (127.79, 26.72), (126.78, 26.34), (126.70, 26.34), (126.86, 26.34)],
+    "cover": [("j", [(127.9, 26.55), (128.4, 26.55), (128.4, 27.0), (127.9, 27.0)]),
+              ("j", [(129.1, 28.0), (130.0, 28.0), (130.0, 28.7), (129.1, 28.7)])],
+    "relief": [("h", [(127.66, 26.18), (127.84, 26.18), (127.84, 26.28), (127.66, 26.28)])],
+}
+
 THEATRES = [
     BARBAROSSA_1941, LENINGRAD_1941, STALINGRAD_1942, MOSCOW, CHANNEL, ITALY_1943, RHINE_1945,
     BERLIN_1945, HAWAII_1941, PHILIPPINES_1941, CORAL_SEA_1942, NOMONHAN, WEST_COAST, NORTH_AMERICA,
     KINMEN_1949, KOREA_1950, BERLIN_1961, MIDDLE_EAST, SIBERIA, GREENLAND, SOUTH_AMERICA, ANTARCTICA,
     JAPAN_1945,
+    NORWAY_1940, BALKANS_1941, OKINAWA_1945,
 ]

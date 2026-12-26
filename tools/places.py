@@ -853,6 +853,9 @@ EXTRA_NATIONS = {
     # 世界地圖上沒有它們的城，只在戰區裡當旁觀國。
     "LAO":       ("Laos", "寮國", "老挝", "#5C8C6E", "TURTLE", 220),
     "LBN":       ("Lebanon", "黎巴嫩", "黎巴嫩", "#A85C4C", "TURTLE", 240),
+    "JOR":       ("Jordan", "約旦", "约旦", "#8C7A4C", "TURTLE", 240),
+    # 1955–1975 年的越南共和國，只出現在越南戰爭的關卡裡。
+    "RVN":       ("South Vietnam", "南越", "南越", "#D9A93C", "TURTLE", 700),
 }
 
 
@@ -866,6 +869,7 @@ FLAGS = {
     "LUX": "🇱🇺",
     "LAO": "🇱🇦",
     "LBN": "🇱🇧",
+    "JOR": "🇯🇴",
     "AFG": "🇦🇫",
     "ROC": "🇹🇼",
     "AGO": "🇦🇴",
@@ -989,9 +993,11 @@ FLAGS = {
 FLAG_SOVIET = "@su"
 FLAG_REICH = "@reich"
 FLAG_GDR = "@gdr"
+FLAG_SOUTH_VIETNAM = "@rvn"
+FLAG_YUGOSLAVIA = "@yug"
 
 
-def flag_for(code, year):
+def flag_for(code, year, bloc=""):
     """
     某國在某一年該掛的國旗。
 
@@ -1004,8 +1010,11 @@ def flag_for(code, year):
     """
     if code == "RUS" and 1922 <= year < 1992:
         return FLAG_SOVIET
-    if code == "DEU" and 1935 <= year < 1946:
+    # 架空的關卡裡二戰打到 1946 年：只要還在軸心陣營，掛的就還是那一面。
+    if code == "DEU" and (1935 <= year < 1946 or (year < 1950 and bloc == "AXIS")):
         return FLAG_REICH
     if code == "DDR":
         return FLAG_GDR
+    if code == "RVN":
+        return FLAG_SOUTH_VIETNAM
     return FLAGS.get(code, "")

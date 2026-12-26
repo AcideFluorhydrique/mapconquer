@@ -100,7 +100,7 @@ CAMPAIGN = [
         "id": "campaign_ww2_02_france",
         "chapter": "ww2_europe",
         "route": "AXIS",
-        "order": 102,
+        "order": 103,
         "map": "france_1940",
         "merge": {},
         "overrides": {},
@@ -238,8 +238,8 @@ CAMPAIGN = [
         "map": "east_front_1943",
         "year": 1943,
         "player": "RUS",
-        "turn_limit": 40,
-        "stars": (24, 32),
+        "turn_limit": 30,
+        "stars": (17, 23),
         "forces": {
             "RUS": ["prov_kursk", "prov_voronezh", "prov_rostov", "prov_tula",
                     "prov_moscow", "prov_petersburg", "prov_volgograd", "prov_nizhny"],
@@ -326,28 +326,35 @@ CAMPAIGN = [
         "forces": {
             "VNM": ["prov_vinh", "prov_thanh_hoa", "prov_nam_dinh", "prov_haiphong",
                     "prov_hanoi", "prov_viet_tri"],
-            "USA": ["prov_ho_chi_minh", "prov_bien_hoa", "prov_vung_tau", "prov_can_tho",
-                    "prov_nha_trang", "prov_da_nang", "prov_hue"],
-            "THA": ["prov_bangkok", "prov_chiang_mai"],
-            "KHM": ["prov_phnom_penh"],
+            "USA": ["prov_bien_hoa", "prov_nha_trang", "prov_da_nang"],
+            # 法國在 1954 年奠邊府之後就退出了；1968 年守著南方的是南越自己，加上美軍的基地。
+            "RVN": ["prov_saigon", "prov_vung_tau", "prov_can_tho", "prov_hue", "prov_pleiku"],
+            "THA": ["prov_bangkok", "prov_chiang_mai", "prov_udon_thani", "prov_ubon"],
+            "KHM": ["prov_phnom_penh", "prov_siem_reap", "prov_stung_treng"],
         },
-        "blocs": {"WEST": ["USA", "THA"], "EAST": ["VNM"]},
+        "blocs": {"WEST": ["USA", "RVN", "THA"], "EAST": ["VNM"]},
         "merge": {},
         "overrides": {},
         "renames": places.COLD_WAR_RENAMES,
-        "funds": {"VNM": 1200, "USA": 2000, "THA": 600, "KHM": 400},
-        "ai": {"USA": "AGGRESSIVE", "THA": "TURTLE", "KHM": "TURTLE"},
+        "funds": {"VNM": 1200, "USA": 1700, "RVN": 700, "THA": 600, "KHM": 400},
+        "ai": {"USA": "AGGRESSIVE", "RVN": "TURTLE", "THA": "TURTLE", "KHM": "TURTLE"},
         "tech": {"USA": [3, 3, 3, 2, 0, 3], "VNM": [1, 1, 1, 3, 0, 1]},
         "roster": {
             "VNM": [("INFANTRY", 2, 7), ("ANTI_AIR", 3, 3), ("ARTILLERY", 2, 2),
                     ("ANTI_TANK", 2, 2), ("SUPPLY_TRUCK", 1, 2),
                     ("MOUNTAIN_INFANTRY", 2, 2)],
-            "USA": [("ARMOUR", 3, 3), ("INFANTRY", 3, 4), ("CARRIER", 3, 1),
+            "USA": [("ARMOUR", 3, 2), ("INFANTRY", 3, 3), ("CARRIER", 3, 1),
                     ("DESTROYER", 2, 2), ("HEADQUARTERS", 2, 1)],
-            "THA": [("INFANTRY", 1, 2)],
-            "KHM": [("INFANTRY", 1, 1)],
+            "RVN": [("INFANTRY", 1, 5), ("ARMOUR", 1, 1), ("ARTILLERY", 1, 1)],
+            "THA": [("INFANTRY", 1, 3)],
+            "KHM": [("INFANTRY", 1, 3)],
         },
-        "objectives": [("CAPTURE_PROVINCES", ["prov_ho_chi_minh"])],
+        # 南方的游擊隊開局就在敵後：古芝、鐵三角、西原，外加胡志明小徑南端的補給站。
+        "placed": [("VNM", "INFANTRY", 2, 2, 1, 106.3, 11.5), ("VNM", "SUPPLY_TRUCK", 1, 1, 1, 106.4, 11.9),
+                   ("VNM", "INFANTRY", 2, 1, 1, 105.6, 10.2), ("VNM", "MOUNTAIN_INFANTRY", 2, 2, 1, 107.7, 14.7),
+                   ("VNM", "INFANTRY", 1, 1, 1, 108.6, 14.9)],
+        "fleet": {"USA": {"CARRIER": (109.4, 15.9), "*": (108.6, 16.7)}},
+        "objectives": [("CAPTURE_PROVINCES", ["prov_saigon"])],
     },
     {
         # 教「聯軍」：手上有六個國家，但只有一個能建軍 —— 學會用盟友換時間。
@@ -428,12 +435,12 @@ PHILIPPINES = {
     "id": "campaign_ww2_06_philippines",
     "chapter": "ww2_pacific",
     "route": "ALLIES",
-    "order": 214,
+    "order": 215,
     "map": "philippines_1944",
     "year": 1944,
     "player": "USA",
-    "turn_limit": 40,
-    "stars": (24, 32),
+    "turn_limit": 30,
+    "stars": (17, 23),
     "forces": {
         "USA": ["prov_hollandia", "prov_morotai", "prov_port_moresby"],
         "JPN": ["prov_manila", "prov_cebu", "prov_tacloban", "prov_davao",
@@ -492,7 +499,7 @@ CAMPAIGN += [
             objectives=[("HOLD_PROVINCES", ["prov_paris"], 20)],
             ai={"DEU": "AGGRESSIVE"}),
     flipped("campaign_ww2_03_desert", id="campaign_ww2_03_desert_axis",
-            route="AXIS", order=103, player="DEU", turn_limit=38, stars=(24, 32),
+            route="AXIS", order=105, player="DEU", turn_limit=38, stars=(24, 32),
             objectives=[("CAPTURE_PROVINCES", ["prov_alexandria", "prov_cairo"])],
             ai={"GBR": "BALANCED"}),
     flipped("campaign_ww2_04_south_seas", id="campaign_ww2_04_south_seas_allies",
@@ -505,7 +512,7 @@ CAMPAIGN += [
             ai={"EGY": "TURTLE"}),
     flipped("campaign_cw_02_indochina", id="campaign_cw_02_indochina_west",
             route="WEST", order=315, player="USA", turn_limit=36, stars=(30, 33),
-            objectives=[("HOLD_PROVINCES", ["prov_ho_chi_minh"], 30)],
+            objectives=[("HOLD_PROVINCES", ["prov_saigon"], 30)],
             ai={"VNM": "AGGRESSIVE"}),
     flipped("campaign_cw_03_central_front", id="campaign_cw_03_central_front_pact",
             route="EAST", order=306, player="RUS", turn_limit=35, stars=(22, 30),
@@ -534,20 +541,75 @@ CAMPAIGN += [campaign_story.expand(spec, theatres.THEATRE_BY_ID[spec["map"]]) fo
 
 
 # ----------------------------------------------------------------------
+# 開局部署的例外（規則見 genworld.Deployment）。
+#
+# sector：隔著海或隔著盟友領土的部隊，人已經在前線的哪一段。
+# fleet：史實上艦隊的位置，或自動挑的地方說不通的（例如蘇聯的波羅的海艦隊不會開局就在英吉利海峽）。
+# ----------------------------------------------------------------------
+SECTOR = {
+    # 英國遠征軍在法比邊境，比利時的盟友過了河。
+    "campaign_ww2_02_france": {"GBR": ["lille"]}, "campaign_ww2_02_france_allies": {"GBR": ["lille"]},
+    "campaign_ww2_dunkirk": {"GBR": ["dunkirk", "calais"]},
+    # 英國萊茵軍團守北德平原，法軍在黑森林後面。
+    "campaign_cw_03_central_front": {"GBR": ["hanover"], "FRA": ["stuttgart"], "BEL": ["cologne"], "NLD": ["bremen"]},
+    "campaign_cw_03_central_front_pact": {"GBR": ["hanover"], "FRA": ["stuttgart"], "BEL": ["cologne"], "NLD": ["bremen"]},
+    "campaign_cw_conquest_europe": {"GBR": ["brussels"]},
+    "campaign_ww2_italy": {"ITA": ["syracuse", "palermo"]},
+    "campaign_ash_europe": {"GBR": ["hanover"], "FRA": ["nuremberg"]},
+}
+FLEET = {
+    # 第三艦隊在關東以東，第五艦隊帶著登陸部隊在九州外海。
+    "campaign_ww2_downfall": {
+        "USA": {"CARRIER": [(143.4, 34.6), (143.8, 36.6), (133.4, 30.4)], "BATTLESHIP": [(142.6, 35.2), (132.0, 30.6)],
+                "CRUISER": [(142.8, 36.4), (132.8, 30.2)], "TRANSPORT_SHIP": (132.4, 30.5),
+                "DESTROYER": [(142.6, 34.4), (132.4, 29.8)]},
+        "GBR": {"CARRIER": (144.2, 35.4), "*": (133.0, 29.6)}},
+    # 登陸莫士比港的船團繞過新幾內亞東端，兩邊的航艦隔著珊瑚海互相找。
+    "campaign_ww2_coral_sea": {"JPN": {"CARRIER": (156.2, -11.4), "TRANSPORT_SHIP": (152.6, -9.6), "SUBMARINE": (149.6, -14.0),
+                                       "*": [(153.2, -9.8), (155.6, -10.8)]},
+                               "USA": {"*": [(153.0, -15.2), (154.0, -16.0)]}},
+    "campaign_cw_01_suez": {"FRA": {"*": (31.4, 32.6)}}, "campaign_cw_01_suez_west": {"FRA": {"*": (31.4, 32.6)}},
+    "campaign_cw_conquest_europe": {"RUS": {"*": [(7.6, 54.4), (6.6, 54.9)]}},
+}
+for _mission in CAMPAIGN:
+    if _mission["id"] in SECTOR:
+        _mission["sector"] = SECTOR[_mission["id"]]
+    if _mission["id"] in FLEET:
+        _mission["fleet"] = FLEET[_mission["id"]]
+
+
+# ----------------------------------------------------------------------
 # 兵力。上面的編制表定的是雙方的比例；有些關的地方大、部隊少，走上半天遇不到人，
 # 所以雙方一起乘上同一個倍數。司令部與補給車不乘：它們是配給一支軍隊的，不是配給一塊地的。
 # ----------------------------------------------------------------------
 REINFORCE = {
-    "campaign_ww2_03_desert": 1.7, "campaign_ww2_03_desert_axis": 1.7,
-    "campaign_ww2_04_south_seas": 2.0, "campaign_ww2_04_south_seas_allies": 1.7,
-    "campaign_ww2_05_east_front": 2.0, "campaign_ww2_06_philippines": 1.8,
-    "campaign_ww2_philippines_1941": 1.3, "campaign_ww2_coral_sea": 1.2, "campaign_ww2_coral_sea_axis": 1.2,
-    "campaign_ww2_barbarossa": 1.3, "campaign_ww2_leningrad": 1.3, "campaign_ww2_stalingrad": 1.2,
-    "campaign_ww2_dunkirk": 1.2, "campaign_ww2_london": 1.2,
-    "campaign_cw_02_indochina": 1.8, "campaign_cw_02_indochina_west": 1.8,
-    "campaign_cw_03_central_front": 1.3, "campaign_cw_03_central_front_pact": 1.3,
-    "campaign_cw_korea": 1.6, "campaign_cw_korea_west": 1.4, "campaign_cw_red_empire": 1.2,
-    "campaign_cw_kinmen": 1.2, "campaign_cw_kinmen_west": 1.3, "campaign_ash_siberia": 1.2,
+    "campaign_ash_greenland": {"USA": 1.2, "LGN": 0.85},
+    "campaign_ww2_guadalcanal": {"USA": 1.25},
+    "campaign_ww2_okinawa": {"USA": 0.9},
+    "campaign_ash_antarctica": {"USA": 1.2, "GBR": 1.2},
+    "campaign_ash_south_america": {"BRA": 1.2},
+    # 一個數字是全部國家，{國家: 倍數} 是個別調整（"*" 是其餘的國家）。
+    "campaign_ww2_01_poland": {"POL": 1.9, "DEU": 0.8},
+    "campaign_ww2_03_desert": 1.7, "campaign_ww2_03_desert_axis": {"DEU": 2.8, "ITA": 2.2, "*": 1.2},
+    "campaign_ww2_04_south_seas": {"JPN": 2.7, "*": 1.5}, "campaign_ww2_04_south_seas_allies": 1.7,
+    "campaign_ww2_05_east_front": {"DEU": 2.4, "*": 2.0}, "campaign_ww2_06_philippines": {"JPN": 2.2, "*": 1.8},
+    "campaign_ww2_philippines_1941": 1.3, "campaign_ww2_coral_sea": {"JPN": 1.0, "*": 1.4},
+    "campaign_ww2_coral_sea_axis": {"JPN": 1.8, "*": 1.0},
+    "campaign_ww2_barbarossa": 1.3, "campaign_ww2_leningrad": {"RUS": 1.5, "*": 1.3},
+    "campaign_ww2_stalingrad": {"RUS": 1.6, "*": 1.2}, "campaign_ww2_moscow": {"DEU": 1.12},
+    "campaign_ww2_dunkirk": {"DEU": 0.85, "*": 1.4}, "campaign_ww2_london": {"GBR": 1.7, "DEU": 1.1}, "campaign_ww2_sealion": {"DEU": 0.9, "GBR": 1.1},
+    "campaign_ww2_italy": {"USA": 1.4, "GBR": 1.3, "DEU": 0.85, "ITA": 0.85}, "campaign_ww2_normandy": {"USA": 1.0, "DEU": 1.3},
+    "campaign_ww2_pearl_allies": {"USA": 1.7, "JPN": 0.8},
+    "campaign_ww2_norway": {"DEU": 1.2, "NOR": 0.6}, "campaign_ww2_balkans": {"DEU": 1.1, "GBR": 0.8},
+    "campaign_ww2_west_coast": {"USA": 1.3},
+    "campaign_cw_02_indochina": {"VNM": 2.4, "*": 1.5}, "campaign_cw_02_indochina_west": 1.8,
+    "campaign_cw_03_central_front": {"DEU": 2.0, "FRA": 2.0, "GBR": 2.0, "NLD": 1.5, "BEL": 1.5, "*": 1.2},
+    "campaign_cw_03_central_front_pact": {"DEU": 1.6, "FRA": 1.6, "GBR": 1.6, "*": 1.3},
+    "campaign_cw_korea": {"KOR": 1.9, "*": 1.5}, "campaign_cw_korea_west": {"PRK": 1.8, "*": 1.3},
+    "campaign_cw_red_empire": {"USA": 1.4, "CAN": 1.4, "*": 1.0}, "campaign_cw_conquest_europe": {"FRA": 1.3, "GBR": 1.3},
+    "campaign_cw_kinmen": 1.2, "campaign_cw_kinmen_west": {"TWN": 1.9, "CHN": 1.0}, "campaign_cw_berlin_wall_west": {"USA": 1.5, "GBR": 1.5, "FRA": 1.5},
+    "campaign_ash_siberia": {"RUS": 1.4, "*": 1.2}, "campaign_ash_moscow": {"RUS": 1.45, "LGN": 0.7},
+    "campaign_ash_middle_east": {"LGN": 1.3},
 }
 _ONE_PER_ARMY = {"HEADQUARTERS", "SUPPLY_TRUCK"}
 
@@ -562,6 +624,7 @@ def _reinforced(entry, factor):
 for _mission in CAMPAIGN:
     _factor = REINFORCE.get(_mission["id"])
     if _factor:
-        _mission["roster"] = {code: [_reinforced(e, _factor) for e in entries]
+        _each = _factor if isinstance(_factor, dict) else {"*": _factor}
+        _mission["roster"] = {code: [_reinforced(e, _each.get(code, _each.get("*", 1))) for e in entries]
                               for code, entries in _mission["roster"].items()}
 

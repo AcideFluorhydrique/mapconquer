@@ -17,9 +17,9 @@ Simplified Chinese and English, switchable inside the app.
 
 ## What you can play
 
-**Campaign.** 54 missions in four chapters — World War II in Europe, World War
+**Campaign.** 58 missions in four chapters — World War II in Europe, World War
 II in the Pacific, the Cold War, and the Ashen War that follows it. The first
-three chapters have two routes each. They open on real battles and then leave
+three chapters have two equally long routes each. They open on real battles and then leave
 history behind: across the Channel, over the Rockies, down to a base in
 Antarctica that should not exist. Story events happen in the middle of a battle —
 allies join, lines collapse, friends turn on you — and the hard difficulties hold

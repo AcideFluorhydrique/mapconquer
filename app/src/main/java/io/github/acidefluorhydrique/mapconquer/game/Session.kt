@@ -1134,8 +1134,22 @@ class Session(
             val nationId = nationIndexByCode[su.nationCode] ?: continue
             val kind = UnitKind.byName(su.kindName) ?: continue
             if (!map.inBounds(su.col, su.row)) continue
-            spawnUnit(kind, nationId, map.index(su.col, su.row), su.level, su.commanderId)
-                ?.let { it.size = su.size }
+            val tile = map.index(su.col, su.row)
+            // 登陸部隊開局就在船上：陸軍寫在自己運輸艦的那一格，就是裝在那艘船裡。
+            val ship = unitAt(tile, Domain.SEA)
+                ?.takeIf { it.nationId == nationId && it.kind.canCarry(kind) && it.cargo.size < it.kind.capacity }
+            if (ship != null) {
+                val passenger = ArmyUnit(nextUnitId++, kind, nationId, tile)
+                passenger.level = su.level.coerceIn(1, ArmyUnit.MAX_LEVEL)
+                su.commanderId.takeIf { it.isNotEmpty() }?.let { passenger.commanderId = it }
+                passenger.size = su.size
+                passenger.transportId = ship.id
+                ship.cargo.add(passenger.id)
+                units.add(passenger)
+                unitsById[passenger.id] = passenger
+                continue
+            }
+            spawnUnit(kind, nationId, tile, su.level, su.commanderId)?.let { it.size = su.size }
         }
         // 開局的部隊立刻可以行動。
         for (unit in units) {

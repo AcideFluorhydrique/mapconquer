@@ -157,7 +157,7 @@ python3 tools/genstrings.py   # → app/src/main/res/values*/strings.xml
   such as Arabia and Africa).
 - `tools/theatres.py` — the theatre maps: for each one its bounds, its own list of
   cities (owned as they were on the day the campaign opened), which rivers to
-  draw, and hand-drawn polygons for relief and vegetation. The 23 maps of the
+  draw, and hand-drawn polygons for relief and vegetation. The 26 maps of the
   story missions are in `tools/theatres_story.py`.
 - `tools/naturalearth.py` and `tools/data/` — the theatre maps take their
   coastlines and rivers from [Natural Earth](https://www.naturalearthdata.com),
@@ -170,7 +170,11 @@ python3 tools/genstrings.py   # → app/src/main/res/values*/strings.xml
   per city with its coordinates, city tier, owner and its name in all three
   languages, plus how nations merge, split and ally in each year. Both the map
   files and the translations come from this table, so they can never drift apart.
-- `tools/scenarios.py` — the campaign battles.
+- `tools/scenarios.py` — the campaign battles, plus the per-mission strength factors
+  (`REINFORCE`) and deployment overrides (`SECTOR`, `FLEET`). Where the armies start
+  is decided by `Deployment` in `genworld.py`: the attacker is massed on the border
+  nearest each objective with a few units already across, or loaded on transports off
+  the coast; the defender holds a line, the objectives and its own shore.
 - `tools/campaign_story.py` and `tools/story_text.py` — the story missions, the
   story events of every mission, and their text in all three languages. An event is
   a minimum difficulty, a speaker, conditions and effects; it happens once, when all

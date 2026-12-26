@@ -81,7 +81,15 @@ class ScenarioAssetTest {
                 if (kind.isNaval) {
                     assertTrue("$id: 軍艦被放在陸地上 ${unit.col},${unit.row}", map.isWater(tile))
                 } else {
-                    assertTrue("$id: 陸軍被放在水上 ${unit.col},${unit.row}", map.isLand(tile))
+                    // 水上的陸軍只有一種：開局就在自己運輸艦上的登陸部隊，而且不能超載。
+                    val sameTile = scenario.startingUnits.filter {
+                        it.nationCode == unit.nationCode && it.col == unit.col && it.row == unit.row
+                    }
+                    val room = sameTile.count { it.kindName == "TRANSPORT_SHIP" } * UnitKind.TRANSPORT_SHIP.capacity
+                    assertTrue(
+                        "$id: 陸軍被放在水上 ${unit.col},${unit.row}",
+                        map.isLand(tile) || sameTile.count { UnitKind.byName(it.kindName)?.isNaval == false } <= room
+                    )
                 }
             }
 
@@ -104,7 +112,7 @@ class ScenarioAssetTest {
      */
     @Test
     fun `every drawn flag is one the game knows how to draw`() {
-        val drawn = setOf("@su", "@reich", "@gdr")
+        val drawn = setOf("@su", "@reich", "@gdr", "@rvn", "@yug")
         for (id in TestAssets.scenarioIds()) {
             for (nation in TestAssets.scenario(id).nations) {
                 if (nation.flag.startsWith("@")) {
@@ -162,6 +170,7 @@ class ScenarioAssetTest {
                     missions.size, missions.map { it.order }.toSet().size
                 )
             }
+            assertEquals("$chapter 的兩條路線要一樣長", 1, routes.values.map { it.size }.toSet().size)
         }
 
         val cleared = HashSet<String>()
@@ -188,6 +197,55 @@ class ScenarioAssetTest {
 
         routeA.forEach { cleared.add(it.id) }
         assertTrue("一條路線整條打完，這條路線的每一關都開著", routeA.all { unlocked(it) })
+    }
+
+    /** 1946 年的架空關卡裡二戰還沒結束，德國不能掛上聯邦德國的國旗。 */
+    @Test
+    fun `germany flies the iron cross for as long as the axis stands`() {
+        for (id in TestAssets.scenarioIds()) {
+            val scenario = TestAssets.scenario(id)
+            for (nation in scenario.nations.filter { it.code == "DEU" && it.bloc == "AXIS" }) {
+                assertEquals("$id", "@reich", nation.flag)
+            }
+        }
+    }
+
+    /** 海南與廣西是中國的；南方是南越加上美軍的基地。 */
+    @Test
+    fun `the vietnam map gives hainan to china and the south to south vietnam`() {
+        val scenario = TestAssets.scenario("campaign_cw_02_indochina")
+        val map = TestAssets.cachedMap(scenario.mapId)
+        val owned = scenario.ownership.mapValues { (_, ids) -> ids.map { map.provinces[it].nameKey }.toSet() }
+        assertTrue(owned.getValue("CHN").containsAll(listOf("prov_haikou", "prov_nanning")))
+        assertTrue(owned.getValue("RVN").containsAll(listOf("prov_saigon", "prov_hue")))
+        assertEquals("", scenario.nations.first { it.code == "CHN" }.bloc)
+    }
+
+    /**
+     * 開局就能打：進攻方的部隊一出手就碰得到敵人的地盤，不必先走好幾回合。
+     * 登陸部隊看的是載著它的船。
+     */
+    @Test
+    fun `attackers start at the front, not at home`() {
+        for (id in TestAssets.scenarioIds().filter { it.startsWith("campaign") }) {
+            val scenario = TestAssets.scenario(id)
+            val map = TestAssets.cachedMap(scenario.mapId)
+            val playerBloc = scenario.nations.first { it.code == scenario.playable.first() }.bloc
+            val capture = scenario.objectives.any { it.type == ObjectiveType.CAPTURE_PROVINCES }
+            val bloc = scenario.nations.associate { it.code to it.bloc }
+            val owner = HashMap<Int, String>()
+            for ((code, ids) in scenario.ownership) for (pid in ids) owner[pid] = code
+            fun attacks(code: String) = bloc.getValue(code).isNotEmpty() && (bloc[code] == playerBloc) == capture
+            val hostile = (0 until map.tileCount).filter { tile ->
+                val holder = owner[map.provinceOf[tile]]
+                holder != null && bloc.getValue(holder).isNotEmpty() && !attacks(holder)
+            }
+            val gaps = scenario.startingUnits.filter { attacks(it.nationCode) }.map { unit ->
+                hostile.minOf { map.distance(it, map.index(unit.col, unit.row)) }
+            }
+            val ready = gaps.count { it <= 8 }
+            assertTrue("$id: 只有 $ready/${gaps.size} 支在前線", ready * 2 >= gaps.size)
+        }
     }
 
     @Test
@@ -333,19 +391,19 @@ class ScenarioAssetTest {
             ),
             TheatreCheck(
                 "campaign_cw_01_suez", "campaign_cw_01_suez_west", "suez_1956",
-                setOf("EGY", "FRA", "ISR", "ITA", "GRC", "GBR", "TUR", "LBN"),
+                setOf("EGY", "FRA", "ISR", "ITA", "GRC", "GBR", "TUR", "LBN", "TUN", "LBY", "JOR"),
                 listOf("prov_cairo", "prov_alexandria", "prov_algiers")
             ),
             TheatreCheck(
                 "campaign_cw_02_indochina", "campaign_cw_02_indochina_west", "indochina_1968",
-                setOf("VNM", "USA", "THA", "KHM", "LAO"),
-                listOf("prov_hanoi", "prov_ho_chi_minh", "prov_vientiane")
+                setOf("VNM", "USA", "RVN", "THA", "KHM", "LAO", "CHN", "MMR"),
+                listOf("prov_hanoi", "prov_saigon", "prov_vientiane")
             ),
             TheatreCheck(
                 "campaign_cw_03_central_front", "campaign_cw_03_central_front_pact", "europe_1985",
                 setOf(
                     "DEU", "FRA", "GBR", "NLD", "BEL", "DNK", "RUS", "POL", "CZE", "HUN",
-                    "DDR", "CHE", "AUT", "SWE", "ITA", "NOR"
+                    "DDR", "CHE", "AUT", "SWE", "ITA", "NOR", "ROU"
                 ),
                 listOf("prov_hamburg", "prov_munich", "prov_cologne", "prov_gdansk")
             ),
