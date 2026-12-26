@@ -832,7 +832,8 @@ class AiPlayer(private val session: Session, private val nationId: Int) {
             val goal = goalOf(first)
             if (goal < 0) return
             if (landCargo(ship, goal)) return
-            moveTowards(ship, goal)
+            val beach = landingWater(ship, first, goal)
+            moveTowards(ship, if (beach >= 0) beach else goal)
             landCargo(ship, goal)
             return
         }
@@ -846,6 +847,36 @@ class AiPlayer(private val session: Session, private val nationId: Int) {
             }
         }
         if (pickup >= 0 && bestDistance > 1) moveTowards(ship, pickup)
+    }
+
+    /**
+     * 登陸的地方：目標那塊陸地上，旁邊有空地可以下船、又離目標最近的一格水。找不到回 -1。
+     *
+     * 原本船一律開到離目標最近的水面。目標是首都的話，那一段海岸站滿守軍，
+     * 船就擠在外海，載著整支登陸部隊漂到關卡結束。
+     */
+    private fun landingWater(ship: ArmyUnit, passenger: ArmyUnit, goal: Int): Int {
+        val map = session.map
+        val mass = landmassOf(goal)
+        val shore = IntArray(6)
+        var best = -1
+        var bestDistance = Int.MAX_VALUE
+        for (tile in 0 until map.tileCount) {
+            if (!map.isWater(tile) || (tile != ship.tile && !session.isTileFree(tile))) continue
+            val d = map.distance(tile, goal)
+            if (d >= bestDistance) continue
+            val n = map.neighbours(tile, shore)
+            val open = (0 until n).any { i ->
+                val land = shore[i]
+                landmassOf(land) == mass && map.isLand(land) && session.isTileFree(land) && !isAlliedCity(land) &&
+                    (!passenger.kind.vehicle || map.terrainAt(land).vehiclePassable)
+            }
+            if (open) {
+                best = tile
+                bestDistance = d
+            }
+        }
+        return best
     }
 
     /**
