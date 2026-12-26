@@ -512,6 +512,7 @@ WW2_RENAMES = {
     # 二戰時的中國就是中華民國，國旗 🇹🇼，名字直接叫「中國」。
     # 冷戰年代才分成中華人民共和國與中華民國（見 COLD_WAR_RENAMES）。
     "ROC": "nation_chn",
+    "SRB": "nation_yug",
 }
 
 # 1939 年不參戰的國家。它們有城市、有守軍、也擋在路上，但 AI 走 TURTLE：
@@ -695,6 +696,7 @@ COLD_WAR_RENAMES = {
     "DEU": "nation_frg",
     "CHN": "nation_prc",
     "TWN": "nation_roc",
+    "SRB": "nation_yug",
 }
 
 # 征服模式的回合上限：超過還沒贏就判負（docs/original-behavior.md「征服的勝利條件」）。
@@ -854,8 +856,6 @@ EXTRA_NATIONS = {
     "LAO":       ("Laos", "寮國", "老挝", "#5C8C6E", "TURTLE", 220),
     "LBN":       ("Lebanon", "黎巴嫩", "黎巴嫩", "#A85C4C", "TURTLE", 240),
     "JOR":       ("Jordan", "約旦", "约旦", "#8C7A4C", "TURTLE", 240),
-    # 1955–1975 年的越南共和國，只出現在越南戰爭的關卡裡。
-    "RVN":       ("South Vietnam", "南越", "南越", "#D9A93C", "TURTLE", 700),
 }
 
 
@@ -993,7 +993,6 @@ FLAGS = {
 FLAG_SOVIET = "@su"
 FLAG_REICH = "@reich"
 FLAG_GDR = "@gdr"
-FLAG_SOUTH_VIETNAM = "@rvn"
 FLAG_YUGOSLAVIA = "@yug"
 
 
@@ -1007,6 +1006,9 @@ def flag_for(code, year, bloc=""):
     - 東德：1959 年起的國旗（中間有錘子、圓規與麥穗環）。1949–1959 年的東德國旗
       其實跟西德一模一樣，但兩國同時出現在 1950 年的地圖上，旗子一樣就分不出來，
       所以刻意一律用有國徽的版本。這是可讀性的決定，不是史實。
+    - 南斯拉夫（1918–1992）：地圖上只有貝爾格勒那幾座城，代碼沿用塞爾維亞。
+
+    其餘一律用現有的國旗（或殖民國的），不為歷史政權另外畫 —— 這是維護者的決定。
     """
     if code == "RUS" and 1922 <= year < 1992:
         return FLAG_SOVIET
@@ -1015,6 +1017,6 @@ def flag_for(code, year, bloc=""):
         return FLAG_REICH
     if code == "DDR":
         return FLAG_GDR
-    if code == "RVN":
-        return FLAG_SOUTH_VIETNAM
+    if code == "SRB" and 1918 <= year < 1992:
+        return FLAG_YUGOSLAVIA
     return FLAGS.get(code, "")

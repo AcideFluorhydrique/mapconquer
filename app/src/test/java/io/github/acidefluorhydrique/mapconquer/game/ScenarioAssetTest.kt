@@ -112,7 +112,7 @@ class ScenarioAssetTest {
      */
     @Test
     fun `every drawn flag is one the game knows how to draw`() {
-        val drawn = setOf("@su", "@reich", "@gdr", "@rvn", "@yug")
+        val drawn = setOf("@su", "@reich", "@gdr", "@yug")
         for (id in TestAssets.scenarioIds()) {
             for (nation in TestAssets.scenario(id).nations) {
                 if (nation.flag.startsWith("@")) {
@@ -210,14 +210,14 @@ class ScenarioAssetTest {
         }
     }
 
-    /** 海南與廣西是中國的；南方是南越加上美軍的基地。 */
+    /** 海南與廣西是中國的，而且中國不參戰。 */
     @Test
-    fun `the vietnam map gives hainan to china and the south to south vietnam`() {
+    fun `the vietnam map gives hainan to china`() {
         val scenario = TestAssets.scenario("campaign_cw_02_indochina")
         val map = TestAssets.cachedMap(scenario.mapId)
         val owned = scenario.ownership.mapValues { (_, ids) -> ids.map { map.provinces[it].nameKey }.toSet() }
         assertTrue(owned.getValue("CHN").containsAll(listOf("prov_haikou", "prov_nanning")))
-        assertTrue(owned.getValue("RVN").containsAll(listOf("prov_saigon", "prov_hue")))
+        assertTrue(owned.getValue("USA").containsAll(listOf("prov_saigon", "prov_hue")))
         assertEquals("", scenario.nations.first { it.code == "CHN" }.bloc)
     }
 
@@ -396,7 +396,7 @@ class ScenarioAssetTest {
             ),
             TheatreCheck(
                 "campaign_cw_02_indochina", "campaign_cw_02_indochina_west", "indochina_1968",
-                setOf("VNM", "USA", "RVN", "THA", "KHM", "LAO", "CHN", "MMR"),
+                setOf("VNM", "USA", "THA", "KHM", "LAO", "CHN", "MMR"),
                 listOf("prov_hanoi", "prov_saigon", "prov_vientiane")
             ),
             TheatreCheck(

@@ -27,7 +27,7 @@ import kotlin.math.sin
  *
  * 劇本檔的國旗欄位是一段 emoji，或是一個以 `@` 開頭的代號（見 tools/places.py
  * 的 flag_for）。代號對應的是 emoji 字型裡不存在的歷史國旗：蘇聯、東德、
- * 南越、南斯拉夫王國，以及用鐵十字代替的納粹德國。
+ * 南斯拉夫，以及用鐵十字代替的納粹德國。
  *
  * 自己畫的國旗要跟旁邊的 emoji 國旗放在一起而不顯突兀，所以模仿的是 Android
  * 預設 emoji 字型的樣子：同樣的外框大小、上下緣一道波浪、一層淡淡的光影與
@@ -48,7 +48,6 @@ object FlagArt {
     private const val SOVIET = "@su"
     private const val REICH = "@reich"
     private const val GDR = "@gdr"
-    private const val SOUTH_VIETNAM = "@rvn"
     private const val YUGOSLAVIA = "@yug"
 
     /** 旗面的長寬比。預設 emoji 字型把每一面國旗都塞進同一個外框。 */
@@ -201,7 +200,6 @@ object FlagArt {
         SOVIET -> this::soviet
         REICH -> this::ironCross
         GDR -> this::gdr
-        SOUTH_VIETNAM -> this::southVietnam
         YUGOSLAVIA -> this::yugoslavia
         else -> null
     }
@@ -310,24 +308,12 @@ object FlagArt {
         canvas.drawLine(cx - r * 0.28f, cy - r * 0.42f, cx + r * 0.28f, cy - r * 0.42f, paint)
     }
 
-    /** 南斯拉夫王國（1918–1941）：藍白紅三條橫紋。 */
+    /** 南斯拉夫：藍白紅三條橫紋。1946 年之後中間多一顆紅星，這裡簡化成同一面。 */
     private fun yugoslavia(canvas: Canvas, w: Float, h: Float) {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         listOf("#1F3F8F", "#FFFFFF", "#C8202F").forEachIndexed { i, colour ->
             paint.color = Colors.of(colour)
             canvas.drawRect(0f, h * i / 3f, w, h * (i + 1) / 3f, paint)
-        }
-    }
-
-    /** 越南共和國（1955–1975）：黃底，中間三道紅條，條寬與間隔各是旗高的九分之一。 */
-    private fun southVietnam(canvas: Canvas, w: Float, h: Float) {
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.color = Colors.of("#FFD200")
-        canvas.drawRect(0f, 0f, w, h, paint)
-        paint.color = Colors.of("#D8261C")
-        for (i in 0 until 3) {
-            val top = h * (2f + 2f * i) / 9f
-            canvas.drawRect(0f, top, w, top + h / 9f, paint)
         }
     }
 

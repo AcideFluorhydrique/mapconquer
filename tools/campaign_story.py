@@ -32,7 +32,7 @@ KINDS = {
 }
 
 COLD = {"RUS": "nation_sun", "DEU": "nation_frg", "CHN": "nation_prc", "TWN": "nation_roc"}
-WW2 = {"RUS": "nation_sun", "ROC": "nation_chn"}
+WW2 = {"RUS": "nation_sun", "ROC": "nation_chn", "SRB": "nation_yug"}
 
 EASY, OFFICER, HARD, MARSHAL = "RECRUIT", "OFFICER", "COMMANDER", "MARSHAL"
 
@@ -110,11 +110,11 @@ EXISTING = {
     "campaign_cw_02_indochina": {"events": [
         ("indo_cuchi", EASY, "VNM", "FROM:2", "MORALE:USA:-1:2"),
         ("indo_trail", EASY, "VNM", "FROM:4", "FUNDS:VNM:300;SPAWN:VNM:SUP:1:1:1:vinh"),
-        ("indo_tet", EASY, "VNM", "FROM:10", "SPAWN:VNM:INF:2:1:3:@106.3/11.3;SPAWN:VNM:INF:2:1:1:@107.5/16.2;MORALE:USA:-1:4;MORALE:RVN:-1:4"),
+        ("indo_tet", EASY, "VNM", "FROM:10", "SPAWN:VNM:INF:2:1:3:@106.3/11.3;SPAWN:VNM:INF:2:1:1:@107.5/16.2;MORALE:USA:-1:4"),
     ]},
     "campaign_cw_02_indochina_west": {"events": [
         ("indo_cuchi", EASY, "VNM", "FROM:2", "MORALE:USA:-1:2"),
-        ("indo_tet", EASY, "VNM", "FROM:10", "SPAWN:VNM:INF:2:1:3:@106.3/11.3;SPAWN:VNM:INF:2:1:1:@107.5/16.2;MORALE:USA:-1:3;MORALE:RVN:-1:3"),
+        ("indo_tet", EASY, "VNM", "FROM:10", "SPAWN:VNM:INF:2:1:3:@106.3/11.3;SPAWN:VNM:INF:2:1:1:@107.5/16.2;MORALE:USA:-1:3"),
         ("indo_trail", HARD, "VNM", "FROM:4", "FUNDS:VNM:500;SPAWN:VNM:INF:2:1:2:vinh"),
     ]},
     "campaign_cw_03_central_front": {"events": [
@@ -177,7 +177,6 @@ mission("ww2_balkans", "ww2_europe", "AXIS", 104, "balkans_1941", 1941, "DEU",
          "ITA": "INF 1 5, MTN 1 2, ART 1 1, DD 1 1", "BGR": "INF 1 2", "HUN": "INF 1 2",
          "SRB": "HQ 1 1, INF 1 10, ART 1 2, AT 1 2, MTN 1 2", "GRC": "INF 1 5, MTN 2 4, ART 2 2, AA 1 1",
          "GBR": "INF 2 4, ARM 2 1, ART 2 1, AA 2 2, CA 2 2, DD 2 3"},
-        renames=dict(WW2, SRB="nation_yug"), flags={"SRB": "@yug"},
         funds={"DEU": 2300, "ITA": 500, "BGR": 200, "HUN": 200, "SRB": 500, "GRC": 600, "GBR": 600},
         tech={"DEU": "332202", "GBR": "222222"},
         ai={"ITA": "BALANCED", "BGR": "TURTLE", "HUN": "TURTLE", "SRB": "TURTLE", "GRC": "TURTLE", "GBR": "TURTLE"},
