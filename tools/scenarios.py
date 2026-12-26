@@ -598,7 +598,7 @@ REINFORCE = {
     "campaign_ww2_barbarossa": 1.3, "campaign_ww2_leningrad": {"RUS": 1.5, "*": 1.3},
     "campaign_ww2_stalingrad": {"RUS": 1.6, "*": 1.2}, "campaign_ww2_moscow": {"DEU": 1.12},
     "campaign_ww2_dunkirk": {"DEU": 0.85, "*": 1.4}, "campaign_ww2_london": {"GBR": 1.7, "DEU": 1.1}, "campaign_ww2_sealion": {"DEU": 0.9, "GBR": 1.1},
-    "campaign_ww2_italy": {"USA": 1.4, "GBR": 1.3, "DEU": 0.85, "ITA": 0.85}, "campaign_ww2_normandy": {"USA": 1.0, "DEU": 1.3},
+    "campaign_ww2_italy": {"USA": 1.5, "GBR": 1.3, "DEU": 0.7, "ITA": 0.8}, "campaign_ww2_normandy": {"USA": 1.0, "DEU": 1.3},
     "campaign_ww2_pearl_allies": {"USA": 1.7, "JPN": 0.8},
     "campaign_ww2_norway": {"DEU": 1.2, "NOR": 0.6}, "campaign_ww2_balkans": {"DEU": 1.1, "GBR": 0.8},
     "campaign_ww2_west_coast": {"USA": 1.3},
@@ -607,7 +607,7 @@ REINFORCE = {
     "campaign_cw_03_central_front_pact": {"DEU": 1.6, "FRA": 1.6, "GBR": 1.6, "*": 1.3},
     "campaign_cw_korea": {"KOR": 1.9, "*": 1.5}, "campaign_cw_korea_west": {"PRK": 1.8, "*": 1.3},
     "campaign_cw_red_empire": {"USA": 1.4, "CAN": 1.4, "*": 1.0}, "campaign_cw_conquest_europe": {"FRA": 1.3, "GBR": 1.3},
-    "campaign_cw_kinmen": 1.2, "campaign_cw_kinmen_west": {"TWN": 1.9, "CHN": 1.0}, "campaign_cw_berlin_wall_west": {"USA": 1.5, "GBR": 1.5, "FRA": 1.5},
+    "campaign_cw_kinmen": 1.2, "campaign_cw_kinmen_west": {"TWN": 1.9, "CHN": 0.85}, "campaign_cw_berlin_wall_west": {"USA": 1.5, "GBR": 1.5, "FRA": 1.5},
     "campaign_ash_siberia": {"RUS": 1.4, "*": 1.2}, "campaign_ash_moscow": {"RUS": 1.45, "LGN": 0.7},
     "campaign_ash_middle_east": {"LGN": 1.3},
 }
