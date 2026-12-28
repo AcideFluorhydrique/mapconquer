@@ -253,4 +253,36 @@ class MapAssetTest {
             if (a in byKey && b in byKey) assertFalse("$a 與 $b 之間應該是海", landTouches(a, b))
         }
     }
+
+    /** 戰區圖一格幾十公里，最窄四公里的厄勒海峽曾經整條漏掉：丹麥走路就到得了瑞典。 */
+    @Test
+    fun `denmark and sweden are separated by water on every map`() {
+        var checked = 0
+        for (id in TestAssets.mapIds()) {
+            val map = TestAssets.cachedMap(id)
+            val zealand = map.provinces.firstOrNull { it.nameKey == "prov_copenhagen" } ?: continue
+            val sweden = map.provinces.filter { it.nameKey in setOf("prov_gothenburg", "prov_malmo") }.map { it.id }
+            val buf = IntArray(6)
+            for (tile in zealand.tiles) {
+                val n = map.neighbours(tile, buf)
+                for (i in 0 until n) {
+                    assertFalse("$id：西蘭島跟瑞典相連", map.isLand(buf[i]) && map.provinceOf[buf[i]] in sweden)
+                }
+            }
+            checked++
+        }
+        assertTrue("至少世界、1985 年歐洲與挪威三張", checked >= 3)
+    }
+
+    /** 英國在世界地圖上曾經只有一到三格寬，部隊連轉身的地方都沒有。 */
+    @Test
+    fun `britain is wide enough to fight in`() {
+        val world = TestAssets.cachedMap("world")
+        val tiles = world.provinces
+            .filter { it.nameKey in setOf("prov_london", "prov_manchester", "prov_edinburgh") }
+            .flatMap { it.tiles.toList() }
+        assertTrue("只有 ${tiles.size} 格", tiles.size >= 20)
+        val widest = tiles.groupBy { world.rowOf(it) }.values.maxOf { it.size }
+        assertTrue("最寬只有 $widest 格", widest >= 4)
+    }
 }

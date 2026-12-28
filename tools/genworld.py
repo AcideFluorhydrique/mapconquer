@@ -48,7 +48,8 @@ WORLD_LON_BANDS = [
     (-125.0,  -65.0, 1.15),  # 北美
     ( -65.0,  -32.0, 0.88),  # 南美、西大西洋
     ( -32.0,  -12.0, 0.45),  # 大西洋
-    ( -12.0,   45.0, 1.95),  # 歐洲、西非、中東西緣
+    ( -12.0,    3.0, 2.90),  # 不列顛群島：照歐洲的比例，英格蘭只有兩格寬
+    (   3.0,   45.0, 1.95),  # 歐洲、中東西緣
     (  45.0,   72.0, 1.00),  # 中東、中亞
     (  72.0,  100.0, 1.10),  # 印度、中國西部
     ( 100.0,  146.0, 1.70),  # 東亞、日本
@@ -65,7 +66,7 @@ WORLD_LAT_BANDS = [
 ]
 
 MAP_DEFS = [
-    dict(map_id="world", cols=120, rows=76,
+    dict(map_id="world", cols=124, rows=76,
          lon_min=-180.0, lon_max=180.0, lat_max=78.0, lat_min=-56.0,
          lon_bands=WORLD_LON_BANDS, lat_bands=WORLD_LAT_BANDS),
     dict(map_id="europe", cols=54, rows=42,

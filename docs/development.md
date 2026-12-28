@@ -14,7 +14,7 @@ decisions behind the code. For what the game is and how to play it, see the
 
 | System | Summary |
 | --- | --- |
-| Map | Pointy-top hexes, axial maths, odd-r storage. The world map is 120×76 and wraps east–west. It is deliberately stretched — Europe and East Asia wide, the oceans narrow — but the geography stays true: which countries share a border and which are separated by sea is checked every time the map is generated. Every campaign mission uses its own theatre map: one battlefield at true proportions, with real coastlines and rivers and many more cities. The two routes of a battle share that map. |
+| Map | Pointy-top hexes, axial maths, odd-r storage. The world map is 124×76 and wraps east–west. It is deliberately stretched — Europe and East Asia wide, the oceans narrow — but the geography stays true: which countries share a border and which are separated by sea is checked every time the map is generated. Every campaign mission uses its own theatre map: one battlefield at true proportions, with real coastlines and rivers and many more cities. The two routes of a battle share that map. |
 | Terrain | 14 types, each with a movement cost, an income, and a penalty on tanks and guns attacking into it. Vehicles cannot enter mountains, jungle or swamp. Mountain infantry pays one point for any broken ground, deals 25% more into it and takes 25% less on it. A city's own hex is its own terrain: anything can enter it for one movement point whatever lies underneath, and once its walls are down tanks and guns attack into it at a penalty while infantry does not. |
 | Territory | Ownership is per **province**, not per hex; each province is one city and its land. A city falls when its defence is worn down and a land unit stands in it, and the whole province changes hands with it. Hong Kong, Gibraltar and Belfast are single-hex strongholds. |
 | Units | 17 kinds: 11 land, 6 sea. Each rolls its attack between a minimum and a maximum and has four effectiveness values — against infantry, armour, ships and aircraft — so the counter matters more than the raw number. Units are built as formations of one to four. |
@@ -183,7 +183,9 @@ python3 tools/genstrings.py   # → app/src/main/res/values*/strings.xml
   `genworld.py` fail.
 - `tools/topology.py` — the geography written down as rules: borders that must
   exist, seas that must stay seas, and countries whose mainland must be one piece.
-  `genworld.py` fails when the world map breaks any of them.
+  `genworld.py` fails when the world map breaks any of them. On the theatre maps,
+  `STRAITS` in `theatres.py` lists the famous straits; one too narrow for the grid is
+  dug open so that ships can pass and armies cannot walk across.
 
 CI re-runs both generators and fails if the committed output differs, so the
 assets in the repository always match the tools that produced them.

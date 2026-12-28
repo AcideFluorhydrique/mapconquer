@@ -21,6 +21,7 @@
 已經存在於 places.PROVINCES 的鍵沿用那邊的譯名，這裡的譯名只在新城市上用到。
 """
 
+import heapq
 import math
 
 import hexraster
@@ -735,6 +736,95 @@ def _in_land(lon, lat, land):
     return False
 
 
+# 有名的海峽，照中線畫。窄到比一格還小的，取樣時會整條漏掉，兩岸就黏在一起 ——
+# 丹麥跟瑞典就這樣接起來過，部隊可以走路過厄勒海峽，船反而進不了波羅的海。
+# 每張圖產生時都檢查涵蓋得到的每一條，被堵住的才挖一格寬的水道（見 [open_straits]）。
+STRAITS = {
+    # 畫在偏瑞典的一側：西蘭島只有兩三格，挖它的話哥本哈根會被擠到對岸去。
+    "oresund": [(12.4, 56.5), (12.9, 56.1), (13.05, 55.7), (12.9, 55.2)],  # 厄勒海峽
+    "great_belt": [(10.9, 56.1), (10.95, 55.4), (10.9, 54.6)],  # 大貝爾特海峽
+    "dover": [(0.2, 50.4), (1.45, 51.0), (2.4, 51.6)],  # 多佛
+    "irish_sea": [(-6.2, 51.6), (-5.3, 52.6), (-5.2, 53.8), (-5.6, 54.7), (-6.6, 55.7)],  # 愛爾蘭海
+    "messina": [(15.4, 37.6), (15.62, 38.15), (15.4, 38.6)],  # 墨西拿
+    "bonifacio": [(8.4, 41.3), (9.2, 41.3), (9.9, 41.3)],  # 博尼法喬
+    "gibraltar": [(-7.0, 35.9), (-5.6, 35.95), (-4.0, 36.0)],  # 直布羅陀
+    "dardanelles_bosporus": [(25.6, 39.8), (26.4, 40.2), (27.3, 40.6), (28.6, 40.8), (29.1, 41.15), (29.5, 41.6)],  # 達達尼爾與博斯普魯斯
+    "kerch": [(36.4, 44.8), (36.55, 45.3), (36.8, 45.7)],  # 刻赤
+    "otranto": [(18.7, 39.5), (18.9, 40.3), (18.5, 41.0)],  # 奧特朗托
+    "gulf_finland": [(23.0, 59.5), (25.0, 59.8), (28.0, 60.0)],  # 芬蘭灣
+    "kalmar": [(16.0, 56.2), (16.5, 56.8), (16.8, 57.3)],  # 卡爾馬
+    "hainan": [(109.4, 20.2), (110.2, 20.12), (111.2, 20.2)],  # 瓊州
+    "formosa": [(118.3, 23.0), (119.6, 24.6), (120.6, 25.8)],  # 臺灣海峽
+    "malacca": [(98.5, 5.0), (100.6, 3.2), (102.2, 1.9), (103.5, 1.1)],  # 麻六甲
+    "sunda": [(104.6, -6.6), (105.8, -5.9), (106.3, -5.3)],  # 巽他
+    "makassar": [(118.0, -4.0), (118.4, -1.0), (119.4, 1.2)],  # 望加錫
+    "torres": [(140.6, -10.2), (142.2, -10.0), (144.0, -9.8)],  # 托雷斯
+    "korea": [(127.6, 33.6), (129.4, 34.6), (131.0, 35.6)],  # 朝鮮海峽
+    "kanmon_bungo": [(131.9, 32.4), (132.1, 33.3), (131.5, 33.8)],  # 豐後水道
+    "tsugaru": [(139.8, 41.0), (140.6, 41.45), (141.6, 41.6)],  # 津輕
+    "soya": [(141.0, 45.8), (142.0, 45.8), (143.4, 45.6)],  # 宗谷
+    "tatar": [(140.6, 48.5), (141.2, 50.6), (141.6, 52.2)],  # 韃靼
+    "hormuz": [(55.4, 26.0), (56.5, 26.5), (57.2, 25.4)],  # 荷莫茲
+    "bab": [(42.4, 14.2), (43.35, 12.7), (44.6, 12.0)],  # 曼德
+    "cook": [(173.4, -40.2), (174.5, -41.2), (175.2, -42.0)],  # 庫克
+    "florida": [(-83.0, 24.0), (-80.6, 24.0), (-79.6, 25.6)],  # 佛羅里達
+    "vancouver": [(-125.2, 48.4), (-123.2, 48.3), (-123.4, 49.2)],  # 胡安德富卡
+    "luzon_san_bernardino": [(123.6, 13.2), (124.2, 12.6), (125.0, 12.8)],  # 聖貝納迪諾
+    "surigao": [(125.3, 10.6), (125.4, 10.0), (125.6, 9.8)],  # 蘇里高
+}
+
+
+def open_straits(theatre, grid, is_land):
+    """確認每條海峽船都走得通，走不通的挖開。回傳挖了哪幾條。"""
+    if theatre.get("polar"):
+        return []
+
+    def around(cells):
+        return cells | {
+            grid.index(c, r) for i in cells for c, r in grid.neighbours(i % grid.cols, i // grid.cols)
+        }
+
+    opened = []
+    for name, points in STRAITS.items():
+        if not all(theatre["lon_min"] <= x <= theatre["lon_max"] and
+                   theatre["lat_min"] <= y <= theatre["lat_max"] for x, y in points):
+            continue
+        # 只看中線與它旁邊一格：繞一大圈才到得了的不算通。
+        middle = set(hexraster.polyline_cells(grid, points))
+        corridor = around(middle)
+        start, goal = (
+            around(around(set(hexraster.anchor_cells(grid, [p])))) & corridor
+            for p in (points[0], points[-1])
+        )
+        # 水不花錢，挖陸地要錢，中線上的便宜一點：花費最少的路線就是挖得最少的水道，
+        # 本來就走得通的話一格都不會挖。
+        cost = {i: 0 for i in start if not is_land[i]}
+        came = {}
+        queue = [(0, i) for i in sorted(cost)]
+        heapq.heapify(queue)
+        tile = None
+        while queue:
+            spent, tile = heapq.heappop(queue)
+            if tile in goal and not is_land[tile]:
+                break
+            if spent > cost[tile]:
+                continue
+            for k in sorted(around({tile}) & corridor):
+                step = spent + (0 if not is_land[k] else 2 if k in middle else 3)
+                if step < cost.get(k, 1 << 30):
+                    cost[k] = step
+                    came[k] = tile
+                    heapq.heappush(queue, (step, k))
+        else:
+            raise SystemExit("%s：海峽 %s 挖不通" % (theatre["id"], name))
+        if cost[tile]:
+            opened.append(name)
+        while tile is not None:
+            is_land[tile] = False
+            tile = came.get(tile)
+    return opened
+
+
 # 判斷一格是陸是海時的取樣點（以格寬、格高為單位的偏移）：中心加四角。
 # 只取中心的話，海岸線剛好擦過格子中心的那幾格會隨機地忽陸忽海。
 _SAMPLES = ((0.0, 0.0), (-0.28, -0.28), (0.28, -0.28), (-0.28, 0.28), (0.28, 0.28))
@@ -776,6 +866,8 @@ def build_terrain(theatre, grid):
         i = _cell_at(theatre, grid, lon, lat)
         if i is not None:
             is_land[i] = True
+
+    open_straits(theatre, grid, is_land)
 
     terrain = ["~"] * count
     for i in range(count):
