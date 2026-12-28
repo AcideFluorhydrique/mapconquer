@@ -28,7 +28,9 @@ import java.nio.file.StandardCopyOption
  */
 object SaveGame {
 
-    private const val FILE_NAME = "session.save"
+    /** 0.1.1 以前戰役與征服共用的那一份。升級後由 [adoptLegacy] 搬到對應的模式。 */
+    private const val LEGACY_FILE_NAME = "session.save"
+
     /**
      * 存檔格式版本。規則改變了索引的意義時要加一，舊版存檔會被當成過時拒絕：
      * 2 = 國家順序改成玩家第一（國家 id 全部位移）；
@@ -46,12 +48,32 @@ object SaveGame {
         object Broken : Restore()
     }
 
-    fun file(context: Context): File = File(context.filesDir, FILE_NAME)
+    /** 戰役與征服各存一份：征服打到一半去玩一場戰役，回來還接得下去。 */
+    internal fun fileName(mode: GameMode): String = when (mode) {
+        GameMode.CAMPAIGN -> "campaign.save"
+        GameMode.CONQUEST -> "conquest.save"
+    }
 
-    fun exists(context: Context): Boolean = file(context).let { it.exists() && it.length() > 0 }
+    private fun file(context: Context, mode: GameMode): File = File(context.filesDir, fileName(mode))
 
-    fun delete(context: Context) {
-        runCatching { file(context).delete() }
+    fun exists(context: Context, mode: GameMode): Boolean =
+        file(context, mode).let { it.exists() && it.length() > 0 }
+
+    fun delete(context: Context, mode: GameMode) {
+        runCatching { file(context, mode).delete() }
+    }
+
+    /** 把舊版那份共用的存檔搬到它所屬的模式。那個模式已經有新存檔的話，新的優先。 */
+    fun adoptLegacy(context: Context) {
+        runCatching { adoptLegacy(context.filesDir) }
+    }
+
+    internal fun adoptLegacy(folder: File) {
+        val legacy = File(folder, LEGACY_FILE_NAME)
+        if (!legacy.isFile) return
+        val conquest = readSummary(legacy)?.scenarioId?.startsWith("conquest_") == true
+        val target = File(folder, fileName(if (conquest) GameMode.CONQUEST else GameMode.CAMPAIGN))
+        if (target.exists()) legacy.delete() else legacy.renameTo(target)
     }
 
     // ------------------------------------------------------------------
@@ -59,7 +81,7 @@ object SaveGame {
     // ------------------------------------------------------------------
 
     fun save(context: Context, session: Session): Boolean = runCatching {
-        writeAtomically(file(context), encode(session))
+        writeAtomically(file(context, session.scenario.mode), encode(session))
         true
     }.getOrDefault(false)
 
@@ -189,12 +211,14 @@ object SaveGame {
         val turn: Int
     )
 
-    fun peek(context: Context): Summary? = runCatching {
+    fun peek(context: Context, mode: GameMode): Summary? = readSummary(file(context, mode))
+
+    private fun readSummary(source: File): Summary? = runCatching {
         var scenarioId = ""
         var playerCode = ""
         var difficulty = Difficulty.OFFICER
         var turn = 1
-        file(context).bufferedReader().use { reader ->
+        source.bufferedReader().use { reader ->
             for (line in reader.lineSequence()) {
                 val sep = line.indexOf(' ')
                 if (sep <= 0) continue
@@ -210,9 +234,9 @@ object SaveGame {
         if (scenarioId.isEmpty()) null else Summary(scenarioId, playerCode, difficulty, turn)
     }.getOrNull()
 
-    fun load(context: Context): Restore = runCatching {
+    fun load(context: Context, mode: GameMode): Restore = runCatching {
         decode(
-            file(context).readLines(),
+            file(context, mode).readLines(),
             scenarioOf = { ScenarioLoader.load(context, it) },
             mapOf = { MapLoader.load(context, it) }
         )

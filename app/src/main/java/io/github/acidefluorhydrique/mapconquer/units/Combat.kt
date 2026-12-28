@@ -90,6 +90,7 @@ class CombatResult(
  *     傷害   = ⌊攻擊值 × 1000 / (防禦 × 16 + 1000)⌋
  *     傷害   = ⌊傷害 × 兵種相剋 × 指揮官⌋
  *     傷害   = ⌊傷害 × 地形（城防還在時改成 0.5，浮渡中改成 1.5）⌋
+ *     傷害   = ⌊傷害 × 山地步兵在破碎地形的加成⌋
  *     傷害   = ⌊傷害 × (100 − 減傷) / 100⌋，最少 1
  *
  * 防禦的作用是「每 1 點防禦 = 分母多 1.6%」：防禦 62.5 讓傷害減半，永遠不會歸零。
@@ -136,6 +137,10 @@ object Combat {
 
     /** 每級築壕減多少傷害（百分比）。本專案的規則。 */
     const val ENTRENCH_REDUCTION_PER_LEVEL = 5
+
+    /** 山地步兵打進破碎地形的傷害、與站在破碎地形上挨的傷害（百分比）。本專案的規則。 */
+    const val MOUNTAINEER_ATTACK_PERCENT = 125
+    const val MOUNTAINEER_DAMAGE_TAKEN_PERCENT = 75
 
     private const val DEFENCE_WEIGHT = 16
     private const val DEFENCE_BASE = 1000
@@ -189,6 +194,18 @@ object Combat {
         return 1f - penalty / 100f
     }
 
+    /**
+     * 山地步兵在破碎地形上的加成，攻守各一份，兩邊都是山地步兵時互相抵銷大半。
+     * 城防還在的城不算地形；渡海中的部隊也談不上。
+     */
+    fun mountaineerFactor(ctx: CombatContext): Float {
+        if (ctx.attackerAtSea || ctx.defenderAtSea || ctx.defenderInCity || !ctx.defenderTerrain.isRugged) return 1f
+        var pct = 1f
+        if (ctx.attacker.kind.isMountaineer) pct *= MOUNTAINEER_ATTACK_PERCENT / 100f
+        if (ctx.defender.kind.isMountaineer) pct *= MOUNTAINEER_DAMAGE_TAKEN_PERCENT / 100f
+        return pct
+    }
+
     /** 守方的減傷（百分比）：築壕與防守型指揮官。本專案的規則。 */
     fun damageReduction(defender: ArmyUnit): Int {
         var r = defender.entrenchment * ENTRENCH_REDUCTION_PER_LEVEL
@@ -236,6 +253,7 @@ object Combat {
             else -> terrainFactor(a, ctx.defenderTerrain, ctx.attackerAtSea)
         }
         dmg = (dmg * placement).toInt()
+        dmg = (dmg * mountaineerFactor(ctx)).toInt()
         dmg = dmg * (100 - damageReduction(d)) / 100
         dmg = dmg.coerceAtLeast(1)
 

@@ -84,7 +84,7 @@ enum class UnitKind(
     MOUNTAIN_INFANTRY(
         "unit_mountain_infantry", Domain.LAND, TargetClass.SOFT, TechBranch.INFANTRY,
         18, 24, intArrayOf(100, 50, 25, 35), 90, 2, 4, 1, 1, 3,
-        130, 1, 0, true, false, 4, Flags.MOUNTAINEER
+        150, 1, 0, true, false, 4, Flags.MOUNTAINEER
     ),
     MARINE(
         "unit_marine", Domain.LAND, TargetClass.SOFT, TechBranch.INFANTRY,

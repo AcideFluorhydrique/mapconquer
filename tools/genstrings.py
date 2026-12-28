@@ -32,7 +32,8 @@ UI = {
     "menu_tagline": ("Hex-grid grand strategy, free and open",
                      "六角格大戰略，自由且開放",
                      "六角格大战略，自由且开放"),
-    "menu_continue": ("Continue", "繼續遊戲", "继续游戏"),
+    "menu_continue_campaign": ("Continue campaign", "繼續戰役", "继续战役"),
+    "menu_continue_conquest": ("Continue conquest", "繼續征服", "继续征服"),
     "menu_continue_summary": ("%1$s · turn %2$d", "%1$s · 第 %2$d 回合", "%1$s · 第 %2$d 回合"),
     "menu_campaign": ("Campaign", "戰役", "战役"),
     "menu_conquest": ("Conquest", "征服", "征服"),
@@ -311,20 +312,21 @@ UI = {
         "Artillery is the exception: nothing can return its fire, but it cannot fire back once something "
         "reaches it — keep infantry in front of it. Terrain does not shield the defender; it hampers tanks and guns "
         "attacking into it (hills, mountains, forest, jungle, desert — and city streets, once the walls are down), "
-        "which is why infantry holds the high ground and clears the cities. "
+        "which is why infantry holds the high ground and clears the cities. Mountain infantry goes further: on broken ground "
+        "it moves at full speed, hits harder and takes less. "
         "Entrenchment and city walls cut the damage a defender takes.",
         "每次攻擊在部隊的最小與最大攻擊之間擲一個數，目標的每一點防禦都會把傷害削掉一些 —— 但永遠削不完。"
         "部隊對步兵、裝甲、艦艇、飛機各有不同的效果：反坦克炮打戰車勢如破竹，打步兵卻軟弱無力。"
         "HP 不到一半的部隊攻擊減半；守方挨打後還活著，而且射程夠得著攻方，就會全力反擊。"
         "火炮是例外：它開火時誰都不能反擊，可是一旦被貼身就還不了手 —— 前面一定要有步兵擋著。"
         "地形不會替守方擋傷害，而是讓打進去的戰車與火炮打折（丘陵、山地、森林、叢林、沙漠，還有城防被打掉之後的城市街道），"
-        "所以守高地、打巷戰的都是步兵。築壕與城牆會減少守方挨的傷害。",
+        "所以守高地、打巷戰的都是步兵。山地步兵更進一步：在破碎地形上全速移動、打得更重、挨得更輕。築壕與城牆會減少守方挨的傷害。",
         "每次攻击在部队的最小与最大攻击之间掷一个数，目标的每一点防御都会把伤害削掉一些 —— 但永远削不完。"
         "部队对步兵、装甲、舰艇、飞机各有不同的效果：反坦克炮打战车势如破竹，打步兵却软弱无力。"
         "HP 不到一半的部队攻击减半；守方挨打后还活着，而且射程够得着攻方，就会全力反击。"
         "火炮是例外：它开火时谁都不能反击，可是一旦被贴身就还不了手 —— 前面一定要有步兵挡着。"
         "地形不会替守方挡伤害，而是让打进去的战车与火炮打折（丘陵、山地、森林、丛林、沙漠，还有城防被打掉之后的城市街道），"
-        "所以守高地、打巷战的都是步兵。筑壕与城墙会减少守方挨的伤害。"),
+        "所以守高地、打巷战的都是步兵。山地步兵更进一步：在破碎地形上全速移动、打得更重、挨得更轻。筑壕与城墙会减少守方挨的伤害。"),
     "morale_elevated": ("Elevated", "士氣高昂", "士气高昂"),
     "morale_steady": ("Steady", "正常", "正常"),
     "morale_shaken": ("Shaken", "士氣下降", "士气下降"),
@@ -478,9 +480,9 @@ UNITS = {
         "便宜、耐打，而且是唯一穩定拿得下城市的兵種。其餘一切都是為它服務的。",
         "便宜、耐打，而且是唯一稳定拿得下城市的兵种。其余一切都是为它服务的。"),
     "unit_mountain_infantry": ("Mountain Infantry", "山地步兵", "山地步兵",
-        "Crosses mountains and jungle at half the usual cost. On broken ground it outruns armour.",
-        "通過山地與叢林只要一半的移動成本。在破碎地形上，它比裝甲部隊還快。",
-        "通过山地与丛林只要一半的移动成本。在破碎地形上，它比装甲部队还快。"),
+        "At home on broken ground: it crosses mountains, jungle, forest, hills, swamp and ice as if they were plains, and there it hits 25% harder and takes 25% less damage.",
+        "破碎地形是它的主場：山地、叢林、森林、丘陵、沼澤與冰原都走得跟平地一樣快，在那裡打人多 25%、挨打少 25%。",
+        "破碎地形是它的主场：山地、丛林、森林、丘陵、沼泽与冰原都走得跟平地一样快，在那里打人多 25%、挨打少 25%。"),
     "unit_marine": ("Marines", "陸戰隊", "陆战队",
         "The only unit that can land from a ship and still fight the same turn.",
         "唯一能夠下船之後同一回合就開打的部隊。",

@@ -439,4 +439,23 @@ class CombatTest {
         }
         assertEquals("開局指揮官應該免費", 0, Commander.starter.medalCost)
     }
+
+    @Test
+    fun `mountain infantry is at home on broken ground`() {
+        fun dealt(attacker: UnitKind, defender: UnitKind, terrain: Terrain, inCity: Boolean = false) =
+            Combat.previewDamage(
+                context(unit(attacker), unit(defender, nation = 1), defenderTerrain = terrain, defenderInCity = inCity)
+            )
+        for (terrain in listOf(Terrain.JUNGLE, Terrain.MOUNTAIN, Terrain.FOREST, Terrain.HILLS, Terrain.SWAMP)) {
+            val mountain = UnitKind.MOUNTAIN_INFANTRY
+            val foot = UnitKind.INFANTRY
+            assertTrue("$terrain 攻", dealt(mountain, foot, terrain) > dealt(mountain, foot, Terrain.PLAIN))
+            assertTrue("$terrain 守", dealt(foot, mountain, terrain) < dealt(foot, mountain, Terrain.PLAIN))
+            assertEquals("一般步兵不受影響", dealt(foot, foot, Terrain.PLAIN), dealt(foot, foot, terrain))
+            assertEquals(
+                "城防還在時不算地形",
+                dealt(mountain, foot, Terrain.PLAIN, inCity = true), dealt(mountain, foot, terrain, inCity = true)
+            )
+        }
+    }
 }

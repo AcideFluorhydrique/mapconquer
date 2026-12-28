@@ -252,7 +252,9 @@ class AiPlayer(private val session: Session, private val nationId: Int) {
         val wants = ArrayList<UnitKind>(6)
         // 有人在岸上等船、船又不夠：先造船。沒有船，隔著海的敵人永遠打不到。
         if (needsAnotherTransport()) wants.add(UnitKind.TRANSPORT_SHIP)
-        if (infantry * 100 / total < 40) wants.add(UnitKind.INFANTRY)
+        // 叢林與山佔了大半的戰場上，山地步兵走得動、一般步兵走不動。買不起或造不出來就退回步兵。
+        val foot = if (ruggedTheatre) listOf(UnitKind.MOUNTAIN_INFANTRY, UnitKind.INFANTRY) else listOf(UnitKind.INFANTRY)
+        if (infantry * 100 / total < 40) wants.addAll(foot)
         if (logistics == 0 || logistics * 100 / total < 8) wants.add(UnitKind.SUPPLY_TRUCK)
         if (artillery * 100 / total < 20) wants.add(UnitKind.ARTILLERY)
         if (armour * 100 / total < 25) wants.add(UnitKind.ARMOUR)
@@ -285,6 +287,19 @@ class AiPlayer(private val session: Session, private val nationId: Int) {
             if (d < best) best = d
         }
         if (best == Int.MAX_VALUE) 40 else best
+    }
+
+    /** 這張圖的陸地有沒有四分之一以上是車輛進不去的地形。 */
+    private val ruggedTheatre: Boolean by lazy {
+        val map = session.map
+        var land = 0
+        var closed = 0
+        for (tile in 0 until map.tileCount) {
+            if (!map.isLand(tile)) continue
+            land++
+            if (!map.terrainAt(tile).vehiclePassable) closed++
+        }
+        closed * 4 > land
     }
 
     /** 這一回合開始時所有敵軍站的格子。 */

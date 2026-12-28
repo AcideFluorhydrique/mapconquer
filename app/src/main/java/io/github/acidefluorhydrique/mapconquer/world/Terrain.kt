@@ -10,7 +10,8 @@ package io.github.acidefluorhydrique.mapconquer.world
  *
  * 地形不替守方加防禦。跟參考遊戲一樣，它只懲罰**攻方**的裝甲與火炮：
  * 往森林裡開炮、把戰車開上山去打人，傷害會打折；步兵與軍艦不受影響。
- * 所以守山的是步兵，平原才是戰車的地方。
+ * 所以守山的是步兵，平原才是戰車的地方。唯一的例外是山地步兵：在破碎地形（[isRugged]）
+ * 上它打得更重、挨得更輕，見 units.Combat。
  *
  * [code] 是地圖檔裡的單一字元。改動它等於改動 assets/maps 底下的每一張地圖，別亂動。
  */
@@ -63,6 +64,13 @@ enum class Terrain(
     CITY('c', "terrain_city", 1, 20, 15, false, false, true, "#7A7468", 2);
 
     val isLand: Boolean get() = !isWater
+
+    /** 破碎地形：山地步兵的主場，移動與戰鬥都佔便宜（見 game.UnitMoveRules 與 units.Combat）。 */
+    val isRugged: Boolean
+        get() = when (this) {
+            FOREST, JUNGLE, HILLS, MOUNTAIN, SWAMP, ICE -> true
+            else -> false
+        }
 
     /**
      * 參考遊戲的地形表：沙漠 10/10、丘陵 10/5、山 20/10、樹林 5/10、森林 10/20

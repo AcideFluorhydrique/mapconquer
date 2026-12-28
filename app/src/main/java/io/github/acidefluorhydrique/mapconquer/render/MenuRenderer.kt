@@ -15,6 +15,7 @@ import io.github.acidefluorhydrique.mapconquer.core.Strings
 import io.github.acidefluorhydrique.mapconquer.core.Ui
 import io.github.acidefluorhydrique.mapconquer.core.Widgets
 import io.github.acidefluorhydrique.mapconquer.game.Difficulty
+import io.github.acidefluorhydrique.mapconquer.game.GameMode
 import io.github.acidefluorhydrique.mapconquer.game.Scenario
 import io.github.acidefluorhydrique.mapconquer.game.ScenarioNation
 import io.github.acidefluorhydrique.mapconquer.units.Commander
@@ -94,8 +95,7 @@ class MenuRenderer {
     fun drawMain(
         canvas: Canvas,
         buttons: ButtonLayer,
-        hasSave: Boolean,
-        saveSubtitle: String,
+        saves: Map<GameMode, String>,
         medals: Int,
         stars: Int,
         cleared: Int,
@@ -116,27 +116,42 @@ class MenuRenderer {
         val buttonWidth = Ui.dp(150f)
         val buttonHeight = Ui.dp(34f)
         val gap = Ui.dp(9f)
-        val entries = ArrayList<Triple<String, Int, String?>>(6)
-        if (hasSave) entries.add(Triple(ID_CONTINUE, R.string.menu_continue, saveSubtitle))
-        entries.add(Triple(ID_CAMPAIGN, R.string.menu_campaign, null))
-        entries.add(Triple(ID_CONQUEST, R.string.menu_conquest, null))
-        entries.add(Triple(ID_COMMANDERS, R.string.menu_commanders, null))
-        entries.add(Triple(ID_SETTINGS, R.string.menu_settings, null))
-        entries.add(Triple(ID_HELP, R.string.menu_help, null))
+        val entries = ArrayList<Pair<String, Int>>(6)
+        entries.add(Pair(ID_CAMPAIGN, R.string.menu_campaign))
+        entries.add(Pair(ID_CONQUEST, R.string.menu_conquest))
+        entries.add(Pair(ID_COMMANDERS, R.string.menu_commanders))
+        entries.add(Pair(ID_SETTINGS, R.string.menu_settings))
+        entries.add(Pair(ID_HELP, R.string.menu_help))
 
-        val totalHeight = entries.size * buttonHeight + (entries.size - 1) * gap
+        // 兩個模式的「繼續」並排在同一列：多一列的話，選單在矮螢幕上會頂到標題。
+        val rows = entries.size + if (saves.isEmpty()) 0 else 1
+        val totalHeight = rows * buttonHeight + (rows - 1) * gap
         var y = (Ui.screenHeight * 0.40f).coerceAtMost(Ui.screenHeight - totalHeight - Ui.dp(36f))
-        for ((id, labelRes, subtitle) in entries) {
+        if (saves.isNotEmpty()) {
+            var x = (Ui.screenWidth - saves.size * buttonWidth - (saves.size - 1) * gap) / 2f
+            for ((mode, subtitle) in saves) {
+                inner.set(x, y, x + buttonWidth, y + buttonHeight)
+                val label = if (mode == GameMode.CAMPAIGN) R.string.menu_continue_campaign else R.string.menu_continue_conquest
+                Widgets.button(
+                    canvas, inner, Strings.get(label), Widgets.GREEN_TOP, Widgets.GREEN_BOTTOM,
+                    textSize = Ui.dp(13f), subLabel = subtitle
+                )
+                buttons.add(ID_CONTINUE, inner, mode.ordinal)
+                x += buttonWidth + gap
+            }
+            y += buttonHeight + gap
+        }
+        for ((id, labelRes) in entries) {
             inner.set(
                 (Ui.screenWidth - buttonWidth) / 2f, y,
                 (Ui.screenWidth + buttonWidth) / 2f, y + buttonHeight
             )
-            val primary = id == ID_CONTINUE || (!hasSave && id == ID_CAMPAIGN)
+            val primary = saves.isEmpty() && id == ID_CAMPAIGN
             Widgets.button(
                 canvas, inner, Strings.get(labelRes),
                 if (primary) Widgets.GREEN_TOP else Widgets.STEEL_TOP,
                 if (primary) Widgets.GREEN_BOTTOM else Widgets.STEEL_BOTTOM,
-                textSize = Ui.dp(13f), subLabel = subtitle
+                textSize = Ui.dp(13f)
             )
             buttons.add(id, inner)
             y += buttonHeight + gap

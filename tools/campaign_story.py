@@ -109,8 +109,8 @@ EXISTING = {
     ]},
     "campaign_cw_02_indochina": {"events": [
         ("indo_cuchi", EASY, "VNM", "FROM:2", "MORALE:USA:-1:2"),
-        ("indo_trail", EASY, "VNM", "FROM:4", "FUNDS:VNM:300;SPAWN:VNM:SUP:1:1:1:vinh"),
-        ("indo_tet", EASY, "VNM", "FROM:10", "SPAWN:VNM:INF:2:1:3:@106.3/11.3;SPAWN:VNM:INF:2:1:1:@107.5/16.2;MORALE:USA:-1:4"),
+        ("indo_trail", EASY, "VNM", "FROM:4", "FUNDS:VNM:600;SPAWN:VNM:SUP:1:1:2:tchepone"),
+        ("indo_tet", EASY, "VNM", "FROM:10", "SPAWN:VNM:MTN:3:2:4:@106.3/11.3;SPAWN:VNM:ART:2:1:2:@106.3/11.6;SPAWN:VNM:INF:3:1:2:@107.5/16.2;MORALE:USA:-1:4;FUNDS:VNM:400"),
     ]},
     "campaign_cw_02_indochina_west": {"events": [
         ("indo_cuchi", EASY, "VNM", "FROM:2", "MORALE:USA:-1:2"),

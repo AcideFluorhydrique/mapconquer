@@ -159,6 +159,21 @@ class SessionTest {
     }
 
     @Test
+    fun `mountain infantry crosses mountains at full speed`() {
+        val s = session(
+            listOf(
+                ScenarioUnit("AAA", 3, 0, "MOUNTAIN_INFANTRY", 1, ""),
+                ScenarioUnit("AAA", 3, 1, "INFANTRY", 1, "")
+            )
+        )
+        val mountain = s.map.index(4, 0)
+        fun cost(kind: UnitKind) =
+            s.units.first { it.kind == kind }.let { UnitMoveRules(s, it).enterCost(it.tile, mountain) }
+        assertEquals(1, cost(UnitKind.MOUNTAIN_INFANTRY))
+        assertEquals(4, cost(UnitKind.INFANTRY))
+    }
+
+    @Test
     fun `capturing the enemy capital flips the whole province`() {
         val s = session(listOf(ScenarioUnit("AAA", 5, 1, "INFANTRY", 1, "")))
         val unit = s.units.first()

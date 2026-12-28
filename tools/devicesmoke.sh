@@ -9,7 +9,8 @@
 # 注意：它會清掉裝置上這個 app 的資料（包括存檔）。
 #
 # JVM 測試碰不到畫面層（GameView 與所有 renderer）。這支腳本走一遍玩家的路：開第一場
-# 戰役、切到背景、程序被系統殺掉、回來按「繼續」，再看一則劇情、回答一題選擇題，最後用固定種子亂點一輪。
+# 戰役、切到背景、程序被系統殺掉、回來按「繼續」，再看一則劇情、回答一題選擇題、
+# 確認戰役與征服的存檔互不干擾，最後用固定種子亂點一輪。
 # 任何一步閃退、存檔沒寫出來、讀檔後存檔不見了，都算失敗。
 set -euo pipefail
 
@@ -42,7 +43,7 @@ tap() { adb shell input tap "$1" "$2"; sleep 2; }
 save() {
     local last="" now
     for _ in 1 2 3 4 5; do
-        now=$(adb shell run-as "$app" cat files/session.save 2>/dev/null || true)
+        now=$(adb shell run-as "$app" cat files/campaign.save 2>/dev/null || true)
         if [ -n "$now" ] && [ "$now" = "$last" ]; then break; fi
         last=$now
         sleep 0.3
@@ -135,7 +136,7 @@ shot 7-turn-2
 adb shell input keyevent KEYCODE_HOME
 sleep 3
 adb shell am force-stop "$app"
-adb shell run-as "$app" sed -i -e "'s/^turn .*/turn 7/'" -e "'s/^difficulty .*/difficulty COMMANDER/'" files/session.save
+adb shell run-as "$app" sed -i -e "'s/^turn .*/turn 7/'" -e "'s/^difficulty .*/difficulty COMMANDER/'" files/campaign.save
 saved '^turn 7' || fail "存檔沒有改成功"
 launch
 tap 960 356    # 繼續
@@ -155,7 +156,7 @@ adb shell input keyevent KEYCODE_HOME
 sleep 3
 adb shell am force-stop "$app"
 adb push "$choice" /data/local/tmp/choice.save > /dev/null
-adb shell "run-as $app sh -c 'cat > files/session.save' < /data/local/tmp/choice.save"
+adb shell "run-as $app sh -c 'cat > files/campaign.save' < /data/local/tmp/choice.save"
 launch
 tap 960 356    # 繼續
 sleep 3
@@ -180,6 +181,37 @@ tap 960 356
 sleep 2
 tap 960 540
 
+# 戰役與征服各有自己的存檔：征服開一局，戰役那份要原封不動，主選單要有兩顆「繼續」。
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+before=$(save)
+adb shell am force-stop "$app"
+launch
+tap 960 588    # 征服（第一列是「繼續戰役」）
+tap 960 273    # 第一個年份
+tap 960 1018   # 開始
+sleep 4
+alive 征服開局
+adb shell input keyevent KEYCODE_HOME
+sleep 4
+adb shell run-as "$app" cat files/conquest.save | grep -c "^scenario conquest_" > /dev/null || fail "征服沒有自己的存檔"
+[ "$before" = "$(save)" ] || fail "開征服動到了戰役的存檔"
+adb shell am force-stop "$app"
+launch
+shot 13-two-saves
+tap 1175 356   # 繼續征服
+sleep 4
+alive 繼續征服
+shot 14-conquest
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+adb shell am force-stop "$app"
+launch
+tap 745 356    # 繼續戰役
+sleep 3
+alive 繼續戰役
+shot 15-campaign
+
 # 亂點一輪。種子固定，出事時重跑得出同一串操作。不用 monkey：它會拉下通知列、點到別的
 # app，倒的常常是系統而不是遊戲。這裡只點畫面裡面，避開會觸發系統手勢的邊緣。
 awk -v seed=20261223 -v n=250 'BEGIN {
@@ -196,4 +228,4 @@ shot 12-random
 alive 亂點
 ! grep -q "ANR in $app" <<< "$(adb logcat -d)" || fail "亂點時沒有回應"
 
-echo "devicesmoke: 開局、存檔、讀檔、結束回合、劇情、選擇題與 250 次亂點都沒有問題。"
+echo "devicesmoke: 開局、存檔、讀檔、結束回合、劇情、選擇題、兩份存檔與 250 次亂點都沒有問題。"

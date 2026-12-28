@@ -160,4 +160,32 @@ class SaveGameTest {
             folder.deleteRecursively()
         }
     }
+
+    @Test
+    fun `campaign and conquest keep separate saves`() {
+        assertEquals(GameMode.values().size, GameMode.values().map { SaveGame.fileName(it) }.toSet().size)
+    }
+
+    /** 舊版只有一份 session.save，升級之後要搬到它所屬的模式，不能讓玩家丟掉進度。 */
+    @Test
+    fun `the old shared save moves to its own mode`() {
+        for ((id, mode) in listOf(campaigns.first() to GameMode.CAMPAIGN, "conquest_1939" to GameMode.CONQUEST)) {
+            val folder = Files.createTempDirectory("legacy").toFile()
+            try {
+                val text = SaveGame.encode(newGame(id))
+                val legacy = File(folder, "session.save").apply { writeText(text) }
+                SaveGame.adoptLegacy(folder)
+                assertTrue(!legacy.exists())
+                assertEquals(text, File(folder, SaveGame.fileName(mode)).readText())
+
+                // 那個模式已經有新的存檔：新的留著。
+                legacy.writeText("old")
+                File(folder, SaveGame.fileName(GameMode.CAMPAIGN)).writeText("new")
+                SaveGame.adoptLegacy(folder)
+                assertEquals("new", File(folder, SaveGame.fileName(GameMode.CAMPAIGN)).readText())
+            } finally {
+                folder.deleteRecursively()
+            }
+        }
+    }
 }

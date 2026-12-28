@@ -91,8 +91,8 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
     private var pendingDifficulty = Difficulty.OFFICER
     private var pendingIsCampaign = true
 
-    private var saveSummary: String = ""
-    private var hasSave = false
+    /** 每個模式的存檔摘要；沒有存檔的模式不在裡面。 */
+    private val saves = LinkedHashMap<GameMode, String>()
 
     // ---- 輸入 ----
     private var downX = 0f
@@ -140,6 +140,7 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
         animationsEnabled = Prefs.getBool(context, Prefs.KEY_ANIMATIONS, true)
         Audio.setEnabled(soundEnabled)
         loadScenarios()
+        SaveGame.adoptLegacy(context)
         refreshSaveState()
     }
 
@@ -289,7 +290,7 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
             val stars = active.starsNow()
             Progress.recordCampaignResult(context, active.scenario.id, stars)
         }
-        SaveGame.delete(context)
+        SaveGame.delete(context, active.scenario.mode)
         refreshSaveState()
     }
 
@@ -297,7 +298,7 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
         buttons.clear()
         when (screen) {
             Screen.MAIN_MENU -> menuRenderer.drawMain(
-                canvas, buttons, hasSave, saveSummary,
+                canvas, buttons, saves,
                 Progress.medals(context), Progress.totalStars(context),
                 Progress.clearedCount(context), campaignScenarios.size
             )
@@ -483,7 +484,7 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
     private fun handleButton(id: String, payload: Int) {
         when (id) {
             MenuRenderer.ID_BACK -> goBack()
-            MenuRenderer.ID_CONTINUE -> continueGame()
+            MenuRenderer.ID_CONTINUE -> GameMode.values().getOrNull(payload)?.let { continueGame(it) }
             MenuRenderer.ID_CAMPAIGN -> openList(Screen.CAMPAIGN_LIST)
             MenuRenderer.ID_CONQUEST -> openList(Screen.CONQUEST_LIST)
             MenuRenderer.ID_COMMANDERS -> openList(Screen.COMMANDERS)
@@ -1041,10 +1042,11 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
     }
 
     private fun refreshSaveState() {
-        hasSave = SaveGame.exists(context)
-        saveSummary = if (!hasSave) "" else {
-            val summary = SaveGame.peek(context)
-            if (summary == null) "" else {
+        saves.clear()
+        for (mode in GameMode.values()) {
+            if (!SaveGame.exists(context, mode)) continue
+            val summary = SaveGame.peek(context, mode)
+            saves[mode] = if (summary == null) "" else {
                 val scenario = allScenarios.firstOrNull { it.id == summary.scenarioId }
                 Strings.format(
                     R.string.menu_continue_summary,
@@ -1068,17 +1070,17 @@ class GameView(context: Context) : SurfaceView(context), SurfaceHolder.Callback 
         installSession(Session(map, scenario, pendingDifficulty, chosen.code, seed))
     }
 
-    private fun continueGame() {
-        when (val restored = SaveGame.load(context)) {
+    private fun continueGame(mode: GameMode) {
+        when (val restored = SaveGame.load(context, mode)) {
             is SaveGame.Restore.Ok -> installSession(restored.session)
-            SaveGame.Restore.Outdated -> discardSave(R.string.toast_save_outdated)
-            SaveGame.Restore.Broken -> discardSave(R.string.toast_save_broken)
+            SaveGame.Restore.Outdated -> discardSave(mode, R.string.toast_save_outdated)
+            SaveGame.Restore.Broken -> discardSave(mode, R.string.toast_save_broken)
         }
     }
 
-    private fun discardSave(message: Int) {
+    private fun discardSave(mode: GameMode, message: Int) {
         toast(Strings.get(message))
-        SaveGame.delete(context)
+        SaveGame.delete(context, mode)
         refreshSaveState()
     }
 

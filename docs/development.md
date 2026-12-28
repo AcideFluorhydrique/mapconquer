@@ -15,7 +15,7 @@ decisions behind the code. For what the game is and how to play it, see the
 | System | Summary |
 | --- | --- |
 | Map | Pointy-top hexes, axial maths, odd-r storage. The world map is 120×76 and wraps east–west. It is deliberately stretched — Europe and East Asia wide, the oceans narrow — but the geography stays true: which countries share a border and which are separated by sea is checked every time the map is generated. Every campaign mission uses its own theatre map: one battlefield at true proportions, with real coastlines and rivers and many more cities. The two routes of a battle share that map. |
-| Terrain | 14 types, each with a movement cost, an income, and a penalty on tanks and guns attacking into it. Vehicles cannot enter mountains, jungle or swamp. A city's own hex is its own terrain: anything can enter it for one movement point whatever lies underneath, and once its walls are down tanks and guns attack into it at a penalty while infantry does not. |
+| Terrain | 14 types, each with a movement cost, an income, and a penalty on tanks and guns attacking into it. Vehicles cannot enter mountains, jungle or swamp. Mountain infantry pays one point for any broken ground, deals 25% more into it and takes 25% less on it. A city's own hex is its own terrain: anything can enter it for one movement point whatever lies underneath, and once its walls are down tanks and guns attack into it at a penalty while infantry does not. |
 | Territory | Ownership is per **province**, not per hex; each province is one city and its land. A city falls when its defence is worn down and a land unit stands in it, and the whole province changes hands with it. Hong Kong, Gibraltar and Belfast are single-hex strongholds. |
 | Units | 17 kinds: 11 land, 6 sea. Each rolls its attack between a minimum and a maximum and has four effectiveness values — against infantry, armour, ships and aircraft — so the counter matters more than the raw number. Units are built as formations of one to four. |
 | Air power | Not units on the board but missions you pay for (a strike from a carrier is free, one per carrier per turn): fighter strikes, bomber strikes (which can also hit an empty city's walls) and airdrops, flown from the city or carrier you select (bombers need a large city). An airfield flies as many sorties a turn as its city's industry level, two to four; a carrier flies one. Anti-air, cruisers and destroyers blunt strikes near them. Air research improves what an airdrop delivers. |
@@ -201,6 +201,8 @@ A few decisions worth knowing before reading the code:
   APK needs a provenance statement.
 - **Determinism.** The RNG is a seeded xorshift whose state is part of the save
   file, so a battle plays out the same way on a reload.
+- **One save per mode.** The campaign and the conquest each autosave to their own file, so
+  starting one never replaces the other. An older shared save moves to its mode on first launch.
 - **Saves know their map.** A save records the map's fingerprint and a format
   version; one made on a different map, or under older rules, is refused rather
   than loaded into the wrong hexes.

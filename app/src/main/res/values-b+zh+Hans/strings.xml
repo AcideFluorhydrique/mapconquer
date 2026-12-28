@@ -9,7 +9,8 @@
 <resources>
     <string name="app_name">寰宇征服</string>
     <string name="menu_tagline">六角格大战略，自由且开放</string>
-    <string name="menu_continue">继续游戏</string>
+    <string name="menu_continue_campaign">继续战役</string>
+    <string name="menu_continue_conquest">继续征服</string>
     <string name="menu_continue_summary">%1$s · 第 %2$d 回合</string>
     <string name="menu_campaign">战役</string>
     <string name="menu_conquest">征服</string>
@@ -182,7 +183,7 @@
     <string name="help_combat">战斗</string>
     <string name="help_morale">士气与包围</string>
     <string name="help_morale_body">士气不是会慢慢流失的一条槽，而是「这支部队现在站在什么处境」的读数。对向两格有敌人就是夹击、士气下降；四面以上有敌人就是包围、士气严重下降；再降一级就是混乱 —— 无法攻击，也无法还手。带谣言的指挥官每次命中都有机会再压一级，所以包围加一次谣言、夹击加两次、或是纯粹三次谣言，结果都一样。正因为它读的是处境，包围圈一松开，士气就立刻回来。</string>
-    <string name="help_combat_body">每次攻击在部队的最小与最大攻击之间掷一个数，目标的每一点防御都会把伤害削掉一些 —— 但永远削不完。部队对步兵、装甲、舰艇、飞机各有不同的效果：反坦克炮打战车势如破竹，打步兵却软弱无力。HP 不到一半的部队攻击减半；守方挨打后还活着，而且射程够得着攻方，就会全力反击。火炮是例外：它开火时谁都不能反击，可是一旦被贴身就还不了手 —— 前面一定要有步兵挡着。地形不会替守方挡伤害，而是让打进去的战车与火炮打折（丘陵、山地、森林、丛林、沙漠，还有城防被打掉之后的城市街道），所以守高地、打巷战的都是步兵。筑壕与城墙会减少守方挨的伤害。</string>
+    <string name="help_combat_body">每次攻击在部队的最小与最大攻击之间掷一个数，目标的每一点防御都会把伤害削掉一些 —— 但永远削不完。部队对步兵、装甲、舰艇、飞机各有不同的效果：反坦克炮打战车势如破竹，打步兵却软弱无力。HP 不到一半的部队攻击减半；守方挨打后还活着，而且射程够得着攻方，就会全力反击。火炮是例外：它开火时谁都不能反击，可是一旦被贴身就还不了手 —— 前面一定要有步兵挡着。地形不会替守方挡伤害，而是让打进去的战车与火炮打折（丘陵、山地、森林、丛林、沙漠，还有城防被打掉之后的城市街道），所以守高地、打巷战的都是步兵。山地步兵更进一步：在破碎地形上全速移动、打得更重、挨得更轻。筑壕与城墙会减少守方挨的伤害。</string>
     <string name="morale_elevated">士气高昂</string>
     <string name="morale_steady">正常</string>
     <string name="morale_shaken">士气下降</string>
@@ -206,7 +207,7 @@
     <string name="unit_infantry">步兵</string>
     <string name="unit_infantry_desc">便宜、耐打，而且是唯一稳定拿得下城市的兵种。其余一切都是为它服务的。</string>
     <string name="unit_mountain_infantry">山地步兵</string>
-    <string name="unit_mountain_infantry_desc">通过山地与丛林只要一半的移动成本。在破碎地形上，它比装甲部队还快。</string>
+    <string name="unit_mountain_infantry_desc" formatted="false">破碎地形是它的主场：山地、丛林、森林、丘陵、沼泽与冰原都走得跟平地一样快，在那里打人多 25%、挨打少 25%。</string>
     <string name="unit_marine">陆战队</string>
     <string name="unit_marine_desc">唯一能够下船之后同一回合就开打的部队。</string>
     <string name="unit_recon">侦察车</string>
@@ -1582,6 +1583,7 @@
     <string name="prov_mawlamyine">毛淡棉</string>
     <string name="prov_mcmurdo">麦克默多站</string>
     <string name="prov_medford">梅德福</string>
+    <string name="prov_memot">棉末</string>
     <string name="prov_mengzi">蒙自</string>
     <string name="prov_mersa_matruh">马特鲁港</string>
     <string name="prov_messina">墨西拿</string>
@@ -1772,6 +1774,7 @@
     <string name="prov_taranto">塔兰托</string>
     <string name="prov_tasiilaq">塔西拉克</string>
     <string name="prov_tatsinskaya">塔钦斯卡亚</string>
+    <string name="prov_tchepone">车邦</string>
     <string name="prov_tegel">泰格尔</string>
     <string name="prov_tel_aviv">特拉维夫</string>
     <string name="prov_tempelhof">滕珀尔霍夫</string>

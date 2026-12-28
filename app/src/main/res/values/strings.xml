@@ -9,7 +9,8 @@
 <resources>
     <string name="app_name">MapConquer</string>
     <string name="menu_tagline">Hex-grid grand strategy, free and open</string>
-    <string name="menu_continue">Continue</string>
+    <string name="menu_continue_campaign">Continue campaign</string>
+    <string name="menu_continue_conquest">Continue conquest</string>
     <string name="menu_continue_summary">%1$s · turn %2$d</string>
     <string name="menu_campaign">Campaign</string>
     <string name="menu_conquest">Conquest</string>
@@ -182,7 +183,7 @@
     <string name="help_combat">Combat</string>
     <string name="help_morale">Morale and encirclement</string>
     <string name="help_morale_body">Morale is not a bar that drains -- it is a read of the position a unit is in right now. Enemies on two opposite sides leave it shaken; four or more around it leave it broken; one step further and it is disrupted, unable to attack or even return fire. A commander with Rumour pushes the target one step lower on a hit, so encircle plus one rumour, or a flank plus two, or three rumours alone all reach the same place. Because morale reads the position, it comes straight back the moment the ring opens up.</string>
-    <string name="help_combat_body">Every attack rolls a number between the unit\'s minimum and maximum attack, and each point of the target\'s defence trims a little off the hit — never all of it. Units have separate strengths against infantry, armour, ships and aircraft: anti-tank guns shred armour and bounce off infantry. A unit below half its HP hits at half strength, and a defender that survives fires back at full strength if its own range reaches the attacker. Artillery is the exception: nothing can return its fire, but it cannot fire back once something reaches it — keep infantry in front of it. Terrain does not shield the defender; it hampers tanks and guns attacking into it (hills, mountains, forest, jungle, desert — and city streets, once the walls are down), which is why infantry holds the high ground and clears the cities. Entrenchment and city walls cut the damage a defender takes.</string>
+    <string name="help_combat_body">Every attack rolls a number between the unit\'s minimum and maximum attack, and each point of the target\'s defence trims a little off the hit — never all of it. Units have separate strengths against infantry, armour, ships and aircraft: anti-tank guns shred armour and bounce off infantry. A unit below half its HP hits at half strength, and a defender that survives fires back at full strength if its own range reaches the attacker. Artillery is the exception: nothing can return its fire, but it cannot fire back once something reaches it — keep infantry in front of it. Terrain does not shield the defender; it hampers tanks and guns attacking into it (hills, mountains, forest, jungle, desert — and city streets, once the walls are down), which is why infantry holds the high ground and clears the cities. Mountain infantry goes further: on broken ground it moves at full speed, hits harder and takes less. Entrenchment and city walls cut the damage a defender takes.</string>
     <string name="morale_elevated">Elevated</string>
     <string name="morale_steady">Steady</string>
     <string name="morale_shaken">Shaken</string>
@@ -206,7 +207,7 @@
     <string name="unit_infantry">Infantry</string>
     <string name="unit_infantry_desc">Cheap, tough and the only thing that reliably takes cities. Everything else supports it.</string>
     <string name="unit_mountain_infantry">Mountain Infantry</string>
-    <string name="unit_mountain_infantry_desc">Crosses mountains and jungle at half the usual cost. On broken ground it outruns armour.</string>
+    <string name="unit_mountain_infantry_desc" formatted="false">At home on broken ground: it crosses mountains, jungle, forest, hills, swamp and ice as if they were plains, and there it hits 25% harder and takes 25% less damage.</string>
     <string name="unit_marine">Marines</string>
     <string name="unit_marine_desc">The only unit that can land from a ship and still fight the same turn.</string>
     <string name="unit_recon">Recon Vehicle</string>
@@ -1582,6 +1583,7 @@
     <string name="prov_mawlamyine">Mawlamyine</string>
     <string name="prov_mcmurdo">McMurdo Station</string>
     <string name="prov_medford">Medford</string>
+    <string name="prov_memot">Memot</string>
     <string name="prov_mengzi">Mengzi</string>
     <string name="prov_mersa_matruh">Mersa Matruh</string>
     <string name="prov_messina">Messina</string>
@@ -1772,6 +1774,7 @@
     <string name="prov_taranto">Taranto</string>
     <string name="prov_tasiilaq">Tasiilaq</string>
     <string name="prov_tatsinskaya">Tatsinskaya</string>
+    <string name="prov_tchepone">Tchepone</string>
     <string name="prov_tegel">Tegel</string>
     <string name="prov_tel_aviv">Tel Aviv</string>
     <string name="prov_tempelhof">Tempelhof</string>

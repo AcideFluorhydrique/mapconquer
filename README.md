@@ -70,7 +70,7 @@ against some things and poor against others, so send the right one.
 | Land | What it is for |
 | --- | --- |
 | Infantry | Cheap and tough. The unit that takes and holds cities. |
-| Mountain Infantry | Infantry that moves quickly through mountains and jungle. |
+| Mountain Infantry | Moves through mountains, jungle and forest as if they were plains, and fights better there. |
 | Marines | The only unit that can land from a ship and fight the same turn. |
 | Recon Vehicle | Very fast and sees far, but fragile. Finds the enemy. |
 | Armour | Hits hard, breaks through enemy lines, and can strike again after destroying a target. |

@@ -71,7 +71,8 @@ class UnitMoveRules(
             terrain.isWater -> EMBARK_MOVE_COST
             else -> {
                 var cost = terrain.moveCost
-                if (mountaineer && cost > 2) cost = 2
+                // 山地步兵在破碎地形上照平地的速度走；河谷、凍原也最多兩點。
+                if (mountaineer) cost = if (terrain.isRugged) 1 else cost.coerceAtMost(2)
                 cost.coerceIn(1, stepCap)
             }
         }
